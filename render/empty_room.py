@@ -11,7 +11,7 @@ def main(out, samples=64, width=960):
     rb.build_shell({"white": "#f1eee8", "yellow": "#e3a81c"}, floor)
     rb.setup_world(1.0)
     rb.camera(45, 60, 155, 520, 430, 100, lens=15)
-    rb.render(out, (width, width * 9 // 16), samples)
+    rb.render(out, (width, width * 9 // 16), samples, exposure=4.3)   # daylight only, no lamps: needs a longer exposure
 
 
 if __name__ == "__main__":
