@@ -3,9 +3,10 @@
 Plan coordinates are centimetres with y pointing down the page (as in floorplan.py).
 World coordinates are metres: plan x -> +X, plan y -> -Y, up -> +Z.
 """
-import bpy, bmesh, json, math, os, random
+import bpy, bmesh, json, math, os, random, sys
 import numpy as np
 from mathutils import Vector, Matrix
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import assets
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -510,9 +511,37 @@ def lamp_light(x, y, z, watts=20.0, color=(1.0, 0.78, 0.55), radius=0.06):
     return o
 
 
+def argv():
+    """Script arguments, whether started as `python3 x.py ...` or `blender -b -P x.py -- ...`."""
+    a = sys.argv
+    return a[a.index("--") + 1:] if "--" in a else a[1:]
+
+
+def enable_gpu():
+    """Use the graphics card for Cycles when there is one; otherwise stay on the CPU."""
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("OPTIX", "CUDA", "METAL", "HIP", "ONEAPI"):
+            try:
+                prefs.compute_device_type = kind
+            except Exception:
+                continue
+            (getattr(prefs, "refresh_devices", None) or prefs.get_devices)()
+            if any(d.type == kind for d in prefs.devices):
+                for d in prefs.devices:
+                    d.use = d.type == kind
+                bpy.context.scene.cycles.device = 'GPU'
+                return kind
+        prefs.compute_device_type = 'NONE'
+    except Exception as ex:
+        print("GPU check failed:", ex)
+    return None
+
+
 def render(path, res=(1600, 900), samples=256, exposure=2.7):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
+    print("render device:", enable_gpu() or "CPU")
     c = sc.cycles
     c.samples = samples
     c.use_adaptive_sampling = True
@@ -534,6 +563,10 @@ def render(path, res=(1600, 900), samples=256, exposure=2.7):
     except Exception as ex:
         print("view transform fallback:", ex)
     vs.exposure = exposure
-    sc.render.image_settings.file_format = 'PNG'
-    sc.render.filepath = path
+    if path.lower().endswith((".jpg", ".jpeg")):
+        sc.render.image_settings.file_format = 'JPEG'
+        sc.render.image_settings.quality = 92
+    else:
+        sc.render.image_settings.file_format = 'PNG'
+    sc.render.filepath = os.path.abspath(path)
     bpy.ops.render.render(write_still=True)

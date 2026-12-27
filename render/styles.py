@@ -1,13 +1,15 @@
 """Style proposals for the room, rendered with Cycles.
 
-Usage: python3 styles.py <style> <view> <out.png> [samples] [width]
+Usage: python3 styles.py <style> <view> <out.jpg> [samples] [width]
+   or: blender -b -P styles.py -- <style> <view> <out.jpg> [samples] [width]
 Styles: nordic, japandi, retro.  Views: lounge, media, nook.
 
 All three use the same furniture layout, so only colours, materials and
 accessories differ. Existing pieces (green sofa, KALLAX, MALM, bed, desk) are kept.
 """
-import sys, math, random
+import sys, os, math, random
 import bpy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rb
 from rb import W, lbox, cyl, sphere, soft, empty, place, paint, textured, Frame, CEIL
 
@@ -425,7 +427,7 @@ def build(style):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    args = rb.argv()
     style, view, out = args[0], args[1], args[2]
     samples = int(args[3]) if len(args) > 3 else 64
     width = int(args[4]) if len(args) > 4 else 960
