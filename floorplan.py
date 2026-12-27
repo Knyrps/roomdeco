@@ -20,6 +20,7 @@ RIGHT = 400.0           # D-E, +/- 3
 BOTTOM = 661.0          # F-E
 C_TO_BOTTOM = 385.0     # from C straight to the long wall, freehand
 CEILING = 279.0
+LAMP = (197, 259)                   # ceiling light point: estimated from photos, centre of the main part
 WIN1_LEFT, WIN1_W = 16.0, 122.5     # from corner F
 WIN2_RIGHT, WIN2_W = 117.0, 130.0   # from corner E
 WIN_GAP = 279.5                     # measured between the two long-wall windows (drawn ~4 cm shorter)
@@ -139,6 +140,8 @@ def fixture(x, y, w, h, text, tx, ty, anchor="start"):
     out.append(f'<text x="{tx}" y="{ty}" font-size="10" fill="{FIX}" text-anchor="{anchor}">{text}</text>')
 
 
+out.append(f'<circle cx="{LAMP[0]}" cy="{LAMP[1]}" r="9" fill="none" stroke="{FIX}" stroke-width="1.5"/><path d="M{LAMP[0]-13} {LAMP[1]}h26M{LAMP[0]} {LAMP[1]-13}v26" stroke="{FIX}" stroke-width="1"/>')
+out.append(f'<text x="{LAMP[0]}" y="{LAMP[1]+26}" font-size="10" fill="{FIX}" text-anchor="middle">ceiling light (approx.)</text>')
 fixture(22, 4, 30, 12, "radiator", 8, 28)
 fixture(170, 4, 7, 7, "switch + outlet", 170, 22)
 fixture(4, 84, 7, 14, "outlet", 15, 95)
@@ -187,8 +190,8 @@ dim(w2b, w2a, 27, f"{num(WIN2_W)} cm window", WIN, size=13)
 dim(E, w2b, 27, f"{num(WIN2_RIGHT)} cm", size=13)
 dim(E, F, 67, f"{num(BOTTOM)} cm")
 
-label((200, 370), f"≈ {area / 1e4:.0f} m²", "#52606d", 20)
-label((200, 390), f"ceiling {num(CEILING)} cm", "#52606d", 12)
+label((120, 395), f"≈ {area / 1e4:.0f} m²", "#52606d", 20)
+label((120, 415), f"ceiling {num(CEILING)} cm", "#52606d", 12)
 
 X0, Y0, W, H = -120, -125, 890, 810
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{X0} {Y0} {W} {H}" width="{W * 2}" height="{H * 2}" font-family="Helvetica, Arial, sans-serif">
@@ -245,6 +248,7 @@ room = {
     ],
     # fixed things that cannot move; positions estimated from photos. x/y = plan position of the
     # centre on the wall face, "wall" = which wall it sits on, w = width along the wall.
+    "ceilingLight": list(LAMP),
     "fixtures": [
         {"type": "radiator", "wall": "AB", "along": 37, "w": 32, "h": 100, "d": 16, "z": 12},
         {"type": "radiator", "wall": "EF", "along": 183, "w": 92, "h": 58, "d": 14, "z": 12},
@@ -254,7 +258,7 @@ room = {
         {"type": "outlet", "wall": "EF", "along": 266, "w": 8, "h": 8, "d": 1.5, "z": 22},
     ],
 }
-json.dump(room, open(__file__.rsplit("/", 1)[0] + "/web/room.json", "w"), indent=1)
+json.dump(room, open(__file__.rsplit("/", 1)[0] + "/docs/room.json", "w"), indent=1)
 
 # ---- report ---------------------------------------------------------------
 if __name__ == "__main__":

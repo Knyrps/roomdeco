@@ -107,6 +107,10 @@
    "openings": []
   }
  ],
+ "ceilingLight": [
+  197,
+  259
+ ],
  "fixtures": [
   {
    "type": "radiator",

@@ -258,7 +258,13 @@ sun.shadow.bias = -0.0004;
 sun.shadow.normalBias = 0.02;
 scene.add(sun, sun.target);
 const lamp = new THREE.PointLight('#ffe9c9', 5, 9, 1.6);
-lamp.position.set(2.0, H - 0.5, 2.6);
+lamp.position.set(room.ceilingLight[0] * M, H - 0.75, room.ceilingLight[1] * M);
+// the ceiling light point is fixed; show it as a simple globe pendant
+const globe = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 16), new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#fff1d8', emissiveIntensity: 0.9, roughness: 0.9 }));
+globe.position.copy(lamp.position);
+const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.55), new THREE.MeshStandardMaterial({ color: '#f2f2f2' }));
+cord.position.set(lamp.position.x, H - 0.275, lamp.position.z);
+world.add(globe, cord);
 scene.add(lamp);
 
 // ---- movement ---------------------------------------------------------------
