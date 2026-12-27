@@ -21,6 +21,7 @@ BOTTOM = 661.0          # F-E
 C_TO_BOTTOM = 385.0     # from C straight to the long wall, freehand
 WIN1_LEFT, WIN1_W = 16.0, 122.5     # from corner F
 WIN2_RIGHT, WIN2_W = 117.0, 130.0   # from corner E
+WIN3_TOP, WIN3_W = 59.5, 129.5      # right wall, from corner D
 
 # ---- geometry -------------------------------------------------------------
 # Assumed square: corner A and corner B. Everything else follows from lengths.
@@ -133,17 +134,18 @@ opening(o0, o1, DOOR, "#f7f4ee")
 for p, q in ((d0, o0), (o1, d1)):
     out.append(f'<rect x="{f(p[0])}" y="-5.5" width="{f(q[0] - p[0])}" height="11" fill="#f7f4ee" stroke="{DOOR}" stroke-width="1.5"/>')
 swing(o0, o1, A, B, DOOR, 3.5)
-label(add(o0, (32, 42)), "Door", DOOR)
-label(add(o0, (32, 55)), f"{num(DOOR_OPENING)} opening", DOOR, 10)
+label(add(o0, (28, 56)), "Door", DOOR)
+label(add(o0, (28, 68)), f"{num(DOOR_OPENING)} opening", DOOR, 10)
 
 # windows (long wall)
 w1a, w1b = along(F, E, WIN1_LEFT), along(F, E, WIN1_LEFT + WIN1_W)
 w2b, w2a = along(E, F, WIN2_RIGHT), along(E, F, WIN2_RIGHT + WIN2_W)
-for p, q in ((w1a, w1b), (w2a, w2b)):
+w3a, w3b = along(D, E, WIN3_TOP), along(D, E, WIN3_TOP + WIN3_W)
+for p, q in ((w1a, w1b), (w2a, w2b), (w3a, w3b)):
     opening(p, q, WIN)
     out.append(f'<line x1="{f(p[0])}" y1="{f(p[1])}" x2="{f(q[0])}" y2="{f(q[1])}" stroke="{WIN}" stroke-width="2.5"/>')
-swing(w1a, w1b, E, F, WIN, 2.5)
-label(add(w1a, (46, -28)), "Window", WIN)
+label(add(mul(add(w1a, w1b), 0.5), (0, -14)), "Window", WIN)
+label(add(mul(add(w3a, w3b), 0.5), (-14, 4)), "Window", WIN, anchor="end")
 label(add(mul(add(w2a, w2b), 0.5), (0, -14)), "Window", WIN)
 
 # C straight down to the long wall
@@ -160,7 +162,10 @@ dim(A, B, 72, f"{num(TOP)} cm")
 dim(F, A, 40, f"{num(LEFT)} cm")
 dim(B, C, 27, f"{num(NOTCH_DEPTH)} cm")
 dim(C, D, -30, f"{num(NOTCH_WIDTH)} cm")
-dim(D, E, 40, f"≈ {num(RIGHT)} cm")
+dim(D, w3a, 27, f"{num(WIN3_TOP)} cm", size=13)
+dim(w3a, w3b, 27, f"{num(WIN3_W)} cm window", WIN, size=13)
+dim(w3b, E, 27, f"≈ {round(dist(w3b, E))} cm (calculated)", GREY, dashed=True, size=13, weight=400, italic=True)
+dim(D, E, 67, f"≈ {num(RIGHT)} cm")
 dim(w1a, F, 27, num(WIN1_LEFT), size=12)
 dim(w1b, w1a, 27, f"{num(WIN1_W)} cm window", WIN, size=13)
 dim(w2a, w1b, 27, f"≈ {round(dist(w1b, w2a))} cm (calculated)", GREY, dashed=True, size=13, weight=400, italic=True)
