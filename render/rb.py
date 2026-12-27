@@ -545,10 +545,10 @@ def render(path, res=(1600, 900), samples=256, exposure=2.7):
     c = sc.cycles
     c.samples = samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.015
+    c.adaptive_threshold = 0.03
     c.use_denoising = True
-    c.max_bounces = 10
-    c.diffuse_bounces = 6
+    c.max_bounces = 8
+    c.diffuse_bounces = 4
     c.glossy_bounces = 4
     c.transmission_bounces = 6
     c.transparent_max_bounces = 8
