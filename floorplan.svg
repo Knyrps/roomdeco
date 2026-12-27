@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -125 890 760" width="1780" height="1520" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -125 890 780" width="1780" height="1560" font-family="Helvetica, Arial, sans-serif">
   <defs>
     <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
       <path d="M50 0H0V50" fill="none" stroke="#e3e8ee" stroke-width="0.6"/>
@@ -7,57 +7,67 @@
       <path d="M0 -5V5" stroke="context-stroke" stroke-width="1.2"/>
     </marker>
   </defs>
-  <rect x="-120" y="-125" width="890" height="760" fill="#ffffff"/>
+  <rect x="-120" y="-125" width="890" height="780" fill="#ffffff"/>
 
-  <!-- room -->
-  <polygon points="0,0 373,0 373,129 643,129 643,518 0,518" fill="#f7f4ee"/>
-  <polygon points="0,0 373,0 373,129 643,129 643,518 0,518" fill="url(#grid)"/>
-  <polygon points="0,0 373,0 373,129 643,129 643,518 0,518" fill="none" stroke="#1f2933" stroke-width="7" stroke-linejoin="miter"/>
+  <!-- room: corners A(0,0) B(373,0) C(373,129) D(639,112) E(664,511) F(0,518) -->
+  <polygon points="0,0 373,0 373,129 639.4,111.8 664,510.9 0,518" fill="#f7f4ee"/>
+  <polygon points="0,0 373,0 373,129 639.4,111.8 664,510.9 0,518" fill="url(#grid)"/>
+  <polygon points="0,0 373,0 373,129 639.4,111.8 664,510.9 0,518" fill="none" stroke="#1f2933" stroke-width="7" stroke-linejoin="miter"/>
+
+  <!-- diagonals still to measure -->
+  <g stroke="#2b6cb0" stroke-width="1" stroke-dasharray="2 5" fill="none">
+    <line x1="0" y1="0" x2="373" y2="129"/>
+    <line x1="0" y1="518" x2="373" y2="129"/>
+    <line x1="373" y1="129" x2="664" y2="511"/>
+  </g>
+  <g font-size="12" fill="#2b6cb0" text-anchor="middle">
+    <text transform="translate(215 64) rotate(19.1)">① ≈ 395 ?</text>
+    <text transform="translate(170 328) rotate(-46.2)">② ≈ 540 ?</text>
+    <text transform="translate(528 318) rotate(52.7)">③ ≈ 480 ?</text>
+  </g>
 
   <!-- door: opening, leaf, swing -->
   <line x1="55" y1="0" x2="145" y2="0" stroke="#f7f4ee" stroke-width="8"/>
   <path d="M55 -5V5M145 -5V5" stroke="#1f2933" stroke-width="3"/>
   <path d="M145 0A90 90 0 0 1 55 90" fill="none" stroke="#b3541e" stroke-width="1.2" stroke-dasharray="5 4"/>
   <line x1="55" y1="0" x2="55" y2="90" stroke="#b3541e" stroke-width="3.5"/>
-  <text x="89" y="42" font-size="12" fill="#b3541e" text-anchor="middle">Door</text>
+  <text x="84" y="70" font-size="12" fill="#b3541e" text-anchor="middle">Door</text>
 
-  <path d="M380 0H690" stroke="#9aa5b1" stroke-width="0.6"/>
   <!-- measured dimensions -->
   <g stroke="#1f2933" stroke-width="1.2" fill="none" marker-start="url(#tick)" marker-end="url(#tick)">
     <line x1="0" y1="-75" x2="373" y2="-75"/>
     <line x1="-40" y1="0" x2="-40" y2="518"/>
-    <line x1="683" y1="0" x2="683" y2="129"/>
-    <line x1="373" y1="99" x2="643" y2="99"/>
-    <line x1="55" y1="-35" x2="145" y2="-35" stroke="#b3541e"/>
+    <line x1="400" y1="0" x2="400" y2="127"/>
+    <line x1="375" y1="158.9" x2="641" y2="141.7"/>
     <line x1="0" y1="-35" x2="55" y2="-35"/>
+    <line x1="55" y1="-35" x2="145" y2="-35" stroke="#b3541e"/>
+    <line x1="145" y1="-35" x2="373" y2="-35"/>
+    <line x1="0" y1="560" x2="664" y2="560"/>
+    <line x1="679.3" y1="109.3" x2="703.9" y2="508.4"/>
+    <line x1="373" y1="133" x2="373" y2="514" stroke="#7b8794" stroke-width="0.9"/>
   </g>
   <g font-size="15" font-weight="600" fill="#1f2933" text-anchor="middle">
     <text x="186.5" y="-83">373 cm</text>
-    <text x="26" y="-43" font-size="13">55 cm</text>
     <text transform="translate(-50 259) rotate(-90)">518 cm</text>
-    <text transform="translate(703 64.5) rotate(-90)">129 cm</text>
-    <text x="508" y="91">270 cm</text>
-    <text x="60" y="-43" fill="#b3541e" text-anchor="start">90 cm incl. frame</text>
+    <text x="410" y="68" text-anchor="start">129 cm</text>
+    <text transform="translate(509 168) rotate(-3.7)">267 cm</text>
+    <text x="26" y="-43" font-size="13">55 cm</text>
+    <text x="100" y="-43" font-size="13" fill="#b3541e">90 cm door</text>
+    <text x="259" y="-43" font-size="13">≈ 229 cm</text>
+    <text x="332" y="580">664 cm</text>
+    <text transform="translate(712 310) rotate(86.5)">≈ 400 cm</text>
+    <text transform="translate(388 400) rotate(90)" font-size="13" font-weight="400" fill="#52606d">≈ 385 cm</text>
   </g>
 
-  <!-- derived / estimated dimensions -->
-  <g stroke="#7b8794" stroke-width="1.2" fill="none" stroke-dasharray="6 4" marker-start="url(#tick)" marker-end="url(#tick)">
-    <line x1="0" y1="558" x2="643" y2="558"/>
-    <line x1="683" y1="129" x2="683" y2="518"/>
-  </g>
-  <g font-size="15" font-style="italic" fill="#7b8794" text-anchor="middle">
-    <text x="321.5" y="578">643 cm</text>
-    <text transform="translate(703 323.5) rotate(-90)">389 cm</text>
-  </g>
-
-  <text x="321" y="320" font-size="20" fill="#52606d" text-anchor="middle">≈ 29.8 m²</text>
+  <text x="215" y="462" font-size="20" fill="#52606d" text-anchor="middle">≈ 30 m²</text>
 
   <!-- legend + scale -->
   <g font-size="12" fill="#52606d">
     <line x1="-100" y1="612" x2="-60" y2="612" stroke="#1f2933" stroke-width="1.2"/>
     <text x="-52" y="616">measured</text>
-    <line x1="30" y1="612" x2="70" y2="612" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="6 4"/>
-    <text x="78" y="616" font-style="italic">calculated / estimated from sketch</text>
+    <line x1="30" y1="612" x2="70" y2="612" stroke="#2b6cb0" stroke-width="1" stroke-dasharray="2 5"/>
+    <text x="78" y="616" fill="#2b6cb0">diagonal to measure, with predicted length</text>
+    <text x="-100" y="638" font-style="italic">Wall lengths are measured. The angles of the notch wall and right wall are a best guess.</text>
     <path d="M543 608V616M543 612H643M643 608V616" stroke="#1f2933" stroke-width="1.5" fill="none"/>
     <text x="593" y="603" text-anchor="middle">1 m</text>
     <text x="593" y="630" text-anchor="middle">grid: 50 cm</text>
