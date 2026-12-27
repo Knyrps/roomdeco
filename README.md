@@ -74,14 +74,6 @@ git commit -m "Update renders"
 git push
 ```
 
-## Rendering on your PC automatically
-
-`.github/workflows/render.yml` renders on a self-hosted GitHub Actions runner and commits the pictures, so a push that changes `render/` is rendered by your own machine. It is switched off until you set it up:
-
-1. On GitHub: Settings → Actions → Runners → New self-hosted runner. Follow the commands shown there on your PC and leave the runner running.
-2. Settings → Secrets and variables → Actions → Variables: add `RENDER_ON_PC` = `true`. If `blender` is not on the PATH, also add `BLENDER` with the full path to the Blender program.
-3. Because the repository is public: Settings → Actions → General → "Require approval for all external contributors", so nobody else can start jobs on your machine.
-
 ## Changing the room
 
 Edit the measurements at the top of `floorplan.py`, then run `python3 floorplan.py`. The floor plan, the walkable room and the renders all read the same data.
