@@ -21,6 +21,7 @@ BOTTOM = 661.0          # F-E
 C_TO_BOTTOM = 385.0     # from C straight to the long wall, freehand
 WIN1_LEFT, WIN1_W = 16.0, 122.5     # from corner F
 WIN2_RIGHT, WIN2_W = 117.0, 130.0   # from corner E
+WIN_GAP = 279.5                     # measured between the two long-wall windows (drawn ~4 cm shorter)
 WIN3_TOP, WIN3_W = 59.5, 129.5      # right wall, from corner D
 
 # ---- geometry -------------------------------------------------------------
@@ -168,7 +169,7 @@ dim(w3b, E, 27, f"≈ {round(dist(w3b, E))} cm (calculated)", GREY, dashed=True,
 dim(D, E, 67, f"≈ {num(RIGHT)} cm")
 dim(w1a, F, 27, num(WIN1_LEFT), size=12)
 dim(w1b, w1a, 27, f"{num(WIN1_W)} cm window", WIN, size=13)
-dim(w2a, w1b, 27, f"≈ {round(dist(w1b, w2a))} cm (calculated)", GREY, dashed=True, size=13, weight=400, italic=True)
+dim(w2a, w1b, 27, f"{num(WIN_GAP)} cm", size=13)
 dim(w2b, w2a, 27, f"{num(WIN2_W)} cm window", WIN, size=13)
 dim(E, w2b, 27, f"{num(WIN2_RIGHT)} cm", size=13)
 dim(E, F, 67, f"{num(BOTTOM)} cm")
