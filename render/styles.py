@@ -501,7 +501,9 @@ def art(frame, u, z, w, h, frame_mat, colors, seed=0):
 
 
 # ---- scene ----------------------------------------------------------------------
-RACK = (498, 470, 0)      # centre of the drying frame on the plan; long side along the window wall
+RACK = (112, 232, 90)     # centre of the drying frame on the plan: over the free floor between the TV wall
+                          # and the coffee table, long side parallel to the TV wall. Nothing may stand under
+                          # it, because it is lowered to hip height with the laundry hanging from it.
 
 # Furniture layouts (plan cm; rot: 0 = facing the long window wall, 90 = facing the left wall,
 # 180 = facing the door wall, -90 = facing the right wall).
@@ -622,7 +624,7 @@ def build(style, media="board", layout="c"):
     art(notch_wall, 572 - 394 + 32, 158, 50, 70, wood, s["art"][1:] + s["art"][:1], 4)
 
     rb.model("desk_lamp_arm_01", L["desk_lamp"][0], L["desk_lamp"][1], L["desk_lamp"][2], z=75)
-    if layout == "d":       # drying frame under the ceiling, above the radiator at the right-hand window
+    if layout == "d":       # drying frame under the ceiling, over clear floor in front of the TV wall
         place(drying_rack(textured("rackwood", "white_oak_veneer", scale=0.9), paint("rackrope", "#f1efe9", 0.8), metal), *RACK, z=CEIL)
     curtains(rb.sheer("curtain", s["curtain"], 0.42), metal if style != "nordic" else white)
     pendant(s["pendant"], s["lamp_shade"], metal)
