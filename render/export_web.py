@@ -1,81 +1,172 @@
-"""Export the furnished room for the web walkthrough.
+"""Export the furniture for the web walkthrough.
 
-Writes docs/scenes/<style>.glb (furniture only; the page builds the room shell itself)
-and docs/scenes/layout.json (seats to sit on and furniture footprints to walk around).
+Writes docs/scenes/<style>.glb and docs/scenes/layout.json.
 
-Usage: python3 render/export_web.py [board|wall] [a|b|c]
+Every piece (or fixed cluster of pieces) is exported once, as a named group standing at the
+origin. The page moves the groups itself, so one file per style covers every arrangement:
+desk by the door or at the windows, sofa at the shelf or at the windows, and so on.
+layout.json lists each group's footprint (to walk around it) and where one can sit.
+
+Usage: python3 render/export_web.py
 """
 import json, math, os, sys
 import bpy
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rb, styles
+from rb import empty, paint, textured, Frame
+from styles import fabric
 
 rb.EXPORT = True
-args = rb.argv()
-media = args[0] if args else "wall"
-layout = args[1] if len(args) > 1 else "c"
 out = os.path.join(rb.HERE, "..", "docs", "scenes")
 os.makedirs(out, exist_ok=True)
 
-SHELL = {"wall", "skirting", "floor", "ceiling", "lid", "under", "backstop", "winframe", "glass", "sill", "surround",
-         "doorframe", "doorleaf", "doorpanel", "handle", "hall", "radiator", "portal", "world", "cam", "lamp", "pendant"}
+
+def put(child, parent, lx=0.0, ly=0.0, z=0.0, rot_deg=0.0):
+    """Stand a piece on/next to another one, in the parent's own metres (front = -y)."""
+    child.parent = parent
+    child.location = (lx, ly, z)
+    child.rotation_euler = (0, 0, -math.radians(rot_deg))
+    return child
 
 
-def base(o):
-    return o.name.split(".")[0]
+def build_parts(style):
+    """Create every group at the origin; returns {name: empty} and the names of fixed clusters."""
+    s = styles.STYLES[style]
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    rb._mats.clear()
+    wood = textured("wood", s["wood"], scale=0.9, value=s["wood_value"], rough_mul=0.9)
+    white = paint("lacquer", "#f3f1ec", 0.35)
+    metal = paint("metal", s["metal"], 0.35, metal=1.0)
+    books = [paint("book%d" % i, c, 0.7) for i, c in enumerate(["#e9e2d0", "#3b3835", "#a9856a", "#7f8f86", "#c9b79a", "#5b6b73", "#d7cdbd"])]
+    covers = [paint("lp%d" % i, c, 0.6) for i, c in enumerate(["#e9e2d0", "#22201f", "#b5533c", "#3f5f5a", "#d9a066", "#f4f1ea", "#5b6b73"])]
+    body = white if style == "nordic" else wood
+    legs = metal if style != "nordic" else wood
+    lampbase = paint("lampbase", "#e8e1d4", 0.4) if style != "retro" else metal
+    boxfab = fabric("hifibox", s["box"], mix=0.85)
+    G, fixed = {}, []
+
+    def add(name, e):
+        e.name = name
+        G[name] = e
+        return e
+
+    def cluster(name, before):
+        """Gather everything created since `before` under one group that stays where it was built."""
+        e = empty(name)
+        for o in [o for o in bpy.data.objects if o not in before and o.parent is None and o is not e]:
+            o.parent = e
+        fixed.append(name)
+        return add(name, e)
+
+    add("kallax", styles.kallax(white, fabric("drona", s["box"], mix=0.85), books, wood))
+    add("sofa", styles.sofa(fabric("sofa", "#2f3d2b", "rough_linen", 0.92), s["cushions"]))
+    add("bed", styles.bed(fabric("bedframe", "#3a3836", mix=0.92), fabric("sheet", "#f5f3ef", mix=0.85), fabric("duvet", s["duvet"], mix=0.85),
+                          fabric("bedpillow", s["pillow"], "wool_boucle", 0.8), fabric("throw", s["throw"], "poly_wool_herringbone", 0.75, 0.25)))
+    add("wing", styles.wing_chair(textured("wingchair", "poly_wool_herringbone", scale=0.22, tint="#d8ccb4", tint_mix=0.35, value=1.15), paint("chairleg", "#3a2a1f", 0.5)))
+    add("chair", styles.office_chair())
+    desk = add("desk", styles.desk())
+    put(rb.model("desk_lamp_arm_01", 0, 0), desk, -0.85, 0.15, 0.75, 200)
+
+    malm = add("malm", styles.malm(white))                      # free-standing dresser, with a lamp and a vase
+    put(styles.table_lamp(0, 0, 0, s["lamp_shade"], lampbase), malm, 0.56, 0, 0.78)
+    put(rb.model("ceramic_vase_01", 0, 0, scale=0.8), malm, -0.58, 0, 0.78)
+
+    add("wardrobe3", styles.wardrobe(paint("wardrobe", s["wardrobe"], 0.4), metal))
+    add("wardrobe4", styles.wardrobe(paint("wardrobe", s["wardrobe"], 0.4), metal, w=2.00, doors=4))
+
+    rug_asset, rug_col, rug_mix = s["rug"]
+    rug = add("rug", empty("rug"))
+    rb.lbox("rugmesh", (0, 0, 0.007), (2.40, 1.70, 0.014), textured("rugmat", rug_asset, scale=0.6, tint=rug_col, tint_mix=rug_mix), rug, 0.005)
+    add("table", styles.round_table(wood, metal) if s["table"] == "round" else rb.model(s["table"], 0, 0))
+    add("plant1", rb.model("potted_plant_01", 0, 0))
+    add("plant2", rb.model("potted_plant_02", 0, 0, scale=0.85))
+
+    # TV wall, four versions
+    tva = add("tvA", styles.lowboard(body, wood, legs, slatted=(style == "retro")))            # low board
+    put(styles.tv(), tva, -0.10, 0.03, 0.50)
+    put(styles.turntable(), tva, 0.76, -0.01, 0.50)
+    put(styles.records(covers), tva, -0.82, -0.01, 0.50, 90)
+    put(styles.speaker(), tva, 1.20, 0.01)
+    put(styles.speaker(), tva, -1.22, 0.01)
+    board = styles.lowboard(body, wood, legs, w=1.40, h=0.45, doors=3, slatted=(style == "retro"))
+    add("tvB", styles.hifi_wall(body, boxfab, covers, books, wood, board))                     # record towers + board
+    add("tvC", styles.hifi_wall(body, boxfab, covers, books, wood, styles.malm(white), 1.60, 0.78))   # towers + dresser
+    tvd = add("tvD", empty("tvD"))                                                             # dresser alone
+    put(styles.malm(white), tvd)
+    put(styles.tv(), tvd, 0, 0, 0.78)
+    put(styles.speaker(), tvd, 1.0, 0.01)
+    put(styles.speaker(), tvd, -1.0, 0.01)
+
+    # clusters that never move, built at their real place in the room
+    before = set(bpy.data.objects)
+    styles.place(styles.music_stand(), 66, 420, -30)
+    styles.place(styles.stool(), 98, 470, 60)
+    styles.floor_lamp(34, 490, s["lamp_shade"], metal)
+    cluster("music", before)
+
+    before = set(bpy.data.objects)
+    styles.place(styles.side_table(wood, metal, 0.19, 0.48), 458, 158)
+    styles.table_lamp(458, 158, 49, s["lamp_shade"], metal, 0.85)
+    notch = Frame("C", "D")
+    styles.art(notch, 572 - 394 - 32, 158, 50, 70, wood, s["art"], 3)
+    styles.art(notch, 572 - 394 + 32, 158, 50, 70, wood, s["art"][1:] + s["art"][:1], 4)
+    cluster("nookside", before)
+
+    before = set(bpy.data.objects)
+    long_wall = Frame("E", "F")
+    styles.art(long_wall, 661 - 296, 152, 50, 70, wood, s["art"], 1)
+    styles.art(long_wall, 661 - 352, 158, 40, 50, wood, s["art"][::-1], 2)
+    cluster("art_long", before)
+    fixed.remove("art_long")                    # this one slides along the wall, but never blocks the floor
+
+    before = set(bpy.data.objects)
+    styles.curtains(rb.sheer("curtain", s["curtain"], 0.42), metal if style != "nordic" else white)
+    cluster("curtains", before)
+    return G, fixed
 
 
-def top(o):
-    while o.parent:
-        o = o.parent
-    return o
+def footprint(root, meshes):
+    """Floor rectangle taken up by some meshes, in the root group's own metres; None if it does not block walking."""
+    inv = root.matrix_world.inverted()
+    pts = [inv @ (m.matrix_world @ Vector(v)) for m in meshes for v in m.bound_box]
+    if not pts:
+        return None
+    lo = [min(p[k] for p in pts) for k in range(3)]
+    hi = [max(p[k] for p in pts) for k in range(3)]
+    if hi[2] < 0.30 or lo[2] > 0.90:            # rugs, and things that hang on the wall
+        return None
+    return [round(lo[0], 3), round(hi[0], 3), round(lo[1], 3), round(hi[1], 3)]
 
 
-def local_to_plan(pos, rot_deg, lx, ly):
-    """A point given in a furniture group's own metres -> plan cm."""
-    t = -math.radians(rot_deg)
-    X = pos[0] * 0.01 + lx * math.cos(t) - ly * math.sin(t)
-    Y = -pos[1] * 0.01 + lx * math.sin(t) + ly * math.cos(t)
-    return X * 100, -Y * 100
-
-
-def seat(name, pos, rot_deg, lx, ly, eye, look=None):
-    x, y = local_to_plan(pos, rot_deg, lx, ly)
-    if look is None:                               # look where the furniture faces (its local -y)
-        fx, fy = local_to_plan(pos, rot_deg, lx, ly - 1)
-        look = (fx - x, fy - y)
-    return {"name": name, "x": round(x, 1), "y": round(y, 1), "eye": eye, "yaw": round(math.atan2(-look[0], -look[1]), 3)}
+def meshes_under(o):
+    return ([o] if o.type == 'MESH' else []) + [c for c in o.children_recursive if c.type == 'MESH']
 
 
 for i, style in enumerate(styles.STYLES):
-    styles.build(style, media, layout)
+    G, fixed = build_parts(style)
     bpy.context.view_layer.update()
-    keep = [o for o in bpy.data.objects if base(top(o)) not in SHELL and o.type in ('MESH', 'EMPTY')]
     if i == 0:
-        blockers = []
-        for e in [o for o in keep if o.parent is None and o.type == 'EMPTY']:
-            pts = [c.matrix_world @ Vector(v) for c in e.children_recursive if c.type == 'MESH' for v in c.bound_box]
-            if not pts:
-                continue
-            lo = [min(p[k] for p in pts) for k in range(3)]
-            hi = [max(p[k] for p in pts) for k in range(3)]
-            if hi[2] < 0.30 or lo[2] > 0.90:        # rugs, and things that hang
-                continue
-            blockers.append({"name": base(e), "x0": round(lo[0] * 100), "x1": round(hi[0] * 100),
-                             "y0": round(-hi[1] * 100), "y1": round(-lo[1] * 100)})
-        L = styles.LAYOUTS[layout]
-        seats = [seat("Sofa, left seat", L["sofa"][:2], L["sofa"][2], -0.39, -0.12, 1.10),
-                 seat("Sofa, right seat", L["sofa"][:2], L["sofa"][2], 0.39, -0.12, 1.10),
-                 seat("Wing chair", L["wing"][:2], L["wing"][2], 0, -0.08, 1.14),
-                 seat("Desk chair", L["chair"][:2], L["chair"][2], 0, 0, 1.20),
-                 seat("Music bench", (98, 470), 0, 0, 0, 1.20, look=(66 - 98, 420 - 470)),
-                 seat("Edge of the bed", (572, 241), 0, 0, -0.95, 1.12)]
-        json.dump({"layout": layout, "seats": seats, "blockers": blockers}, open(os.path.join(out, "layout.json"), "w"), indent=1)
-    for o in bpy.data.objects:
-        o.select_set(o in keep)
+        groups = {}
+        for name, e in G.items():
+            if name in ("curtains", "art_long"):
+                rects = []
+            elif name in fixed:                 # one rectangle per piece, so the gaps between them stay walkable
+                rects = [r for r in (footprint(e, meshes_under(c)) for c in e.children) if r]
+            else:
+                rects = [r for r in [footprint(e, meshes_under(e))] if r]
+            groups[name] = rects
+        seats = [
+            {"name": "Sofa, left seat", "group": "sofa", "lx": -0.39, "ly": -0.12, "eye": 1.10},
+            {"name": "Sofa, right seat", "group": "sofa", "lx": 0.39, "ly": -0.12, "eye": 1.10},
+            {"name": "Wing chair", "group": "wing", "lx": 0, "ly": -0.08, "eye": 1.14},
+            {"name": "Desk chair", "group": "chair", "lx": 0, "ly": 0, "eye": 1.20},
+            {"name": "Music bench", "x": 98, "y": 470, "look": [66 - 98, 420 - 470], "eye": 1.20},
+            {"name": "Edge of the bed", "x": 572, "y": 336, "look": [0, 1], "eye": 1.12},
+        ]
+        json.dump({"groups": groups, "seats": seats}, open(os.path.join(out, "layout.json"), "w"), indent=1)
     path = os.path.join(out, style + ".glb")
-    opts = dict(filepath=path, export_format='GLB', use_selection=True, export_apply=True, export_cameras=False, export_lights=False,
+    opts = dict(filepath=path, export_format='GLB', export_apply=True, export_cameras=False, export_lights=False,
                 export_image_format='JPEG', export_jpeg_quality=78, export_yup=True)
     try:
         bpy.ops.export_scene.gltf(**opts)
@@ -84,4 +175,4 @@ for i, style in enumerate(styles.STYLES):
         for k in ("export_jpeg_quality", "export_image_format"):
             opts.pop(k, None)
         bpy.ops.export_scene.gltf(**opts)
-    print(f"{style}: {os.path.getsize(path) / 1e6:.1f} MB, {len(keep)} objects")
+    print(f"{style}: {os.path.getsize(path) / 1e6:.1f} MB, groups: {', '.join(G)}")

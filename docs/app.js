@@ -358,21 +358,108 @@ for (const [name, s] of Object.entries(SCHEMES)) {
 }
 
 // ---- furnished versions -------------------------------------------------------
-// Each style is a glTF file exported from the Blender scenes (render/export_web.py);
-// layout.json lists where one can sit and which floor areas furniture takes up.
+// Each style is one glTF file (render/export_web.py) in which every piece of furniture is a
+// named group standing at the origin. The page places the groups itself, so the visitor can
+// choose per area where things go. layout.json gives each group's footprint and the seats.
 const FURNISHINGS = { empty: 'Empty', nordic: 'Nordic', japandi: 'Japandi', retro: 'Mid-century' };
+const AREAS = {
+  desk: { label: 'Desk', options: { door: 'By the door', window: 'At the windows' } },
+  sofa: { label: 'Sofa', options: { shelf: 'Facing the TV', window: 'At the windows' } },
+  wardrobe: { label: 'Wardrobe', options: { door: 'By the door', nook: 'Bed nook' } },
+  tv: { label: 'TV wall', options: { board: 'Low board', towers: 'Record towers' } },
+};
+const area = { desk: 'window', sofa: 'shelf', wardrobe: 'door', tv: 'towers' };
 const loader = new GLTFLoader();
 const loaded = {};
-let layout = null, current = 'empty', seated = null, standPos = null;
+let layout = null, current = 'empty', seated = null, standPos = null, seats = [];
 const BODY = 0.22;                                // how close one can get to furniture, metres
+
+// Where every group stands (plan cm, rotation in degrees clockwise) for the chosen options.
+// A group that is not listed is hidden.
+function arrangement() {
+  const a = area, P = {};
+  const classic = a.desk === 'door' && a.sofa === 'shelf';
+  const dresserCarriesTv = a.desk === 'door' && a.sofa === 'window';    // no free wall left for the dresser
+  P.kallax = [413.5, 224, 90];
+  P.bed = [572, 241, 0];
+  P.music = P.nookside = P.curtains = [0, 0, 0];
+  P.art_long = [classic ? 0 : -46, 0, 0];
+  if (a.sofa === 'shelf') {
+    const y = a.desk === 'door' ? 258 : 232;
+    P.sofa = [349, y, 90]; P.rug = [198, y, 0]; P.table = [208, y, 0];
+  } else {
+    P.sofa = [276, 470, 180]; P.rug = [228, 345, 0]; P.table = [232, 362, 90];
+  }
+  P.wing = a.sofa === 'window' ? [345, 250, 90] : a.desk === 'door' ? [190, 408, 160] : [505, 452, 150];
+  if (a.desk === 'door') { P.desk = [290, 45, 0]; P.chair = [300, 112, 195]; }
+  else { P.desk = [276, 478, 180]; P.chair = [272, 408, -8]; }
+  if (a.wardrobe === 'door') P.wardrobe4 = [286, 29, 0]; else P.wardrobe3 = [632, 440, 90];
+  if (dresserCarriesTv) P[a.tv === 'towers' ? 'tvC' : 'tvD'] = [24.5, 221, -90];
+  else {
+    P[a.tv === 'towers' ? 'tvB' : 'tvA'] = a.tv === 'towers' ? [20.5, 250, -90] : [23, 258, -90];
+    P.malm = a.wardrobe === 'door' ? [637, 440, 90] : a.desk === 'door' ? [318, 494, 180] : [268, 25, 0];
+  }
+  P.plant1 = a.sofa === 'window' ? [396, 482, 40] : a.desk === 'door' ? [190, 495, 40] : [402, 496, 40];
+  P.plant2 = [574, 492, 120];
+  return P;
+}
+
+// A point in a group's own metres (front = -y, as in Blender) -> world x/z in metres.
+function toWorld([px, py, rot], lx, ly) {
+  const t = -rot * Math.PI / 180;
+  return [px * M + lx * Math.cos(t) - ly * Math.sin(t), py * M - (lx * Math.sin(t) + ly * Math.cos(t))];
+}
+
+function applyArrangement() {
+  const scene3d = loaded[current];
+  if (!scene3d || !layout) return;
+  standUp();
+  const P = arrangement();
+  blockers = [];
+  for (const [name, rects] of Object.entries(layout.groups)) {
+    const node = scene3d.getObjectByName(name);
+    if (!node) continue;
+    const place = P[name];
+    node.visible = !!place;
+    if (!place) continue;
+    node.position.set(place[0] * M, 0, place[1] * M);
+    node.rotation.set(0, -place[2] * Math.PI / 180, 0);
+    for (const [x0, x1, y0, y1] of rects) {
+      const c = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([lx, ly]) => toWorld(place, lx, ly));
+      blockers.push({
+        x0: Math.min(...c.map((q) => q[0])) - BODY, x1: Math.max(...c.map((q) => q[0])) + BODY,
+        z0: Math.min(...c.map((q) => q[1])) - BODY, z1: Math.max(...c.map((q) => q[1])) + BODY,
+      });
+    }
+  }
+  seats = layout.seats.map((s) => {
+    if (!s.group) return { name: s.name, x: s.x * M, z: s.y * M, eye: s.eye, yaw: Math.atan2(-s.look[0], -s.look[1]) };
+    const place = P[s.group];
+    if (!place) return null;
+    const [x, z] = toWorld(place, s.lx, s.ly), [fx, fz] = toWorld(place, s.lx, s.ly - 1);
+    return { name: s.name, x, z, eye: s.eye, yaw: Math.atan2(-(fx - x), -(fz - z)) };
+  }).filter(Boolean);
+  if (!inside(state.pos.x, state.pos.z)) state.pos.set(1.1, EYE, 1.55);     // do not end up inside a piece
+}
+
+// Some choices exclude each other; picking one moves the other.
+function setArea(key, value) {
+  area[key] = value;
+  if (key === 'desk' && value === 'window') area.sofa = 'shelf';
+  if (key === 'desk' && value === 'door') area.wardrobe = 'nook';
+  if (key === 'sofa' && value === 'window') { area.desk = 'door'; area.wardrobe = 'nook'; }
+  if (key === 'wardrobe' && value === 'door') { area.desk = 'window'; area.sofa = 'shelf'; }
+  for (const b of document.querySelectorAll('#areas button')) b.setAttribute('aria-pressed', String(area[b.dataset.area] === b.dataset.value));
+  applyArrangement();
+}
 
 async function setFurnishing(name) {
   for (const b of $('styles').children) b.setAttribute('aria-pressed', String(b.dataset.style === name));
   current = name;
   standUp();
   for (const [k, g] of Object.entries(loaded)) g.visible = k === name;
-  emptyLamp.forEach((o) => { o.visible = name === 'empty'; });
-  if (name === 'empty') { blockers = []; applyScheme('today'); return; }
+  $('areas').hidden = name === 'empty';
+  if (name === 'empty') { blockers = []; seats = []; applyScheme('today'); return; }
   applyScheme('white');
   try {
     if (!layout) layout = await (await fetch('./scenes/layout.json')).json();
@@ -393,17 +480,15 @@ async function setFurnishing(name) {
   } finally {
     $('loading').hidden = true;
   }
-  if (current !== name) { loaded[name].visible = false; return; }
-  loaded[name].visible = true;
-  blockers = layout.blockers.map((b) => ({ x0: b.x0 * M - BODY, x1: b.x1 * M + BODY, z0: b.y0 * M - BODY, z1: b.y1 * M + BODY }));
-  if (!inside(state.pos.x, state.pos.z)) state.pos.set(1.1, EYE, 1.55);     // do not start inside a piece
+  loaded[name].visible = current === name;
+  if (current === name) applyArrangement();
 }
 
 function nearestSeat() {
-  if (!layout || current === 'empty' || state.mode !== 'walk') return null;
+  if (current === 'empty' || state.mode !== 'walk') return null;
   let best = null, bestD = 1.25;
-  for (const s of layout.seats) {
-    const d = Math.hypot(s.x * M - state.pos.x, s.y * M - state.pos.z);
+  for (const s of seats) {
+    const d = Math.hypot(s.x - state.pos.x, s.z - state.pos.z);
     if (d < bestD) { best = s; bestD = d; }
   }
   return best;
@@ -412,7 +497,7 @@ function nearestSeat() {
 function sitDown(s) {
   standPos = state.pos.clone();
   seated = s;
-  state.pos.set(s.x * M, s.eye, s.y * M);
+  state.pos.set(s.x, s.eye, s.z);
   state.yaw = s.yaw;
   state.pitch = -0.05;
 }
@@ -479,6 +564,25 @@ function resize() {
 }
 addEventListener('resize', resize);
 resize();
+for (const [key, def] of Object.entries(AREAS)) {
+  const label = document.createElement('span');
+  label.className = 'label';
+  label.textContent = def.label;
+  const group = document.createElement('div');
+  group.className = 'group';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', def.label);
+  for (const [value, text] of Object.entries(def.options)) {
+    const b = document.createElement('button');
+    b.textContent = text;
+    b.dataset.area = key;
+    b.dataset.value = value;
+    b.setAttribute('aria-pressed', String(area[key] === value));
+    b.onclick = () => setArea(key, value);
+    group.append(b);
+  }
+  $('areas').append(label, group);
+}
 for (const [name, label] of Object.entries(FURNISHINGS)) {
   const b = document.createElement('button');
   b.textContent = label;
@@ -491,7 +595,7 @@ setMode('walk');
 setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'nordic');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme, setFurnishing, sitDown, standUp, get layout() { return layout; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
