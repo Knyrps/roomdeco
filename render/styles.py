@@ -1,6 +1,6 @@
 """Style proposals for the room, rendered with Cycles.
 
-Usage: python3 styles.py <style> <view> <out.jpg> [samples] [width] [board|wall]
+Usage: python3 styles.py <style> <view> <out.jpg> [samples] [width] [board|wall] [a|b|c]
    or: blender -b -P styles.py -- <style> <view> <out.jpg> [samples] [width]
 Styles: nordic, japandi, retro.  Views: lounge, media, nook, hifi.
 The last argument picks the media furniture on the left wall: "board" (low TV unit)
@@ -273,7 +273,7 @@ def cube_unit(mat, cols=4, rows=2):
     return e, (lambda c, r: (-Wd / 2 + T + (c + 0.5) * cell + c * t, T + r * (cell + t))), Wd, Hh
 
 
-def hifi_wall(mat, box_mat, covers, books, wood, board):
+def hifi_wall(mat, box_mat, covers, books, wood, board, board_w=1.40, board_h=0.45):
     """Two 2x2 cube towers (8 cubes) either side of a low TV board; hi-fi on the tower tops."""
     e = empty("hifiwall")
     rnd = random.Random(7)
@@ -283,7 +283,7 @@ def hifi_wall(mat, box_mat, covers, books, wood, board):
     for half in (-1, 1):
         u, cell_at, Wd, Hh = cube_unit(mat, 2, 2)
         u.parent = e
-        u.location = (half * (0.70 + Wd / 2 + 0.01), 0, 0)
+        u.location = (half * (board_w / 2 + Wd / 2 + 0.01), 0, 0)
         for r in range(2):
             for c in range(2):
                 x, z = cell_at(c, r)
@@ -308,14 +308,15 @@ def hifi_wall(mat, box_mat, covers, books, wood, board):
     top = 0.766
     put = lambda o, x, z=top: (setattr(o, "parent", e), setattr(o, "location", (x, 0, z)))
     # hi-fi separates are 43 cm wide, wider than a cube, so they go on the tower tops
-    put(turntable(), -1.20)
-    put(speaker(), -0.86)
-    lbox("amp", (1.19, 0.0, top + 0.065), (0.43, 0.32, 0.12), black, e, 0.005)
-    lbox("cdplayer", (1.19, 0.0, top + 0.175), (0.43, 0.30, 0.085), black, e, 0.005)
-    cyl("knob", (1.30, -0.165, top + 0.065), 0.028, 0.02, silver, e, rot=(math.pi / 2, 0, 0))
-    lbox("tray", (1.15, -0.151, top + 0.185), (0.16, 0.004, 0.018), silver, e, 0)
-    put(speaker(), 0.85)
-    put(tv(), 0.0, 0.45)
+    off = board_w / 2 - 0.70
+    put(turntable(), -1.20 - off)
+    put(speaker(), -0.86 - off)
+    lbox("amp", (1.19 + off, 0.0, top + 0.065), (0.43, 0.32, 0.12), black, e, 0.005)
+    lbox("cdplayer", (1.19 + off, 0.0, top + 0.175), (0.43, 0.30, 0.085), black, e, 0.005)
+    cyl("knob", (1.30 + off, -0.165, top + 0.065), 0.028, 0.02, silver, e, rot=(math.pi / 2, 0, 0))
+    lbox("tray", (1.15 + off, -0.151, top + 0.185), (0.16, 0.004, 0.018), silver, e, 0)
+    put(speaker(), 0.85 + off)
+    put(tv(), 0.0, board_h)
     return e
 
 
@@ -470,8 +471,30 @@ def art(frame, u, z, w, h, frame_mat, colors, seed=0):
 
 
 # ---- scene ----------------------------------------------------------------------
-def build(style, media="board"):
+# Furniture layouts (plan cm; rot: 0 = facing the long window wall, 90 = facing the left wall,
+# 180 = facing the door wall, -90 = facing the right wall).
+LAYOUTS = {
+    # A: sofa backs onto the cube shelf and faces the TV on the left wall; desk by the door.
+    "a": dict(sofa=(349, 258, 90), wing=(190, 408, 160), rug=(198, 258), table=(208, 258, 0),
+              desk=(290, 45, 0), chair=(300, 112, 195), desk_lamp=(205, 30, 200),
+              malm=(318, 494, 180), malm_decor=True, media_at=(20.5, 250), tv_on_malm=False,
+              wardrobe=(632, 440, 90, 1.50, 3), plant1=(190, 495), plant2=(574, 492), art_x=(296, 352)),
+    # B: sofa stays on the window wall, open floor in the middle; the dresser carries the TV.
+    "b": dict(sofa=(276, 470, 180), wing=(345, 250, 90), rug=(228, 345), table=(232, 362, 90),
+              desk=(290, 45, 0), chair=(300, 112, 195), desk_lamp=(205, 30, 200),
+              malm=None, malm_decor=False, media_at=(24.5, 221), tv_on_malm=True,
+              wardrobe=(632, 440, 90, 1.50, 3), plant1=(396, 482), plant2=(574, 492), art_x=(250, 306)),
+    # C: desk moves to the window wall, wardrobe to the door wall, dresser and wing chair into the nook.
+    "c": dict(sofa=(349, 232, 90), wing=(505, 452, 150), rug=(198, 232), table=(208, 232, 0),
+              desk=(276, 478, 180), chair=(272, 408, -8), desk_lamp=(355, 500, 20),
+              malm=(637, 440, 90), malm_decor=False, media_at=(20.5, 250), tv_on_malm=False,
+              wardrobe=(286, 29, 0, 2.00, 4), plant1=(402, 496), plant2=(574, 494), art_x=(250, 306)),
+}
+
+
+def build(style, media="board", layout="a"):
     s = STYLES[style]
+    L = LAYOUTS[layout]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     rb._mats.clear()
     floor = textured("floor", "laminate_floor_02", scale=1.6, rough_mul=0.9, value=1.55, tint="#d2b083", tint_mix=0.3)
@@ -486,21 +509,29 @@ def build(style, media="board"):
 
     # kept pieces
     place(kallax(white, fabric("drona", s["box"], mix=0.85), books, wood), 413.5, 224, 90)
-    place(sofa(fabric("sofa", "#2f3d2b", "rough_linen", 0.92), s["cushions"]), 349, 258, 90)
+    place(sofa(fabric("sofa", "#2f3d2b", "rough_linen", 0.92), s["cushions"]), *L["sofa"])
     place(bed(fabric("bedframe", "#3a3836", mix=0.92), fabric("sheet", "#f5f3ef", mix=0.85), fabric("duvet", s["duvet"], mix=0.85),
               fabric("bedpillow", s["pillow"], "wool_boucle", 0.8), fabric("throw", s["throw"], "poly_wool_herringbone", 0.75, 0.25)), 572, 241, 0)
-    place(desk(), 290, 45, 0)
-    place(office_chair(), 300, 112, 195)
-    place(malm(white), 318, 494, 180)
+    place(desk(), *L["desk"])
+    place(office_chair(), *L["chair"])
+    if L["malm"]:
+        place(malm(white), *L["malm"])
 
-    # new, option "board": a low media unit on the left wall with TV, turntable and a few records
-    # new, option "wall": two 2x2 cube towers (8 cubes) for LPs and CDs, hi-fi on top, TV board between
+    # media furniture on the left wall.
+    # "board": a low unit with TV, turntable and a few records.
+    # "wall": two 2x2 cube towers (8 cubes) for LPs and CDs, hi-fi on top, TV board between.
+    # With tv_on_malm the existing dresser is that TV board.
     body = white if style == "nordic" else wood
-    if media == "wall":
+    mx, my = L["media_at"]
+    if L["tv_on_malm"]:
+        e = hifi_wall(body, fabric("hifibox", s["box"], mix=0.85), covers, books, wood, malm(white), 1.60, 0.78)
+        e.rotation_euler = (0, 0, math.pi / 2)
+        e.location = W(mx, my)
+    elif media == "wall":
         board = lowboard(body, wood, metal if style != "nordic" else wood, w=1.40, h=0.45, doors=3, slatted=(style == "retro"))
         e = hifi_wall(body, fabric("hifibox", s["box"], mix=0.85), covers, books, wood, board)
         e.rotation_euler = (0, 0, math.pi / 2)
-        e.location = W(20.5, 250)
+        e.location = W(mx, my)
     else:
         place(lowboard(body, wood, metal if style != "nordic" else wood, slatted=(style == "retro")), 23, 258, -90)
         place(tv(), 20, 268, -90, z=50)
@@ -510,37 +541,42 @@ def build(style, media="board"):
         place(speaker(), 22, 380, -90)
 
     # new: closed wardrobe instead of the clothes rail
-    place(wardrobe(paint("wardrobe", s["wardrobe"], 0.4), metal), 632, 440, 90)
+    wx, wy, wrot, ww, wdoors = L["wardrobe"]
+    place(wardrobe(paint("wardrobe", s["wardrobe"], 0.4), metal, w=ww, doors=wdoors), wx, wy, wrot)
 
     # lounge
     rug_asset, rug_col, rug_mix = s["rug"]
     e = empty("rug")
     lbox("rug", (0, 0, 0.007), (2.40, 1.70, 0.014), textured("rug", rug_asset, scale=0.6, tint=rug_col, tint_mix=rug_mix, rough_mul=1.3, bump=1.5), e, 0.005)
-    place(e, 198, 258, 0)
+    place(e, *L["rug"])
     if s["table"] == "round":
-        place(round_table(wood, metal), 205, 258)
+        place(round_table(wood, metal), L["table"][0], L["table"][1])
     else:
-        rb.model(s["table"], 208, 258, 0)
-    # the wing chair stays: fourth seat of the lounge, turned towards the TV
-    place(wing_chair(textured("wingchair", "poly_wool_herringbone", scale=0.22, tint="#d8ccb4", tint_mix=0.35, rough_mul=1.3, bump=1.8, value=1.15), paint("chairleg", "#3a2a1f", 0.5)), 190, 408, 160)
+        rb.model(s["table"], *L["table"])
+    # the wing chair stays
+    place(wing_chair(textured("wingchair", "poly_wool_herringbone", scale=0.22, tint="#d8ccb4", tint_mix=0.35, rough_mul=1.3, bump=1.8, value=1.15), paint("chairleg", "#3a2a1f", 0.5)), *L["wing"])
     # music corner by the left window: stand, stool, and floor kept free around them
     place(music_stand(), 66, 420, -30)
     place(stool(), 98, 470, 60)
     floor_lamp(34, 490, s["lamp_shade"], metal)
-    rb.model("potted_plant_01", 190, 495, 40)
-    rb.model("potted_plant_02", 574, 492, 120, scale=0.85)
+    rb.model("potted_plant_01", L["plant1"][0], L["plant1"][1], 40)
+    rb.model("potted_plant_02", L["plant2"][0], L["plant2"][1], 120, scale=0.85)
 
-    # on and above the dresser
-    table_lamp(262, 494, 78, s["lamp_shade"], paint("lampbase", "#e8e1d4", 0.4) if style != "retro" else metal)
-    rb.model("ceramic_vase_01", 376, 494, 0, z=78, scale=0.8)
-    rb.model("potted_plant_04", 350, 500, 0, z=78)
-    e = empty("bookstack")
-    for k, (w, d) in enumerate([(0.26, 0.20), (0.24, 0.18), (0.21, 0.16)]):
-        lbox("b", (0, 0, 0.015 + k * 0.03), (w, d, 0.028), books[(k * 2 + 1) % len(books)], e, 0.003, rot=(0, 0, 0.1 * k))
-    place(e, 316, 496, 10, z=78)
+    # on the dresser (only where it stands free as a sideboard)
+    if L["malm_decor"]:
+        table_lamp(262, 494, 78, s["lamp_shade"], paint("lampbase", "#e8e1d4", 0.4) if style != "retro" else metal)
+        rb.model("ceramic_vase_01", 376, 494, 0, z=78, scale=0.8)
+        rb.model("potted_plant_04", 350, 500, 0, z=78)
+        e = empty("bookstack")
+        for k, (w, d) in enumerate([(0.26, 0.20), (0.24, 0.18), (0.21, 0.16)]):
+            lbox("b", (0, 0, 0.015 + k * 0.03), (w, d, 0.028), books[(k * 2 + 1) % len(books)], e, 0.003, rot=(0, 0, 0.1 * k))
+        place(e, 316, 496, 10, z=78)
+    elif L["malm"]:
+        table_lamp(L["malm"][0], L["malm"][1] - 45, 78, s["lamp_shade"], paint("lampbase", "#e8e1d4", 0.4) if style != "retro" else metal)
+        rb.model("ceramic_vase_01", L["malm"][0], L["malm"][1] + 40, 0, z=78, scale=0.8)
     long_wall, notch_wall = Frame("E", "F"), Frame("C", "D")
-    art(long_wall, 661 - 296, 150, 50, 70, wood, s["art"], 1)
-    art(long_wall, 661 - 352, 156, 40, 50, wood, s["art"][::-1], 2)
+    art(long_wall, 661 - L["art_x"][0], 152, 50, 70, wood, s["art"], 1)
+    art(long_wall, 661 - L["art_x"][1], 158, 40, 50, wood, s["art"][::-1], 2)
 
     # bed nook
     place(side_table(wood, metal, 0.19, 0.48), 458, 158)
@@ -548,7 +584,7 @@ def build(style, media="board"):
     art(notch_wall, 572 - 394 - 32, 158, 50, 70, wood, s["art"], 3)
     art(notch_wall, 572 - 394 + 32, 158, 50, 70, wood, s["art"][1:] + s["art"][:1], 4)
 
-    rb.model("desk_lamp_arm_01", 205, 30, 200, z=75)
+    rb.model("desk_lamp_arm_01", L["desk_lamp"][0], L["desk_lamp"][1], L["desk_lamp"][2], z=75)
     curtains(rb.sheer("curtain", s["curtain"], 0.42), metal if style != "nordic" else white)
     pendant(s["pendant"], s["lamp_shade"], metal)
 
@@ -558,7 +594,7 @@ if __name__ == "__main__":
     style, view, out = args[0], args[1], args[2]
     samples = int(args[3]) if len(args) > 3 else 64
     width = int(args[4]) if len(args) > 4 else 960
-    build(style, args[5] if len(args) > 5 else "board")
+    build(style, args[5] if len(args) > 5 else "board", args[6] if len(args) > 6 else "a")
     (cx, cy, cz), (tx, ty, tz), lens = VIEWS[view]
     rb.camera(cx, cy, cz, tx, ty, tz, lens)
     rb.render(out, (width, width * 9 // 16), samples)
