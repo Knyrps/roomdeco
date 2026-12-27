@@ -448,8 +448,9 @@ def curtains(mat, rod):
                 continue
             a, b = o["start"], o["end"]
             top = CEIL - 14
-            f.slab("rod", a - 34, b + 34, -11.2, -9.2, top + 1, top + 3, rod, bev=0.008)
-            for u0, u1 in ((a - 30, a + 24), (b - 24, b + 30)):
+            lim = lambda u: max(2.0, min(f.L - 2.0, u))          # a window near a corner: stop at the side wall
+            f.slab("rod", lim(a - 34), lim(b + 34), -11.2, -9.2, top + 1, top + 3, rod, bev=0.008)
+            for u0, u1 in ((lim(a - 30), a + 24), (b - 24, lim(b + 30))):
                 n = 120
                 verts, faces = [], []
                 for i in range(n + 1):
@@ -494,7 +495,7 @@ LAYOUTS = {
     # C: desk moves to the window wall, wardrobe to the door wall, dresser and wing chair into the nook.
     "c": dict(sofa=(349, 232, 90), wing=(496, 448, 150), rug=(198, 232), table=(208, 232, 0),
               desk=(276, 478, 180), chair=(272, 408, -8), desk_lamp=(355, 500, 20),
-              malm=(637, 440, 90), malm_decor=False, media_at=(24, 242), tv_on_malm=False,
+              malm=(637, 436, 90), malm_decor=False, media_at=(24, 242), tv_on_malm=False,
               wardrobe=(286, 29, 0, 2.00, 4), plant1=(402, 482), plant2=(582, 488), art_x=(250, 306)),
 }
 

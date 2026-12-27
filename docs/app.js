@@ -397,7 +397,7 @@ function arrangement() {
   if (dresserCarriesTv) P[a.tv === 'towers' ? 'tvC' : 'tvD'] = [25, 221, -90];
   else {
     P[a.tv === 'towers' ? 'tvB' : 'tvA'] = a.tv === 'towers' ? [24, 242, -90] : [24, 258, -90];
-    P.malm = a.wardrobe === 'door' ? [637, 440, 90] : a.desk === 'door' ? [318, 494, 180] : [268, 25, 0];
+    P.malm = a.wardrobe === 'door' ? [637, 436, 90] : a.desk === 'door' ? [318, 494, 180] : [268, 25, 0];
   }
   P.plant1 = a.sofa === 'window' ? [396, 480, 0] : a.desk === 'door' ? [190, 490, 0] : [402, 482, 0];
   P.plant2 = [582, 488, 0];
@@ -417,12 +417,12 @@ function applyArrangement() {
   const P = arrangement();
   blockers = [];
   for (const [name, rects] of Object.entries(layout.groups)) {
-    const node = scene3d.getObjectByName(name);
-    if (!node) continue;
+    const node = scene3d.children.find((c) => c.name === 'g_' + name);
+    if (!node) { console.error('furniture group missing: ' + name); continue; }
     const place = P[name];
     node.visible = !!place;
     if (!place) continue;
-    node.position.set(place[0] * M, 0, place[1] * M);
+    node.position.set(place[0] * M, name.startsWith('plant') ? 0.015 : 0, place[1] * M);   // the plant models sit a little low
     node.rotation.set(0, -place[2] * Math.PI / 180, 0);
     for (const [x0, x1, y0, y1] of rects) {
       const c = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([lx, ly]) => toWorld(place, lx, ly));
@@ -601,7 +601,7 @@ setMode('walk');
 setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'nordic');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {

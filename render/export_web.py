@@ -47,7 +47,7 @@ def build_parts(style):
     G, fixed = {}, []
 
     def add(name, e):
-        e.name = name
+        e.name = "g_" + name          # prefixed, so no part inside a piece can share a group's name
         G[name] = e
         return e
 
