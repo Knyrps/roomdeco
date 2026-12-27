@@ -510,7 +510,7 @@ def lamp_light(x, y, z, watts=20.0, color=(1.0, 0.78, 0.55), radius=0.06):
     return o
 
 
-def render(path, res=(1600, 900), samples=256, exposure=3.5):
+def render(path, res=(1600, 900), samples=256, exposure=2.7):
     sc = bpy.context.scene
     sc.render.engine = 'CYCLES'
     c = sc.cycles

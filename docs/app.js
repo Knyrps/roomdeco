@@ -25,6 +25,9 @@ const EYE = 1.65;
 const SCHEMES = {
   today: { label: 'Today', white: '#f1eee8', yellow: '#e3a81c' },
   blank: { label: 'All white', white: '#f4f2ed', yellow: '#f4f2ed' },
+  nordic: { label: 'Nordic', white: '#f3efe7', yellow: '#cbd3c0' },
+  japandi: { label: 'Japandi', white: '#ebe3d6', yellow: '#d8c8b2' },
+  retro: { label: 'Mid-century', white: '#f2eadb', yellow: '#e3bfa0' },
 };
 
 // ---- renderer ---------------------------------------------------------------

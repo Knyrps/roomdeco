@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Room: three style proposals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #23201c; --muted: #6b645b; --line: #e4ddd2; --bg: #faf7f2; --card: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  header, main, footer { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 44px; }
+  h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 0 0 10px; font-weight: 500; letter-spacing: -0.01em; }
+  h2 { font-size: 28px; font-weight: 500; margin: 0 0 4px; }
+  h3 { font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
+  p { margin: 0 0 12px; max-width: 68ch; }
+  .lede { font-size: 19px; color: #3f3a33; }
+  nav { font: 14px system-ui, sans-serif; margin: 18px 0 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: var(--card); padding: 7px 12px; border-radius: 999px; }
+  nav a:hover { border-color: #b9ae9d; }
+  section { margin: 46px 0; padding-top: 30px; border-top: 1px solid var(--line); }
+  .tag { font: 13px system-ui, sans-serif; color: var(--muted); margin-bottom: 14px; }
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0 6px; }
+  .shots figure:first-child { grid-column: 1 / -1; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 6px; background: #e9e3d8; aspect-ratio: 16 / 9; }
+  figcaption { font: 12.5px system-ui, sans-serif; color: var(--muted); padding: 5px 2px 0; }
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sw { font: 12px/1.3 system-ui, sans-serif; color: var(--muted); width: 104px; }
+  .sw i { display: block; height: 58px; border-radius: 6px; border: 1px solid rgba(0,0,0,.08); margin-bottom: 5px; }
+  .sw b { display: block; color: var(--ink); font-weight: 600; }
+  ul { margin: 0; padding-left: 18px; max-width: 62ch; }
+  li { margin-bottom: 6px; }
+  .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .note { font: 13.5px/1.5 system-ui, sans-serif; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; max-width: 72ch; }
+  footer { padding-bottom: 60px; }
+  @media (max-width: 760px) { .cols, .plan { grid-template-columns: 1fr; } .shots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Three directions for the room</h1>
+  <p class="lede">Same room, same furniture layout, three different moods. All three keep the walls light, keep the pieces you already own, and change mostly paint, textiles and light. The renders are style demos: the new pieces in them are stand-ins, not yet real products.</p>
+  <nav>
+    <a href="./index.html">Walk through the empty room in 3D</a>
+    <a href="#layout">The layout</a>
+    <a href="#nordic">Nordic light</a>
+    <a href="#japandi">Japandi calm</a>
+    <a href="#retro">Soft mid-century</a>
+  </nav>
+</header>
+<main>
+
+<section id="layout">
+  <h2>The layout behind all three</h2>
+  <p class="tag">Four jobs for one room: work, lounge, sleep, guests.</p>
+  <div class="plan">
+    <div>
+      <h3>What moves</h3>
+      <ul>
+        <li><b>The TV leaves the window.</b> Today the dresser and TV block the right-hand window and its radiator. The TV goes to the long empty left wall, on a low media unit that also takes the turntable, amp and records. That unit replaces the black glass console.</li>
+        <li><b>The sofa turns to face it,</b> with its back against the white cube shelf. The shelf stops being a lonely divider and becomes the back of a real lounge, about 2.6 m from the screen.</li>
+        <li><b>The dresser becomes a sideboard</b> on the long wall between the two windows, under pictures, with a lamp on it. Nothing covers a window or a radiator any more.</li>
+        <li><b>A closed wardrobe replaces the clothes rail,</b> on the right wall past the foot of the bed. Clothes disappear behind doors, which calms the sleeping nook the most.</li>
+        <li><b>An armchair and floor lamp</b> take the window corner: a reading spot, and a fourth seat when people come over.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What stays</h3>
+      <ul>
+        <li>Bed, head against the notch wall.</li>
+        <li>Desk, 200 × 80 cm, right of the door.</li>
+        <li>Green sofa, white 5×5 cube shelf, white dresser.</li>
+        <li>The ceiling light point, radiators and outlets.</li>
+      </ul>
+      <h3>In every version</h3>
+      <ul>
+        <li>Long, light curtains hung just under the ceiling on all three windows. They make the windows look taller and hide that one frame is brown and two are white.</li>
+        <li>One big rug that the sofa and armchair both touch.</li>
+        <li>Three or four low, warm lamps instead of one bright ceiling light.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="nordic">
+  <h2>Nordic light</h2>
+  <p class="tag">Bright, soft, friendly. The safest of the three.</p>
+  <div class="shots">
+    <figure><img src="renders/nordic_lounge.jpg" alt="Lounge view, Nordic light" loading="lazy"><figcaption>From the door towards the lounge and the long window wall</figcaption></figure>
+    <figure><img src="renders/nordic_media.jpg" alt="Media wall view, Nordic light" loading="lazy"><figcaption>Towards the TV wall, door and desk</figcaption></figure>
+    <figure><img src="renders/nordic_nook.jpg" alt="Bed nook view, Nordic light" loading="lazy"><figcaption>The bed nook</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <p>Warm white on most walls and a pale sage green where the yellow is today. Sage sits next to your dark green sofa as the same colour family, so the sofa looks chosen instead of left over. Light oak, off-white wool and linen, a little black in the lamps.</p>
+      <h3>What it takes</h3>
+      <ul>
+        <li>Paint: two colours, both light.</li>
+        <li>White media unit with an oak top, white wardrobe.</li>
+        <li>Off-white curtains, a cream wool rug, sage and oatmeal cushions and a throw.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Palette</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#f3efe7"></i><b>Warm white</b>main walls</div>
+        <div class="sw"><i style="background:#cbd3c0"></i><b>Pale sage</b>window wall, bed wall</div>
+        <div class="sw"><i style="background:#d9c4a1"></i><b>Light oak</b>wood</div>
+        <div class="sw"><i style="background:#a9b59b"></i><b>Sage</b>textiles</div>
+        <div class="sw"><i style="background:#2f3d2b"></i><b>Forest</b>your sofa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="japandi">
+  <h2>Japandi calm</h2>
+  <p class="tag">Quiet and earthy. Fewer things on show, more texture.</p>
+  <div class="shots">
+    <figure><img src="renders/japandi_lounge.jpg" alt="Lounge view, Japandi calm" loading="lazy"><figcaption>From the door towards the lounge and the long window wall</figcaption></figure>
+    <figure><img src="renders/japandi_media.jpg" alt="Media wall view, Japandi calm" loading="lazy"><figcaption>Towards the TV wall, door and desk</figcaption></figure>
+    <figure><img src="renders/japandi_nook.jpg" alt="Bed nook view, Japandi calm" loading="lazy"><figcaption>The bed nook</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <p>A warm greige on the main walls and a deeper sand where the yellow is today. Oak with black metal, a jute-coloured rug, linen bedding in undyed tones and a paper lantern on the ceiling point. Your dark desk, dark bed frame and black speakers look at home here, because black is part of the scheme.</p>
+      <h3>What it takes</h3>
+      <ul>
+        <li>Paint: two colours, both light but warmer than white.</li>
+        <li>Oak media unit and oak-look wardrobe.</li>
+        <li>Paper pendant, linen curtains, a flat woven rug, a few dark cushions.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Palette</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#ebe3d6"></i><b>Greige</b>main walls</div>
+        <div class="sw"><i style="background:#d8c8b2"></i><b>Warm sand</b>window wall, bed wall</div>
+        <div class="sw"><i style="background:#b98f5f"></i><b>Oak</b>wood</div>
+        <div class="sw"><i style="background:#3b3835"></i><b>Soft black</b>metal, accents</div>
+        <div class="sw"><i style="background:#2f3d2b"></i><b>Forest</b>your sofa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="retro">
+  <h2>Soft mid-century</h2>
+  <p class="tag">Warm and a bit playful. Built around the records.</p>
+  <div class="shots">
+    <figure><img src="renders/retro_lounge.jpg" alt="Lounge view, Soft mid-century" loading="lazy"><figcaption>From the door towards the lounge and the long window wall</figcaption></figure>
+    <figure><img src="renders/retro_media.jpg" alt="Media wall view, Soft mid-century" loading="lazy"><figcaption>Towards the TV wall, door and desk</figcaption></figure>
+    <figure><img src="renders/retro_nook.jpg" alt="Bed nook view, Soft mid-century" loading="lazy"><figcaption>The bed nook</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div>
+      <p>Cream walls and a light apricot where the yellow is today: still warm and sunny, but softer and easier to live with. Darker wood, brass, a leather lounge chair and a round coffee table. Green and apricot are opposite each other on the colour wheel, so the sofa becomes the strongest thing in the room.</p>
+      <h3>What it takes</h3>
+      <ul>
+        <li>Paint: two colours, both light.</li>
+        <li>A walnut-look media unit with slatted fronts; this is the piece that carries the look.</li>
+        <li>A second-hand lounge chair, a globe pendant, ochre and teal cushions.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Palette</h3>
+      <div class="swatches">
+        <div class="sw"><i style="background:#f2eadb"></i><b>Cream</b>main walls</div>
+        <div class="sw"><i style="background:#e3bfa0"></i><b>Light apricot</b>window wall, bed wall</div>
+        <div class="sw"><i style="background:#7a5236"></i><b>Walnut</b>wood</div>
+        <div class="sw"><i style="background:#d9a066"></i><b>Ochre</b>textiles</div>
+        <div class="sw"><i style="background:#3f5f5a"></i><b>Deep teal</b>textiles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <p class="note">About these pictures: the room is modelled to scale from the measured floor plan, with a 279 cm ceiling. Window sill heights and the door height are estimated from photos. Daylight direction is a guess until we know which way the windows face. Your existing furniture is modelled by size and colour, not in detail. 3D models and textures for the stand-in pieces come from Poly Haven (CC0).</p>
+</footer>
+</body>
+</html>
