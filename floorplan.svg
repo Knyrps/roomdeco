@@ -9,16 +9,16 @@
   </defs>
   <rect x="-120" y="-125" width="890" height="780" fill="#ffffff"/>
 
-  <!-- room: corners A(0,0) B(373,0) C(373,129) D(639,112) E(664,511) F(0,518) -->
-  <polygon points="0,0 373,0 373,129 639.4,111.8 664,510.9 0,518" fill="#f7f4ee"/>
-  <polygon points="0,0 373,0 373,129 639.4,111.8 664,510.9 0,518" fill="url(#grid)"/>
-  <polygon points="0,0 373,0 373,129 639.4,111.8 664,510.9 0,518" fill="none" stroke="#1f2933" stroke-width="7" stroke-linejoin="miter"/>
+  <!-- room: corners A(0,0) B(373,0) C(373,129) D(639,112) E(661,511) F(0,518) -->
+  <polygon points="0,0 373,0 373,129 639.4,111.5 661,510.9 0,518" fill="#f7f4ee"/>
+  <polygon points="0,0 373,0 373,129 639.4,111.5 661,510.9 0,518" fill="url(#grid)"/>
+  <polygon points="0,0 373,0 373,129 639.4,111.5 661,510.9 0,518" fill="none" stroke="#1f2933" stroke-width="7" stroke-linejoin="miter"/>
 
   <!-- diagonals still to measure -->
   <g stroke="#2b6cb0" stroke-width="1" stroke-dasharray="2 5" fill="none">
     <line x1="0" y1="0" x2="373" y2="129"/>
     <line x1="0" y1="518" x2="373" y2="129"/>
-    <line x1="373" y1="129" x2="664" y2="511"/>
+    <line x1="373" y1="129" x2="661" y2="511"/>
   </g>
   <g font-size="12" fill="#2b6cb0" text-anchor="middle">
     <text transform="translate(215 64) rotate(19.1)">① ≈ 395 ?</text>
@@ -42,8 +42,8 @@
     <line x1="0" y1="-35" x2="55" y2="-35"/>
     <line x1="55" y1="-35" x2="145" y2="-35" stroke="#b3541e"/>
     <line x1="145" y1="-35" x2="373" y2="-35"/>
-    <line x1="0" y1="560" x2="664" y2="560"/>
-    <line x1="679.3" y1="109.3" x2="703.9" y2="508.4"/>
+    <line x1="0" y1="560" x2="661" y2="560"/>
+    <line x1="679.3" y1="109.3" x2="700.9" y2="508.4"/>
     <line x1="373" y1="133" x2="373" y2="514" stroke="#7b8794" stroke-width="0.9"/>
   </g>
   <g font-size="15" font-weight="600" fill="#1f2933" text-anchor="middle">
@@ -54,8 +54,8 @@
     <text x="26" y="-43" font-size="13">55 cm</text>
     <text x="100" y="-43" font-size="13" fill="#b3541e">90 cm door</text>
     <text x="259" y="-43" font-size="13">≈ 229 cm</text>
-    <text x="332" y="580">664 cm</text>
-    <text transform="translate(712 310) rotate(86.5)">≈ 400 cm</text>
+    <text x="330" y="580">661 cm</text>
+    <text transform="translate(710 310) rotate(86.9)">≈ 400 cm</text>
     <text transform="translate(388 400) rotate(90)" font-size="13" font-weight="400" fill="#52606d">≈ 385 cm</text>
   </g>
 
