@@ -140,7 +140,8 @@ furn(398, 131, 39, 182, "shelf 5×5", -90)
 furn(505, 118, 152, 205, "bed")
 furn(200, wall_y(290) - 96, 185, 90, "sofa")
 furn(5, 200, 36, 100, "console", -90)
-furn(609, 345, 48, 160, "dresser + TV", -90)
+furn(445, 425, 160, 48, "dresser + TV")
+furn(612, 330, 45, 110, "clothes rail", -90)
 
 # fixtures, positions estimated from photos
 def fixture(x, y, w, h, text, tx, ty, anchor="start"):
