@@ -26,7 +26,6 @@ WIN_GAP = 279.5                     # measured between the two long-wall windows
 WIN3_TOP, WIN3_W = 59.5, 129.5      # right wall, from corner D
 
 # ---- geometry -------------------------------------------------------------
-# Assumed square: corner A and corner B. Everything else follows from lengths.
 A, B, C, F = (0.0, 0.0), (TOP, 0.0), (TOP, NOTCH_DEPTH), (0.0, LEFT)
 
 
@@ -42,20 +41,11 @@ def outward(p, q):
     return (u[1], -u[0])
 
 
-# Long wall leaves F at the angle that puts it C_TO_BOTTOM away from C.
+# Drawn like a conventional floor plan: every corner square. The real room is
+# slightly off (right wall measures ~400, long wall is ~385 from C), which is noted
+# on the drawing but not drawn.
 tilt = 0.0
-for _ in range(50):
-    u = (math.cos(tilt), math.sin(tilt))
-    gap = (C[0] - F[0]) * -u[1] + (C[1] - F[1]) * u[0]      # distance C to line, negative = above
-    tilt += (abs(gap) - C_TO_BOTTOM) / dist(F, C) * -1
-E = add(F, mul((math.cos(tilt), math.sin(tilt)), BOTTOM))
-
-# D is NOTCH_WIDTH from C and RIGHT from E (the solution above the C-E line).
-ce = dist(C, E)
-a = (NOTCH_WIDTH**2 - RIGHT**2 + ce**2) / (2 * ce)
-h = math.sqrt(NOTCH_WIDTH**2 - a**2)
-u = unit(C, E)
-D = add(add(C, mul(u, a)), mul((u[1], -u[0]), h))
+D, E = (BOTTOM, NOTCH_DEPTH), (BOTTOM, LEFT)
 
 corners = [A, B, C, D, E, F]
 area = abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(corners, corners[1:] + corners[:1]))) / 2
@@ -136,12 +126,12 @@ def wall_y(x): return F[1] + (E[1] - F[1]) * x / BOTTOM
 
 # current furniture, sizes and positions estimated from photos
 furn(234, 5, 156, 78, "desk")
-furn(398, 131, 39, 182, "KALLAX 5×5 · 182×39", -90)
-furn(487, 126, 170, 216, "bed 170×216")
+furn(398, 133, 39, 182, "KALLAX 5×5 · 182×39", -90)
+furn(487, 133, 170, 216, "bed 170×216")
 furn(200, wall_y(290) - 96, 185, 90, "sofa")
 furn(5, 200, 36, 100, "VITTSJÖ 100×36", -90)
-furn(445, 425, 160, 48, "MALM 160×48 + TV")
-furn(612, 347, 45, 110, "clothes rail", -90)
+furn(445, 432, 160, 48, "MALM 160×48 + TV")
+furn(612, 353, 45, 110, "clothes rail", -90)
 
 # fixtures, positions estimated from photos
 def fixture(x, y, w, h, text, tx, ty, anchor="start"):
@@ -188,7 +178,7 @@ dim(B, C, 27, f"{num(NOTCH_DEPTH)} cm")
 dim(C, D, 20, f"{num(NOTCH_WIDTH)} cm")
 dim(D, w3a, 27, f"{num(WIN3_TOP)} cm", size=13)
 dim(w3a, w3b, 27, f"{num(WIN3_W)} cm window", WIN, size=13)
-dim(w3b, E, 27, f"≈ {round(dist(w3b, E))} cm (calculated)", GREY, dashed=True, size=13, weight=400, italic=True)
+dim(w3b, E, 27, f"≈ {round(dist(w3b, E))}–{round(RIGHT - WIN3_TOP - WIN3_W)} cm (calculated)", GREY, dashed=True, size=13, weight=400, italic=True)
 dim(D, E, 67, f"≈ {num(RIGHT)} cm")
 dim(w1a, F, 27, num(WIN1_LEFT), size=12)
 dim(w1b, w1a, 27, f"{num(WIN1_W)} cm window", WIN, size=13)
@@ -221,7 +211,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{X0} {Y0} {W} {H}" wi
     <text x="262" y="646">radiator / outlet / switch</text>
     <rect x="420" y="634" width="40" height="16" rx="2" fill="none" stroke="{GREY}" stroke-dasharray="4 3"/>
     <text x="468" y="646">current furniture</text>
-    <text x="-100" y="668" font-style="italic">Walls, door and windows are measured. Fixtures and furniture are placed by eye from photos.</text>
+    <text x="-100" y="668" font-style="italic">Drawn with square corners; the right wall measures about 400 cm in reality. Fixtures and furniture are placed by eye from photos.</text>
     <path d="M643 638V646M643 642H743M743 638V646" stroke="{INK}" stroke-width="1.5" fill="none"/>
     <text x="693" y="633" text-anchor="middle">1 m</text>
     <text x="693" y="660" text-anchor="middle">grid: 50 cm</text>
