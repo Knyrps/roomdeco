@@ -125,7 +125,7 @@ def wall_y(x): return F[1] + (E[1] - F[1]) * x / BOTTOM
 
 
 # current furniture, sizes and positions estimated from photos
-furn(234, 5, 156, 78, "desk")
+furn(190, 5, 200, 80, "desk 200×80")
 furn(398, 133, 39, 182, "KALLAX 5×5 · 182×39", -90)
 furn(487, 133, 170, 216, "bed 170×216")
 furn(200, wall_y(290) - 96, 185, 90, "sofa")
@@ -219,6 +219,42 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{X0} {Y0} {W} {H}" wi
 </svg>
 '''
 open(__file__.rsplit("/", 1)[0] + "/floorplan.svg", "w").write(svg)
+
+# ---- 3D room data (shared by the web walkthrough and the Blender renders) ----
+import json
+
+SILL, HEAD = 90.0, 225.0      # window sill / head height: estimated from photos
+DOOR_HEAD = 210.0             # door opening height: estimated from photos
+room = {
+    "units": "cm",
+    "ceiling": CEILING,
+    "corners": dict(zip("ABCDEF", [[round(v, 1) for v in p] for p in corners])),
+    # openings are measured along the wall from its "from" corner
+    "walls": [
+        {"from": "A", "to": "B", "exterior": False, "color": "white", "openings": [
+            {"type": "door", "start": DOOR_LEFT + trim, "end": DOOR_LEFT + trim + DOOR_OPENING, "sill": 0, "head": DOOR_HEAD,
+             "frameStart": DOOR_LEFT, "frameEnd": DOOR_LEFT + DOOR_FRAME}]},
+        {"from": "B", "to": "C", "exterior": False, "color": "white", "openings": []},
+        {"from": "C", "to": "D", "exterior": False, "color": "yellow", "openings": []},
+        {"from": "D", "to": "E", "exterior": True, "color": "white", "openings": [
+            {"type": "window", "start": WIN3_TOP, "end": WIN3_TOP + WIN3_W, "sill": SILL, "head": HEAD, "frame": "white"}]},
+        {"from": "E", "to": "F", "exterior": True, "color": "yellow", "openings": [
+            {"type": "window", "start": WIN2_RIGHT, "end": WIN2_RIGHT + WIN2_W, "sill": SILL, "head": HEAD, "frame": "white"},
+            {"type": "window", "start": BOTTOM - WIN1_LEFT - WIN1_W, "end": BOTTOM - WIN1_LEFT, "sill": SILL, "head": HEAD, "frame": "brown"}]},
+        {"from": "F", "to": "A", "exterior": False, "color": "white", "openings": []},
+    ],
+    # fixed things that cannot move; positions estimated from photos. x/y = plan position of the
+    # centre on the wall face, "wall" = which wall it sits on, w = width along the wall.
+    "fixtures": [
+        {"type": "radiator", "wall": "AB", "along": 37, "w": 32, "h": 100, "d": 16, "z": 12},
+        {"type": "radiator", "wall": "EF", "along": 183, "w": 92, "h": 58, "d": 14, "z": 12},
+        {"type": "switch", "wall": "AB", "along": 174, "w": 8, "h": 16, "d": 1.5, "z": 100},
+        {"type": "outlet", "wall": "FA", "along": 427, "w": 15, "h": 8, "d": 1.5, "z": 22},
+        {"type": "outlet", "wall": "EF", "along": 497, "w": 8, "h": 8, "d": 1.5, "z": 22},
+        {"type": "outlet", "wall": "EF", "along": 266, "w": 8, "h": 8, "d": 1.5, "z": 22},
+    ],
+}
+json.dump(room, open(__file__.rsplit("/", 1)[0] + "/web/room.json", "w"), indent=1)
 
 # ---- report ---------------------------------------------------------------
 if __name__ == "__main__":

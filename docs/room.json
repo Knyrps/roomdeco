@@ -1,0 +1,166 @@
+{
+ "units": "cm",
+ "ceiling": 279.0,
+ "corners": {
+  "A": [
+   0.0,
+   0.0
+  ],
+  "B": [
+   394.0,
+   0.0
+  ],
+  "C": [
+   394.0,
+   129.0
+  ],
+  "D": [
+   661.0,
+   129.0
+  ],
+  "E": [
+   661.0,
+   518.0
+  ],
+  "F": [
+   0.0,
+   518.0
+  ]
+ },
+ "walls": [
+  {
+   "from": "A",
+   "to": "B",
+   "exterior": false,
+   "color": "white",
+   "openings": [
+    {
+     "type": "door",
+     "start": 65.0,
+     "end": 155.0,
+     "sill": 0,
+     "head": 210.0,
+     "frameStart": 55.0,
+     "frameEnd": 165.0
+    }
+   ]
+  },
+  {
+   "from": "B",
+   "to": "C",
+   "exterior": false,
+   "color": "white",
+   "openings": []
+  },
+  {
+   "from": "C",
+   "to": "D",
+   "exterior": false,
+   "color": "yellow",
+   "openings": []
+  },
+  {
+   "from": "D",
+   "to": "E",
+   "exterior": true,
+   "color": "white",
+   "openings": [
+    {
+     "type": "window",
+     "start": 59.5,
+     "end": 189.0,
+     "sill": 90.0,
+     "head": 225.0,
+     "frame": "white"
+    }
+   ]
+  },
+  {
+   "from": "E",
+   "to": "F",
+   "exterior": true,
+   "color": "yellow",
+   "openings": [
+    {
+     "type": "window",
+     "start": 117.0,
+     "end": 247.0,
+     "sill": 90.0,
+     "head": 225.0,
+     "frame": "white"
+    },
+    {
+     "type": "window",
+     "start": 522.5,
+     "end": 645.0,
+     "sill": 90.0,
+     "head": 225.0,
+     "frame": "brown"
+    }
+   ]
+  },
+  {
+   "from": "F",
+   "to": "A",
+   "exterior": false,
+   "color": "white",
+   "openings": []
+  }
+ ],
+ "fixtures": [
+  {
+   "type": "radiator",
+   "wall": "AB",
+   "along": 37,
+   "w": 32,
+   "h": 100,
+   "d": 16,
+   "z": 12
+  },
+  {
+   "type": "radiator",
+   "wall": "EF",
+   "along": 183,
+   "w": 92,
+   "h": 58,
+   "d": 14,
+   "z": 12
+  },
+  {
+   "type": "switch",
+   "wall": "AB",
+   "along": 174,
+   "w": 8,
+   "h": 16,
+   "d": 1.5,
+   "z": 100
+  },
+  {
+   "type": "outlet",
+   "wall": "FA",
+   "along": 427,
+   "w": 15,
+   "h": 8,
+   "d": 1.5,
+   "z": 22
+  },
+  {
+   "type": "outlet",
+   "wall": "EF",
+   "along": 497,
+   "w": 8,
+   "h": 8,
+   "d": 1.5,
+   "z": 22
+  },
+  {
+   "type": "outlet",
+   "wall": "EF",
+   "along": 266,
+   "w": 8,
+   "h": 8,
+   "d": 1.5,
+   "z": 22
+  }
+ ]
+}

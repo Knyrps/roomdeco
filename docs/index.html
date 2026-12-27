@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Room 3D walkthrough</title>
+<meta name="claude:search" content="A walkable 3D model of an empty L-shaped room of about 31 square metres, built to scale from a measured floor plan. Walk around in first person or switch to an overview from above, and toggle the wall colours. It has a light oak floor, three windows, a panelled door and two radiators. Also called a 3D floor plan, room viewer or virtual room tour.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe7ee; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2933; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .panel { position: fixed; background: rgba(255,255,255,.88); border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,.14); backdrop-filter: blur(6px); }
+  #bar { top: 12px; left: 12px; padding: 8px; display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100vw - 24px); }
+  #bar .group { display: flex; gap: 0; border: 1px solid #cbd2d9; border-radius: 8px; overflow: hidden; }
+  #bar .label { align-self: center; font-size: 12px; color: #52606d; padding: 0 4px 0 6px; }
+  button { font: inherit; font-size: 13px; border: 0; background: #fff; color: #1f2933; padding: 7px 11px; cursor: pointer; }
+  button + button { border-left: 1px solid #cbd2d9; }
+  button[aria-pressed="true"] { background: #1f2933; color: #fff; }
+  #hint { bottom: 12px; left: 50%; transform: translateX(-50%); padding: 7px 12px; font-size: 12.5px; color: #3e4c59; white-space: nowrap; max-width: calc(100vw - 24px); overflow: hidden; text-overflow: ellipsis; }
+  #stick { position: fixed; left: 22px; bottom: 60px; width: 110px; height: 110px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 2px 10px rgba(0,0,0,.18); display: none; touch-action: none; }
+  #stick i { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: rgba(31,41,51,.75); }
+  @media (pointer: coarse) { #stick.on { display: block; } }
+  #err { top: 50%; left: 50%; transform: translate(-50%,-50%); padding: 16px 20px; display: none; max-width: 80vw; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="bar" class="panel">
+  <div class="group" role="group" aria-label="View">
+    <button id="walk" aria-pressed="true">Walk</button>
+    <button id="over" aria-pressed="false">Overview</button>
+  </div>
+  <span class="label">Walls</span>
+  <div class="group" id="schemes" role="group" aria-label="Wall colours"></div>
+</div>
+<div id="stick"><i></i></div>
+<div id="hint" class="panel"></div>
+<div id="err" class="panel"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
