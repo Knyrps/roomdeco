@@ -6,8 +6,8 @@ Styles: nordic, japandi, retro.  Views: lounge, media, nook, hifi.
 The last argument picks the media furniture on the left wall: "board" (low TV unit)
 or "wall" (long cube shelving for records, with hi-fi and TV on top).
 
-All three use the same furniture layout, so only colours, materials and
-accessories differ. Existing pieces (green sofa, KALLAX, MALM, bed, desk) are kept.
+All three use the same furniture layout and the same white walls, so only
+materials, textiles and accessories differ. Existing pieces (green sofa, KALLAX, MALM, bed, desk) are kept.
 """
 import sys, os, math, random
 import bpy
@@ -17,10 +17,12 @@ from rb import W, lbox, cyl, sphere, soft, empty, place, paint, textured, Frame,
 
 LAMP = rb.ROOM["ceilingLight"]
 
+WHITE = "#f4f1ea"      # one warm white on every wall, in all three styles
+
 STYLES = {
     "nordic": dict(
         title="Nordic light",
-        wall="#f3efe7", accent="#cbd3c0",                       # warm white + pale sage
+        wall=WHITE, accent=WHITE,
         wood="white_oak_veneer", wood_value=1.0,
         curtain="#f4f1ea", rug=("wool_boucle", "#e9e3d6", 0.55),
         duvet="#f4f2ee", pillow="#e4dccb", throw="#a9b59b",
@@ -31,7 +33,7 @@ STYLES = {
     ),
     "japandi": dict(
         title="Japandi calm",
-        wall="#ebe3d6", accent="#d8c8b2",                       # greige + warm sand
+        wall=WHITE, accent=WHITE,
         wood="oak_veneer_01", wood_value=1.0,
         curtain="#efe6d6", rug=("rough_linen", "#cdb894", 0.45),
         duvet="#e9e1d2", pillow="#cfc0a8", throw="#6f6558",
@@ -42,7 +44,7 @@ STYLES = {
     ),
     "retro": dict(
         title="Soft mid-century",
-        wall="#f2eadb", accent="#e3bfa0",                       # cream + light apricot clay
+        wall=WHITE, accent=WHITE,
         wood="mocha_oak_veneer", wood_value=1.15,
         curtain="#f3ead8", rug=("poly_wool_herringbone", "#d9b48a", 0.45),
         duvet="#f1e8d8", pillow="#d9a066", throw="#3f5f5a",
