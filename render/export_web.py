@@ -66,7 +66,7 @@ def build_parts(style):
     add("wing", styles.wing_chair(textured("wingchair", "poly_wool_herringbone", scale=0.22, tint="#d8ccb4", tint_mix=0.35, value=1.15), paint("chairleg", "#3a2a1f", 0.5)))
     add("chair", styles.office_chair())
     desk = add("desk", styles.desk())
-    put(rb.model("desk_lamp_arm_01", 0, 0), desk, -0.85, 0.15, 0.75, 200)
+    put(rb.model("desk_lamp_arm_01", 0, 0), desk, -0.85, 0.06, 0.75, 200)
 
     malm = add("malm", styles.malm(white))                      # free-standing dresser, with a lamp and a vase
     put(styles.table_lamp(0, 0, 0, s["lamp_shade"], lampbase), malm, 0.56, 0, 0.78)
@@ -149,8 +149,12 @@ for i, style in enumerate(styles.STYLES):
     if i == 0:
         groups = {}
         for name, e in G.items():
-            if name in ("curtains", "art_long"):
+            if name in ("curtains", "art_long", "chair"):   # the desk chair rolls out of the way
                 rects = []
+            elif name.startswith("plant"):                  # only the pot blocks, not the leaves
+                rects = [[-0.18, 0.18, -0.18, 0.18]]
+            elif name == "desk":                            # the lamp arm reaches past the top
+                rects = [[-1.0, 1.0, -0.4, 0.4]]
             elif name in fixed:                 # one rectangle per piece, so the gaps between them stay walkable
                 rects = [r for r in (footprint(e, meshes_under(c)) for c in e.children) if r]
             else:

@@ -270,7 +270,7 @@ const emptyLamp = [globe, cord];
 scene.add(lamp);
 
 // ---- movement ---------------------------------------------------------------
-const MARGIN = 0.28;
+const MARGIN = 0.22;
 const { A, B, C, E } = corner;
 let blockers = [];
 function inside(x, z) {
@@ -372,7 +372,7 @@ const area = { desk: 'window', sofa: 'shelf', wardrobe: 'door', tv: 'towers' };
 const loader = new GLTFLoader();
 const loaded = {};
 let layout = null, current = 'empty', seated = null, standPos = null, seats = [];
-const BODY = 0.22;                                // how close one can get to furniture, metres
+const BODY = 0.15;                                // how close one can get to furniture, metres
 
 // Where every group stands (plan cm, rotation in degrees clockwise) for the chosen options.
 // A group that is not listed is hidden.
@@ -390,17 +390,17 @@ function arrangement() {
   } else {
     P.sofa = [276, 470, 180]; P.rug = [228, 345, 0]; P.table = [232, 362, 90];
   }
-  P.wing = a.sofa === 'window' ? [345, 250, 90] : a.desk === 'door' ? [190, 408, 160] : [505, 452, 150];
+  P.wing = a.sofa === 'window' ? [345, 225, 90] : a.desk === 'door' ? [190, 408, 160] : [496, 448, 150];
   if (a.desk === 'door') { P.desk = [290, 45, 0]; P.chair = [300, 112, 195]; }
   else { P.desk = [276, 478, 180]; P.chair = [272, 408, -8]; }
   if (a.wardrobe === 'door') P.wardrobe4 = [286, 29, 0]; else P.wardrobe3 = [632, 440, 90];
-  if (dresserCarriesTv) P[a.tv === 'towers' ? 'tvC' : 'tvD'] = [24.5, 221, -90];
+  if (dresserCarriesTv) P[a.tv === 'towers' ? 'tvC' : 'tvD'] = [25, 221, -90];
   else {
-    P[a.tv === 'towers' ? 'tvB' : 'tvA'] = a.tv === 'towers' ? [20.5, 250, -90] : [23, 258, -90];
+    P[a.tv === 'towers' ? 'tvB' : 'tvA'] = a.tv === 'towers' ? [24, 242, -90] : [24, 258, -90];
     P.malm = a.wardrobe === 'door' ? [637, 440, 90] : a.desk === 'door' ? [318, 494, 180] : [268, 25, 0];
   }
-  P.plant1 = a.sofa === 'window' ? [396, 482, 40] : a.desk === 'door' ? [190, 495, 40] : [402, 496, 40];
-  P.plant2 = [574, 492, 120];
+  P.plant1 = a.sofa === 'window' ? [396, 480, 0] : a.desk === 'door' ? [190, 490, 0] : [402, 482, 0];
+  P.plant2 = [582, 488, 0];
   return P;
 }
 
@@ -427,6 +427,7 @@ function applyArrangement() {
     for (const [x0, x1, y0, y1] of rects) {
       const c = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([lx, ly]) => toWorld(place, lx, ly));
       blockers.push({
+        name,
         x0: Math.min(...c.map((q) => q[0])) - BODY, x1: Math.max(...c.map((q) => q[0])) + BODY,
         z0: Math.min(...c.map((q) => q[1])) - BODY, z1: Math.max(...c.map((q) => q[1])) + BODY,
       });
@@ -459,6 +460,7 @@ async function setFurnishing(name) {
   standUp();
   for (const [k, g] of Object.entries(loaded)) g.visible = k === name;
   $('areas').hidden = name === 'empty';
+  $('arrange').hidden = name === 'empty';
   if (name === 'empty') { blockers = []; seats = []; applyScheme('today'); return; }
   applyScheme('white');
   try {
@@ -509,6 +511,7 @@ function standUp() {
   state.pos.y = EYE;
 }
 
+$('arrange').onclick = () => { const open = $('areas').classList.toggle('open'); $('arrange').setAttribute('aria-expanded', String(open)); $('arrange').setAttribute('aria-pressed', String(open)); };
 $('sit').onclick = () => { if (seated) standUp(); else { const s = nearestSeat(); if (s) sitDown(s); } };
 addEventListener('keydown', (e) => { if (e.code === 'KeyE' || e.code === 'Space') { e.preventDefault(); $('sit').click(); } });
 
@@ -581,7 +584,10 @@ for (const [key, def] of Object.entries(AREAS)) {
     b.onclick = () => setArea(key, value);
     group.append(b);
   }
-  $('areas').append(label, group);
+  const pair = document.createElement('span');
+  pair.className = 'pair';
+  pair.append(label, group);
+  $('areas').append(pair);
 }
 for (const [name, label] of Object.entries(FURNISHINGS)) {
   const b = document.createElement('button');
@@ -595,7 +601,7 @@ setMode('walk');
 setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'nordic');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {

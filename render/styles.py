@@ -484,18 +484,18 @@ LAYOUTS = {
     # A: sofa backs onto the cube shelf and faces the TV on the left wall; desk by the door.
     "a": dict(sofa=(349, 258, 90), wing=(190, 408, 160), rug=(198, 258), table=(208, 258, 0),
               desk=(290, 45, 0), chair=(300, 112, 195), desk_lamp=(205, 30, 200),
-              malm=(318, 494, 180), malm_decor=True, media_at=(20.5, 250), tv_on_malm=False,
-              wardrobe=(632, 440, 90, 1.50, 3), plant1=(190, 495), plant2=(574, 492), art_x=(296, 352)),
+              malm=(318, 494, 180), malm_decor=True, media_at=(24, 242), tv_on_malm=False,
+              wardrobe=(632, 440, 90, 1.50, 3), plant1=(190, 490), plant2=(582, 488), art_x=(296, 352)),
     # B: sofa stays on the window wall, open floor in the middle; the dresser carries the TV.
-    "b": dict(sofa=(276, 470, 180), wing=(345, 250, 90), rug=(228, 345), table=(232, 362, 90),
+    "b": dict(sofa=(276, 470, 180), wing=(345, 225, 90), rug=(228, 345), table=(232, 362, 90),
               desk=(290, 45, 0), chair=(300, 112, 195), desk_lamp=(205, 30, 200),
               malm=None, malm_decor=False, media_at=(24.5, 221), tv_on_malm=True,
-              wardrobe=(632, 440, 90, 1.50, 3), plant1=(396, 482), plant2=(574, 492), art_x=(250, 306)),
+              wardrobe=(632, 440, 90, 1.50, 3), plant1=(396, 480), plant2=(582, 488), art_x=(250, 306)),
     # C: desk moves to the window wall, wardrobe to the door wall, dresser and wing chair into the nook.
-    "c": dict(sofa=(349, 232, 90), wing=(505, 452, 150), rug=(198, 232), table=(208, 232, 0),
+    "c": dict(sofa=(349, 232, 90), wing=(496, 448, 150), rug=(198, 232), table=(208, 232, 0),
               desk=(276, 478, 180), chair=(272, 408, -8), desk_lamp=(355, 500, 20),
-              malm=(637, 440, 90), malm_decor=False, media_at=(20.5, 250), tv_on_malm=False,
-              wardrobe=(286, 29, 0, 2.00, 4), plant1=(402, 496), plant2=(574, 494), art_x=(250, 306)),
+              malm=(637, 440, 90), malm_decor=False, media_at=(24, 242), tv_on_malm=False,
+              wardrobe=(286, 29, 0, 2.00, 4), plant1=(402, 482), plant2=(582, 488), art_x=(250, 306)),
 }
 
 
