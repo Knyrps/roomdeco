@@ -44,6 +44,8 @@ def _bsdf(nodes):
 
 
 def paint(name, color, rough=0.9, metal=0.0, bump=0.0, bump_scale=300.0, sheen=0.0, emit=0.0):
+    if EXPORT:
+        bump = 0.0
     key = ("paint", name, color, rough, metal, bump, sheen, emit)
     if key in _mats:
         return _mats[key]
@@ -72,8 +74,42 @@ def paint(name, color, rough=0.9, metal=0.0, bump=0.0, bump_scale=300.0, sheen=0
     return m
 
 
+EXPORT = False       # True while building scenes for the web walkthrough: plain colours instead of
+                     # box-projected textures and custom shaders, which glTF cannot carry
+_avg = {}
+
+
+def _average_color(asset, res="2k"):
+    """Mean colour of a texture's diffuse map, linear RGB."""
+    if asset not in _avg:
+        img = bpy.data.images.load(assets.texture(asset, res, ("Diffuse",))["Diffuse"], check_existing=True)
+        px = np.empty(img.size[0] * img.size[1] * 4, dtype=np.float32)
+        img.pixels.foreach_get(px)
+        c = px.reshape(-1, 4)[::97, :3].mean(axis=0)
+        _avg[asset] = [float(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4) for x in c]
+    return _avg[asset]
+
+
+def _flat(name, asset, tint, tint_mix, value, rough=0.8):
+    key = ("flat", name, asset, tint, tint_mix, value)
+    if key in _mats:
+        return _mats[key]
+    c = [min(1.0, x * value) for x in _average_color(asset)]
+    if tint:
+        t = srgb(tint)
+        c = [a * b for a, b in zip(c, t)] if tint_mix <= 0 else [a + (b - a) * tint_mix for a, b in zip(c, t)]
+    m, n, l = _new(name)
+    b = _bsdf(n)
+    b.inputs["Base Color"].default_value = c[:3] + [1.0]
+    b.inputs["Roughness"].default_value = rough
+    _mats[key] = m
+    return m
+
+
 def textured(name, asset, scale=1.0, tint=None, tint_mix=0.0, rough_mul=1.0, bump=1.0, res="2k", rot=0.0, value=1.0):
     """Poly Haven PBR texture, box-projected in object space (scale = metres per tile)."""
+    if EXPORT:
+        return _flat(name, asset, tint, tint_mix, value)
     key = ("tex", name, asset, scale, tint, tint_mix, rough_mul, rot, value)
     if key in _mats:
         return _mats[key]
@@ -158,6 +194,18 @@ def sheer(name, color, translucency=0.5):
     key = ("sheer", color, translucency)
     if key in _mats:
         return _mats[key]
+    if EXPORT:
+        m, n, l = _new(name)
+        b = _bsdf(n)
+        b.inputs["Base Color"].default_value = srgb(color)
+        b.inputs["Roughness"].default_value = 0.95
+        b.inputs["Alpha"].default_value = 0.82
+        try:
+            m.surface_render_method = 'BLENDED'
+        except Exception:
+            pass
+        _mats[key] = m
+        return m
     m, n, l = _new(name)
     out = next(x for x in n if x.type == 'OUTPUT_MATERIAL')
     b = _bsdf(n)

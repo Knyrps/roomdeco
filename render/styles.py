@@ -384,6 +384,8 @@ def shade_mat(color, strength=6.0):
     key = ("shade", color, strength)
     if key in rb._mats:
         return rb._mats[key]
+    if rb.EXPORT:
+        return paint("shade", color, 0.9, emit=1.6)
     m = rb.sheer("shade", color, 0.5)
     n, l = m.node_tree.nodes, m.node_tree.links
     out = next(x for x in n if x.type == 'OUTPUT_MATERIAL')

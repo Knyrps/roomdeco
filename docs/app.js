@@ -1,6 +1,7 @@
 // Walkable 3D model of the room. Geometry comes from room.json, which floorplan.py
 // writes from the measurements. Plan x/y (cm) map to world x/z (m); y is up.
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const $ = (id) => document.getElementById(id);
 const fail = (msg) => { $('err').style.display = 'block'; $('err').textContent = msg; };
@@ -265,12 +266,15 @@ globe.position.copy(lamp.position);
 const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.55), new THREE.MeshStandardMaterial({ color: '#f2f2f2' }));
 cord.position.set(lamp.position.x, H - 0.275, lamp.position.z);
 world.add(globe, cord);
+const emptyLamp = [globe, cord];
 scene.add(lamp);
 
 // ---- movement ---------------------------------------------------------------
 const MARGIN = 0.28;
 const { A, B, C, E } = corner;
+let blockers = [];
 function inside(x, z) {
+  for (const b of blockers) if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) return false;
   const main = x > A.x + MARGIN && x < B.x - MARGIN && z > A.y + MARGIN && z < E.y - MARGIN;
   const band = x > A.x + MARGIN && x < E.x - MARGIN && z > C.y + MARGIN && z < E.y - MARGIN;
   return main || band;
@@ -281,13 +285,14 @@ const keys = new Set();
 const stick = { x: 0, y: 0 };
 
 function setMode(mode) {
+  if (mode !== 'walk' && typeof standUp === 'function' && seated) standUp();
   state.mode = mode;
   ceilingGroup.visible = mode === 'walk';
   $('walk').setAttribute('aria-pressed', String(mode === 'walk'));
   $('over').setAttribute('aria-pressed', String(mode === 'over'));
   $('stick').classList.toggle('on', mode === 'walk');
   $('hint').textContent = mode === 'walk'
-    ? (matchMedia('(pointer: coarse)').matches ? 'Drag to look around · use the pad to walk' : 'Drag to look around · W A S D or arrow keys to walk')
+    ? (matchMedia('(pointer: coarse)').matches ? 'Drag to look around · use the pad to walk · tap Sit near a seat' : 'Drag to look around · W A S D or arrow keys to walk · E to sit')
     : 'Drag to turn the room · scroll or pinch to zoom';
 }
 
@@ -352,7 +357,95 @@ for (const [name, s] of Object.entries(SCHEMES)) {
   $('schemes').append(b);
 }
 
+// ---- furnished versions -------------------------------------------------------
+// Each style is a glTF file exported from the Blender scenes (render/export_web.py);
+// layout.json lists where one can sit and which floor areas furniture takes up.
+const FURNISHINGS = { empty: 'Empty', nordic: 'Nordic', japandi: 'Japandi', retro: 'Mid-century' };
+const loader = new GLTFLoader();
+const loaded = {};
+let layout = null, current = 'empty', seated = null, standPos = null;
+const BODY = 0.22;                                // how close one can get to furniture, metres
+
+async function setFurnishing(name) {
+  for (const b of $('styles').children) b.setAttribute('aria-pressed', String(b.dataset.style === name));
+  current = name;
+  standUp();
+  for (const [k, g] of Object.entries(loaded)) g.visible = k === name;
+  emptyLamp.forEach((o) => { o.visible = name === 'empty'; });
+  if (name === 'empty') { blockers = []; applyScheme('today'); return; }
+  applyScheme('white');
+  try {
+    if (!layout) layout = await (await fetch('./scenes/layout.json')).json();
+    if (!loaded[name]) {
+      $('loading').hidden = false;
+      const gltf = await loader.loadAsync(`./scenes/${name}.glb`);
+      gltf.scene.traverse((o) => {
+        if (!o.isMesh) return;
+        o.castShadow = o.receiveShadow = true;
+        if (o.material.transparent || o.material.emissiveIntensity > 0.5 && o.material.emissive.getHex()) o.castShadow = false;
+      });
+      loaded[name] = gltf.scene;
+      world.add(gltf.scene);
+    }
+  } catch (e) {
+    fail('Could not load the furniture for this style.');
+    throw e;
+  } finally {
+    $('loading').hidden = true;
+  }
+  if (current !== name) { loaded[name].visible = false; return; }
+  loaded[name].visible = true;
+  blockers = layout.blockers.map((b) => ({ x0: b.x0 * M - BODY, x1: b.x1 * M + BODY, z0: b.y0 * M - BODY, z1: b.y1 * M + BODY }));
+  if (!inside(state.pos.x, state.pos.z)) state.pos.set(1.1, EYE, 1.55);     // do not start inside a piece
+}
+
+function nearestSeat() {
+  if (!layout || current === 'empty' || state.mode !== 'walk') return null;
+  let best = null, bestD = 1.25;
+  for (const s of layout.seats) {
+    const d = Math.hypot(s.x * M - state.pos.x, s.y * M - state.pos.z);
+    if (d < bestD) { best = s; bestD = d; }
+  }
+  return best;
+}
+
+function sitDown(s) {
+  standPos = state.pos.clone();
+  seated = s;
+  state.pos.set(s.x * M, s.eye, s.y * M);
+  state.yaw = s.yaw;
+  state.pitch = -0.05;
+}
+
+function standUp() {
+  if (!seated) return;
+  seated = null;
+  state.pos.copy(standPos);
+  state.pos.y = EYE;
+}
+
+$('sit').onclick = () => { if (seated) standUp(); else { const s = nearestSeat(); if (s) sitDown(s); } };
+addEventListener('keydown', (e) => { if (e.code === 'KeyE' || e.code === 'Space') { e.preventDefault(); $('sit').click(); } });
+
+function updateSitButton() {
+  const b = $('sit');
+  const s = seated ? null : nearestSeat();
+  const text = seated ? 'Stand up' : s ? `Sit: ${s.name}` : '';
+  b.hidden = !text;
+  if (text && b.textContent !== text) b.textContent = text;
+}
+
 function step(dt) {
+  updateSitButton();
+  if (state.mode === 'walk' && seated) {
+    const moving = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].some((k) => keys.has(k)) || Math.hypot(stick.x, stick.y) > 0.5;
+    if (moving) standUp();
+    else {
+      camera.position.copy(state.pos);
+      camera.rotation.set(state.pitch, state.yaw, 0, 'YXZ');
+      return;
+    }
+  }
   if (state.mode === 'walk') {
     let f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - stick.y;
     let s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + stick.x;
@@ -386,11 +479,19 @@ function resize() {
 }
 addEventListener('resize', resize);
 resize();
+for (const [name, label] of Object.entries(FURNISHINGS)) {
+  const b = document.createElement('button');
+  b.textContent = label;
+  b.dataset.style = name;
+  b.onclick = () => setFurnishing(name);
+  $('styles').append(b);
+}
 applyScheme('today');
 setMode('walk');
+setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'nordic');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme };
+window.roomView = { state, setMode, applyScheme, setFurnishing, sitDown, standUp, get layout() { return layout; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
