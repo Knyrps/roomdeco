@@ -271,50 +271,49 @@ def cube_unit(mat, cols=4, rows=2):
     return e, (lambda c, r: (-Wd / 2 + T + (c + 0.5) * cell + c * t, T + r * (cell + t))), Wd, Hh
 
 
-def hifi_wall(mat, box_mat, covers, books, wood):
-    """Two 4x2 cube units side by side: 2.94 m of record storage with the hi-fi and TV on top."""
+def hifi_wall(mat, box_mat, covers, books, wood, board):
+    """Two 2x2 cube towers (8 cubes) either side of a low TV board; hi-fi on the tower tops."""
     e = empty("hifiwall")
     rnd = random.Random(7)
     black = paint("hifiblack", "#161617", 0.4)
     silver = paint("hifisilver", "#b9bbbe", 0.3, metal=1.0)
+    board.parent = e                                              # 1.40 m wide, between the towers
     for half in (-1, 1):
-        u, cell_at, Wd, Hh = cube_unit(mat)
+        u, cell_at, Wd, Hh = cube_unit(mat, 2, 2)
         u.parent = e
-        u.location = (half * Wd / 2, 0, 0)
+        u.location = (half * (0.70 + Wd / 2 + 0.01), 0, 0)
         for r in range(2):
-            for c in range(4):
+            for c in range(2):
                 x, z = cell_at(c, r)
-                gc = c if half < 0 else c + 4                    # column 0..7 across both units
-                if (r == 0 and gc in (0, 1, 2, 3, 4, 5)) or (r == 1 and gc in (0, 1, 5)):
-                    bx = x - 0.155                                 # LPs standing upright
-                    stop = x + 0.155 - (0.06 if rnd.random() < 0.4 else 0)
+                kind = {(-1, 0, 0): "lp", (-1, 1, 0): "lp", (-1, 0, 1): "lp", (-1, 1, 1): "cd",
+                        (1, 0, 0): "lp", (1, 1, 0): "box", (1, 0, 1): "lp", (1, 1, 1): "box"}[(half, c, r)]
+                if kind == "lp":                                   # LPs standing upright
+                    bx = x - 0.155
+                    stop = x + 0.155 - (0.07 if rnd.random() < 0.5 else 0)
                     while bx < stop:
                         w = rnd.uniform(0.004, 0.009)
                         lbox("lp", (bx + w / 2, -0.02, z + 0.158), (w, 0.315, 0.315), rnd.choice(covers), u, 0, rot=(0, rnd.uniform(-0.02, 0.02), 0))
                         bx += w + 0.0012
-                elif r == 0:
+                elif kind == "box":
                     lbox("box", (x, -0.005, z + 0.163), (0.325, 0.36, 0.32), box_mat, u, 0.012)
-                elif gc in (2, 6):
-                    bx = x - 0.15
-                    while bx < x + 0.10:
-                        w = rnd.uniform(0.018, 0.04)
-                        h = rnd.uniform(0.19, 0.28)
-                        lbox("book", (bx + w / 2, -0.03, z + h / 2), (w - 0.002, 0.19, h), rnd.choice(books), u, 0.002)
-                        bx += w
-                elif gc == 3:
-                    lbox("cdstack", (x, -0.03, z + 0.07), (0.28, 0.14, 0.14), rnd.choice(books), u, 0.003)
-                    lbox("bowl", (x + 0.02, -0.03, z + 0.165), (0.14, 0.14, 0.05), wood, u, 0.02)
+                else:                                              # CDs in two rows
+                    for row in range(2):
+                        bx = x - 0.15
+                        while bx < x + 0.14:
+                            w = rnd.uniform(0.009, 0.011)
+                            lbox("cd", (bx + w / 2, -0.09, z + 0.063 + row * 0.15), (w - 0.001, 0.142, 0.125), rnd.choice(covers), u, 0)
+                            bx += w
     top = 0.766
-    # hi-fi separates are 43 cm wide, wider than a cube, so they sit on top
-    place_local = lambda o, x, z=top: (setattr(o, "parent", e), setattr(o, "location", (x, 0, z)))
-    for x in (-1.33, 1.33):
-        place_local(speaker(), x)
-    place_local(turntable(), -0.92)
-    lbox("amp", (-0.40, 0.0, top + 0.065), (0.43, 0.32, 0.12), black, e, 0.005)
-    lbox("cdplayer", (-0.40, 0.0, top + 0.175), (0.43, 0.30, 0.085), black, e, 0.005)
-    cyl("knob", (-0.30, -0.165, top + 0.065), 0.028, 0.02, silver, e, rot=(math.pi / 2, 0, 0))
-    lbox("tray", (-0.44, -0.151, top + 0.185), (0.16, 0.004, 0.018), silver, e, 0)
-    place_local(tv(), 0.50)
+    put = lambda o, x, z=top: (setattr(o, "parent", e), setattr(o, "location", (x, 0, z)))
+    # hi-fi separates are 43 cm wide, wider than a cube, so they go on the tower tops
+    put(turntable(), -1.20)
+    put(speaker(), -0.86)
+    lbox("amp", (1.19, 0.0, top + 0.065), (0.43, 0.32, 0.12), black, e, 0.005)
+    lbox("cdplayer", (1.19, 0.0, top + 0.175), (0.43, 0.30, 0.085), black, e, 0.005)
+    cyl("knob", (1.30, -0.165, top + 0.065), 0.028, 0.02, silver, e, rot=(math.pi / 2, 0, 0))
+    lbox("tray", (1.15, -0.151, top + 0.185), (0.16, 0.004, 0.018), silver, e, 0)
+    put(speaker(), 0.85)
+    put(tv(), 0.0, 0.45)
     return e
 
 
@@ -493,10 +492,11 @@ def build(style, media="board"):
     place(malm(white), 318, 494, 180)
 
     # new, option "board": a low media unit on the left wall with TV, turntable and a few records
-    # new, option "wall": 2.94 m of cube shelving for the LP collection, hi-fi and TV on top
+    # new, option "wall": two 2x2 cube towers (8 cubes) for LPs and CDs, hi-fi on top, TV board between
     body = white if style == "nordic" else wood
     if media == "wall":
-        e = hifi_wall(body, fabric("hifibox", s["box"], mix=0.85), covers, books, wood)
+        board = lowboard(body, wood, metal if style != "nordic" else wood, w=1.40, h=0.45, doors=3, slatted=(style == "retro"))
+        e = hifi_wall(body, fabric("hifibox", s["box"], mix=0.85), covers, books, wood, board)
         e.rotation_euler = (0, 0, math.pi / 2)
         e.location = W(20.5, 250)
     else:
