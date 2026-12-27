@@ -228,9 +228,9 @@ def stool():
 
 
 def drying_rack(wood, rope, metal, drop=0.12):
-    """Ceiling-hung drying frame (Hangbird 70 x 100: 71 x 107 cm), origin at the ceiling above its centre."""
+    """Ceiling-hung drying frame (Hangbird 70 x 150: 71 x 157 cm), origin at the ceiling above its centre."""
     e = empty("rack")
-    Lx, Ly, t = 1.07, 0.71, 0.033
+    Lx, Ly, t = 1.57, 0.71, 0.033
     z = -drop - t / 2
     for sy in (-1, 1):
         lbox("rail", (0, sy * (Ly - t) / 2, z), (Lx, t, t), wood, e, 0.004)
@@ -239,7 +239,7 @@ def drying_rack(wood, rope, metal, drop=0.12):
         for sy in (-1, 1):                                   # four ropes up to ceiling hooks
             cyl("rope", (sx * (Lx / 2 - 0.06), sy * (Ly - t) / 2, -drop / 2), 0.003, drop, rope, e, segs=8)
             cyl("hook", (sx * (Lx / 2 - 0.06), sy * (Ly - t) / 2, -0.012), 0.012, 0.024, metal, e, segs=12)
-    for k in range(9):                                       # nine lines of 1 m
+    for k in range(9):                                       # nine lines
         y = -Ly / 2 + t + (k + 0.5) * (Ly - 2 * t) / 9
         cyl("line", (0, y, z), 0.0022, Lx - 2 * t, rope, e, segs=6, rot=(0, math.pi / 2, 0))
     return e
@@ -501,7 +501,7 @@ def art(frame, u, z, w, h, frame_mat, colors, seed=0):
 
 
 # ---- scene ----------------------------------------------------------------------
-RACK = (478, 470, 0)      # centre of the drying frame on the plan; long side along the window wall
+RACK = (498, 470, 0)      # centre of the drying frame on the plan; long side along the window wall
 
 # Furniture layouts (plan cm; rot: 0 = facing the long window wall, 90 = facing the left wall,
 # 180 = facing the door wall, -90 = facing the right wall).

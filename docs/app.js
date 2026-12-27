@@ -567,7 +567,7 @@ const STATUS = { keep: 'You already own this', new: 'To buy', optional: 'Nice to
 function optionRows(id, it) {
   const wrap = document.createElement('div');
   wrap.className = 'options';
-  const chosen = choices[id] ?? 0;
+  const chosen = choices[id] ?? (it.status === 'optional' ? -1 : 0);
   const row = (idx, label, sub, price, url) => {
     const l = document.createElement('label');
     l.className = 'opt';
@@ -610,8 +610,8 @@ function renderCard() {
 function shopping() {
   const rows = [];
   for (const [id, it] of Object.entries(items)) {
-    if (!it.options?.length) continue;
-    const idx = choices[id] ?? 0;
+    if (!it?.options?.length) continue;
+    const idx = choices[id] ?? (it.status === 'optional' ? -1 : 0);
     rows.push({ id, it, option: idx >= 0 ? it.options[idx] : null });
   }
   return rows;
@@ -627,7 +627,7 @@ function renderList() {
   close.className = 'close'; close.textContent = 'Close'; close.onclick = () => { list.hidden = true; };
   const h = document.createElement('h2'); h.textContent = 'Shopping list';
   const lead = document.createElement('p'); lead.className = 'size';
-  lead.textContent = 'Tap a line to see the piece and change the choice. Prices are as found on the shop pages and can change.';
+  lead.textContent = `Tap a line to see the piece and change the choice. Prices as found on the shop pages${items._checked ? ' on ' + items._checked : ''}; they can change.`;
   list.append(close, h, lead);
   for (const r of rows) {
     const line = document.createElement('button');
