@@ -49,6 +49,22 @@
     <text x="80" y="539" fill="#0f766e">122.5 cm window</text>
   </g>
 
+  <!-- window 2 on bottom wall: 130 cm wide incl. frame, 117 cm from right corner; sashes unknown -->
+  <line x1="414" y1="513.6" x2="544" y2="512.2" stroke="#ffffff" stroke-width="8"/>
+  <line x1="414" y1="513.6" x2="544" y2="512.2" stroke="#0f766e" stroke-width="2.5"/>
+  <path d="M414 508.6V518.6M544 507.2V517.2" stroke="#1f2933" stroke-width="3"/>
+  <text x="479" y="500" font-size="12" fill="#0f766e" text-anchor="middle">Window</text>
+  <g stroke-width="1.2" fill="none" marker-start="url(#tick)" marker-end="url(#tick)">
+    <line x1="138.5" y1="545" x2="414" y2="545" stroke="#7b8794" stroke-dasharray="6 4"/>
+    <line x1="414" y1="545" x2="544" y2="545" stroke="#0f766e"/>
+    <line x1="544" y1="545" x2="661" y2="545" stroke="#1f2933"/>
+  </g>
+  <g font-size="13" font-weight="600" text-anchor="middle">
+    <text x="276" y="539" fill="#7b8794" font-weight="400" font-style="italic">≈ 275 cm (calculated)</text>
+    <text x="479" y="539" fill="#0f766e">130 cm window</text>
+    <text x="602" y="539" fill="#1f2933">117 cm</text>
+  </g>
+
   <!-- measured dimensions -->
   <g stroke="#1f2933" stroke-width="1.2" fill="none" marker-start="url(#tick)" marker-end="url(#tick)">
     <line x1="0" y1="-75" x2="373" y2="-75"/>
