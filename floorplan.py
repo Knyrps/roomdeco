@@ -19,6 +19,7 @@ NOTCH_WIDTH = 267.0     # C-D
 RIGHT = 400.0           # D-E, +/- 3
 BOTTOM = 661.0          # F-E
 C_TO_BOTTOM = 385.0     # from C straight to the long wall, freehand
+CEILING = 279.0
 WIN1_LEFT, WIN1_W = 16.0, 122.5     # from corner F
 WIN2_RIGHT, WIN2_W = 117.0, 130.0   # from corner E
 WIN_GAP = 279.5                     # measured between the two long-wall windows (drawn ~4 cm shorter)
@@ -61,6 +62,7 @@ area = abs(sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(corners, corners[1:] + 
 
 # ---- drawing --------------------------------------------------------------
 INK, GREY, DOOR, WIN, DIAG = "#1f2933", "#7b8794", "#b3541e", "#0f766e", "#2b6cb0"
+YELLOW, FIX = "#e5a700", "#6b46c1"
 out = []
 
 
@@ -116,16 +118,42 @@ out.append(f'<polygon points="{pts}" fill="#f7f4ee"/>')
 out.append(f'<polygon points="{pts}" fill="url(#grid)"/>')
 out.append(f'<polygon points="{pts}" fill="none" stroke="{INK}" stroke-width="7" stroke-linejoin="miter"/>')
 
-# diagonals worth checking, with the length this drawing predicts
-for i, (p, q) in enumerate([(A, C), (F, C), (C, E)]):
-    out.append(f'<line x1="{f(p[0])}" y1="{f(p[1])}" x2="{f(q[0])}" y2="{f(q[1])}" stroke="{DIAG}" stroke-width="1" stroke-dasharray="2 5"/>')
-    ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
-    while ang >= 90: ang -= 180
-    while ang < -90: ang += 180
-    r = math.radians(ang)
-    mid = add(along(p, q, dist(p, q) * (0.62 if i == 0 else 0.5)), (11 * math.sin(r), -11 * math.cos(r)))
-    out.append(f'<text transform="translate({xy(mid).replace(",", " ")}) rotate({f(ang)})" font-size="12" fill="{DIAG}" '
-               f'text-anchor="middle">{"①②③"[i]} ≈ {round(dist(p, q))} ?</text>')
+# walls currently painted yellow: long wall and notch wall
+for p_, q_ in ((E, F), (C, D)):
+    n_ = outward(p_, q_)
+    a_, b_ = add(along(p_, q_, 6), mul(n_, -6.5)), add(along(q_, p_, 6), mul(n_, -6.5))
+    out.append(f'<line x1="{f(a_[0])}" y1="{f(a_[1])}" x2="{f(b_[0])}" y2="{f(b_[1])}" stroke="{YELLOW}" stroke-width="5"/>')
+
+
+def furn(x, y, w, h, text, rot=0):
+    out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="#ffffff" fill-opacity="0.7" stroke="{GREY}" stroke-width="1" stroke-dasharray="4 3"/>')
+    tr = f' transform="rotate({rot} {x + w / 2} {y + h / 2})"' if rot else ""
+    out.append(f'<text x="{x + w / 2}" y="{y + h / 2}" font-size="11" fill="#52606d" text-anchor="middle" dominant-baseline="central"{tr}>{text}</text>')
+
+
+def wall_y(x): return F[1] + (E[1] - F[1]) * x / BOTTOM
+
+
+# current furniture, sizes and positions estimated from photos
+furn(234, 5, 156, 78, "desk")
+furn(398, 131, 39, 182, "shelf 5×5", -90)
+furn(505, 118, 152, 205, "bed")
+furn(200, wall_y(290) - 96, 185, 90, "sofa")
+furn(5, 200, 36, 100, "console", -90)
+furn(609, 345, 48, 160, "dresser + TV", -90)
+
+# fixtures, positions estimated from photos
+def fixture(x, y, w, h, text, tx, ty, anchor="start"):
+    out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{FIX}"/>')
+    out.append(f'<text x="{tx}" y="{ty}" font-size="10" fill="{FIX}" text-anchor="{anchor}">{text}</text>')
+
+
+fixture(22, 4, 30, 12, "radiator", 8, 28)
+fixture(170, 4, 7, 7, "switch + outlet", 170, 22)
+fixture(4, 84, 7, 14, "outlet", 15, 95)
+fixture(157, wall_y(160) - 11, 14, 7, "outlet", 164, wall_y(160) - 16, "middle")
+fixture(388, wall_y(395) - 11, 14, 7, "outlet", 395, wall_y(395) - 16, "middle")
+fixture(432, wall_y(475) - 17, 92, 12, "radiator", 478, wall_y(475) - 22, "middle")
 
 # door (top wall): frame, 90 cm opening, hinged left, opens inward
 d0, d1 = along(A, B, DOOR_LEFT), along(A, B, DOOR_LEFT + DOOR_FRAME)
@@ -145,15 +173,9 @@ w3a, w3b = along(D, E, WIN3_TOP), along(D, E, WIN3_TOP + WIN3_W)
 for p, q in ((w1a, w1b), (w2a, w2b), (w3a, w3b)):
     opening(p, q, WIN)
     out.append(f'<line x1="{f(p[0])}" y1="{f(p[1])}" x2="{f(q[0])}" y2="{f(q[1])}" stroke="{WIN}" stroke-width="2.5"/>')
-label(add(mul(add(w1a, w1b), 0.5), (0, -14)), "Window", WIN)
-label(add(mul(add(w3a, w3b), 0.5), (-14, 4)), "Window", WIN, anchor="end")
-label(add(mul(add(w2a, w2b), 0.5), (0, -14)), "Window", WIN)
 
 # C straight down to the long wall
 foot = along(F, E, (C[0] - F[0]) * math.cos(tilt) + (C[1] - F[1]) * math.sin(tilt))
-out.append(f'<line x1="{f(C[0])}" y1="{f(C[1] + 4)}" x2="{f(foot[0])}" y2="{f(foot[1])}" stroke="{GREY}" stroke-width="0.9"/>')
-out.append(f'<text transform="translate({f(C[0] + 13)} {f((C[1] + foot[1]) / 2 + 70)}) rotate(-90)" font-size="12" fill="#52606d" '
-           f'text-anchor="middle">≈ {num(C_TO_BOTTOM)} cm</text>')
 
 # dimensions
 dim(A, d0, 32, f"{num(DOOR_LEFT)} cm", size=13)
@@ -162,7 +184,7 @@ dim(d1, B, 32, f"≈ {num(DOOR_RIGHT)} cm", size=13)
 dim(A, B, 72, f"{num(TOP)} cm")
 dim(F, A, 40, f"{num(LEFT)} cm")
 dim(B, C, 27, f"{num(NOTCH_DEPTH)} cm")
-dim(C, D, -30, f"{num(NOTCH_WIDTH)} cm")
+dim(C, D, 20, f"{num(NOTCH_WIDTH)} cm")
 dim(D, w3a, 27, f"{num(WIN3_TOP)} cm", size=13)
 dim(w3a, w3b, 27, f"{num(WIN3_W)} cm window", WIN, size=13)
 dim(w3b, E, 27, f"≈ {round(dist(w3b, E))} cm (calculated)", GREY, dashed=True, size=13, weight=400, italic=True)
@@ -174,7 +196,8 @@ dim(w2b, w2a, 27, f"{num(WIN2_W)} cm window", WIN, size=13)
 dim(E, w2b, 27, f"{num(WIN2_RIGHT)} cm", size=13)
 dim(E, F, 67, f"{num(BOTTOM)} cm")
 
-label((265, 430), f"≈ {area / 1e4:.0f} m²", "#52606d", 20)
+label((200, 370), f"≈ {area / 1e4:.0f} m²", "#52606d", 20)
+label((200, 390), f"ceiling {num(CEILING)} cm", "#52606d", 12)
 
 X0, Y0, W, H = -120, -125, 890, 810
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{X0} {Y0} {W} {H}" width="{W * 2}" height="{H * 2}" font-family="Helvetica, Arial, sans-serif">
@@ -191,12 +214,16 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{X0} {Y0} {W} {H}" wi
   <g font-size="12" fill="#52606d">
     <line x1="-100" y1="642" x2="-60" y2="642" stroke="{INK}" stroke-width="1.2"/>
     <text x="-52" y="646">measured</text>
-    <line x1="30" y1="642" x2="70" y2="642" stroke="{DIAG}" stroke-width="1" stroke-dasharray="2 5"/>
-    <text x="78" y="646" fill="{DIAG}">diagonal to check, with predicted length</text>
-    <text x="-100" y="668" font-style="italic">Wall lengths are measured. The slight slant of the notch wall and long wall is a best guess.</text>
-    <path d="M543 638V646M543 642H643M643 638V646" stroke="{INK}" stroke-width="1.5" fill="none"/>
-    <text x="593" y="633" text-anchor="middle">1 m</text>
-    <text x="593" y="660" text-anchor="middle">grid: 50 cm</text>
+    <line x1="30" y1="642" x2="70" y2="642" stroke="{YELLOW}" stroke-width="5"/>
+    <text x="78" y="646">wall painted yellow today</text>
+    <rect x="240" y="636" width="14" height="12" fill="{FIX}"/>
+    <text x="262" y="646">radiator / outlet / switch</text>
+    <rect x="420" y="634" width="40" height="16" rx="2" fill="none" stroke="{GREY}" stroke-dasharray="4 3"/>
+    <text x="468" y="646">current furniture</text>
+    <text x="-100" y="668" font-style="italic">Walls, door and windows are measured. Fixtures and furniture are placed by eye from photos.</text>
+    <path d="M643 638V646M643 642H743M743 638V646" stroke="{INK}" stroke-width="1.5" fill="none"/>
+    <text x="693" y="633" text-anchor="middle">1 m</text>
+    <text x="693" y="660" text-anchor="middle">grid: 50 cm</text>
   </g>
 </svg>
 '''
