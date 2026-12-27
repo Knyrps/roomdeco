@@ -86,6 +86,7 @@ const BODY = 0.15;
   await p.keyboard.down('KeyW'); await p.waitForTimeout(900); await p.keyboard.up('KeyW');
   const after = await p.evaluate(() => [roomView.state.pos.x, roomView.state.pos.z]);
   const sitFlow = await p.evaluate(async () => { const s = roomView.seats.find(q => q.name.startsWith('Sofa')); roomView.state.pos.set(s.x - 0.7, 1.65, s.z); await new Promise(r => setTimeout(r, 300)); const btn = document.getElementById('sit'); const shown = !btn.hidden && btn.textContent; btn.click(); const sat = roomView.state.pos.y < 1.3; await new Promise(r => setTimeout(r, 200)); const txt = btn.textContent; btn.click(); return {shown, sat, txt, up: roomView.state.pos.y === 1.65}; });
+  await p.close();                 // free the first page's 3D memory before opening the phone-sized one
   // phone
   const ctx = await b.newContext({...devices['iPhone 13']});
   const m = await ctx.newPage(); const merr = [];
@@ -94,6 +95,8 @@ const BODY = 0.15;
   await m.waitForFunction(() => window.roomView && window.roomView.ready, undefined, {timeout: 240000});
   await m.waitForTimeout(1500);
   const phone = await m.evaluate(() => { const r = id => document.getElementById(id).getBoundingClientRect(); const bar = r('bar'), ar = r('areas'), st = getComputedStyle(document.getElementById('stick')).display; return {w: innerWidth, h: innerHeight, barBottom: Math.round(bar.bottom), areasBottom: Math.round(ar.bottom), areasRight: Math.round(ar.right), stick: st, hint: document.getElementById('hint').textContent}; });
+  await m.tap('#arrange'); await m.waitForTimeout(400);
+  phone.areasOpen = await m.evaluate(() => { const r = document.getElementById('areas').getBoundingClientRect(); return r.height > 50 && r.right <= innerWidth; });
   await m.screenshot({path: `${S}/phone.png`});
   console.log(JSON.stringify({results, errors, emptyOk, walked: [before, after], sitFlow, phone, merr}, null, 1));
   await b.close();
