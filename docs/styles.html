@@ -34,16 +34,27 @@
   li { margin-bottom: 6px; }
   .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
   .note { font: 13.5px/1.5 system-ui, sans-serif; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; max-width: 72ch; }
+  .tablewrap { overflow-x: auto; }
+  .buy { border-collapse: collapse; width: 100%; font: 14px/1.4 system-ui, sans-serif; }
+  .buy th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 10px 6px 0; }
+  .buy td { border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0; vertical-align: top; }
+  .buy td small { display: block; color: var(--muted); }
+  .buy td span { font-size: 12px; color: var(--muted); }
+  .buy .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .buy tr.opt td { color: var(--muted); }
+  .buy tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--ink); }
+  .buy a { color: var(--ink); }
   footer { padding-bottom: 60px; }
   @media (max-width: 760px) { .cols, .plan { grid-template-columns: 1fr; } .shots { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>Three directions for the room</h1>
-  <p class="lede">Same room, same furniture layout (desk at the windows, wardrobe by the door), same white walls, three different moods. All three keep the pieces you already own and change only textiles, wood tones and light. The renders are style demos: the new pieces in them are stand-ins, not yet real products.</p>
+  <h1>The room plan</h1>
+  <p class="lede">The chosen plan comes first, with real products and prices. Below it are the steps that led there: the layout comparison and the three style directions.</p>
   <nav>
     <a href="./index.html">Walk through the empty room in 3D</a>
+    <a href="#plan">The plan</a>
     <a href="#layout">The layout</a>
     <a href="#layouts">Three layouts</a>
     <a href="#space">Real space</a>
@@ -54,6 +65,46 @@
   </nav>
 </header>
 <main>
+
+<section id="plan">
+  <h2>The plan</h2>
+  <p class="tag">Soft mid-century, white walls, with the rectangular coffee table. Desk at the windows, sofa facing the TV, wardrobe in the bed nook, record towers on the TV wall.</p>
+  <div class="shots">
+    <figure><img src="renders/plan_lounge.jpg" alt="The plan, from the door" loading="lazy"><figcaption>From the door</figcaption></figure>
+    <figure><img src="renders/plan_hifi.jpg" alt="The plan, TV wall" loading="lazy"><figcaption>TV wall with the record towers</figcaption></figure>
+    <figure><img src="renders/plan_nook.jpg" alt="The plan, bed nook" loading="lazy"><figcaption>Bed nook with wardrobe, wing chair and the drying rack under the ceiling</figcaption></figure>
+    <figure><img src="renders/plan_media.jpg" alt="The plan, towards the door" loading="lazy"><figcaption>Towards the door: dresser where the desk is today</figcaption></figure>
+    <figure><img src="renders/plan_top.jpg" alt="The plan from above" loading="lazy" style="aspect-ratio:5/4"><figcaption>From above, to scale</figcaption></figure>
+  </div>
+  <p><a href="./index.html">Walk through this plan in 3D</a>: tap any piece there to see what it is and choose between product options; the shopping list keeps a running total.</p>
+  <h3>What to buy</h3>
+  <p>First choice per piece, with prices as found on the shop pages on 27 December 2026. The last column counts further options listed in the 3D view. Prints for the frames, light bulbs, paint and delivery are not included.</p>
+  <div class="tablewrap">
+    <table class="buy">
+      <thead><tr><th>Piece</th><th>First choice</th><th class="num">Price</th><th class="num">More</th></tr></thead>
+      <tbody>
+        <tr><td><b>Ceiling drying rack</b></td><td><a href="https://hangbird.net/shop/" rel="noopener">Hangbird komplett 70 × 150, natural oiled</a><small>hangbird.net · 71 × 157 cm, max 20 kg · listed at 210–230 € depending on options; shipping shown in the cart; about 13.5 m of line if it has the 9 lines of the shorter model (not confirmed)</small></td><td class="num">230.00 €</td><td class="num">+2</td></tr>
+        <tr><td><b>Wardrobe</b></td><td><a href="https://www.ikea.com/de/de/p/pax-forsand-schrankkombination-weiss-weiss-s69502768/" rel="noopener">PAX / FORSAND combination, white</a><small>IKEA · 150 × 60 × 236 cm · 2 frames, 3 doors, soft-close hinges, 1 rail, 5 shelves</small></td><td class="num">375.00 €</td><td class="num">+3</td></tr>
+        <tr><td><b>Record towers</b></td><td><a href="https://www.ikea.com/de/de/p/kallax-regal-braun-nussbaumnachbildung-20653320/" rel="noopener">2 × KALLAX 77 × 77, walnut effect</a><small>IKEA · 76.5 × 39 × 76.5 cm · the walnut tone of the plan</small></td><td class="num">59.98 €</td><td class="num">+1</td></tr>
+        <tr class="opt"><td><b>Boxes for the cubes</b> <span>optional</span></td><td><a href="https://www.ikea.com/de/de/p/kallax-drahtkorb-messingfarben-10345073/" rel="noopener">2 × KALLAX wire basket, brass colour</a><small>IKEA · price from IKEA&#x27;s search listing, page not opened</small></td><td class="num">15.00 €</td><td class="num">+1</td></tr>
+        <tr><td><b>TV board</b></td><td><a href="https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/" rel="noopener">BESTÅ TV bench with doors, walnut effect, on legs</a><small>IKEA · 120 × 42 × 48 cm · matches the walnut KALLAX; 20 cm narrower than in the model</small></td><td class="num">130.00 €</td><td class="num">+3</td></tr>
+        <tr><td><b>Coffee table</b></td><td><a href="https://www.ikea.com/de/de/p/oertraesk-couchtisch-braun-eschenfurnier-10635845/" rel="noopener">ÖRTRÄSK, brown ash veneer</a><small>IKEA · 110 × 68 × 35 cm · closest to the look in the model</small></td><td class="num">149.00 €</td><td class="num">+3</td></tr>
+        <tr><td><b>Rug</b></td><td><a href="https://www.ikea.com/de/de/p/telegraflinje-teppich-flach-gewebt-gelbbeige-50555281/" rel="noopener">TELEGRAFLINJE flat-woven, yellow-beige</a><small>IKEA · 170 × 240 cm · cotton; the size in the model</small></td><td class="num">99.99 €</td><td class="num">+3</td></tr>
+        <tr><td><b>Curtains</b></td><td><a href="https://www.ikea.com/de/de/p/silverloenn-gardinenstore-paar-beige-mit-gardinenband-10493978/" rel="noopener">3 × SILVERLÖNN sheer pair, beige</a><small>IKEA · 2 × 145 × 300 cm · cotton with a linen-like texture</small></td><td class="num">74.97 €</td><td class="num">+4</td></tr>
+        <tr><td><b>Curtain rods</b></td><td><a href="https://www.ikea.com/de/de/p/bekraefta-gardinenstangen-set-messingfarben-70489544/" rel="noopener">3 × BEKRÄFTA rod set, brass colour</a><small>IKEA · 120–210 cm · rod, brackets and finials included</small></td><td class="num">89.97 €</td><td class="num">+2</td></tr>
+        <tr><td><b>Ceiling lamp</b></td><td><a href="https://www.ikea.com/de/de/p/mudderverk-haengeleuchte-messing-opalweiss-glas-10549409/" rel="noopener">MUDDERVERK pendant, brass / opal glass</a><small>IKEA · shade Ø 29 cm · bulb and ceiling hook sold separately</small></td><td class="num">29.99 €</td><td class="num">+1</td></tr>
+        <tr><td><b>Floor lamp</b></td><td><a href="https://www.ikea.com/de/de/p/arstid-standleuchte-messing-weiss-00321317/" rel="noopener">ÅRSTID floor lamp, brass / white</a><small>IKEA · 155 cm high · fabric shade, pull switch</small></td><td class="num">39.99 €</td><td class="num">+2</td></tr>
+        <tr><td><b>Table lamps</b></td><td><a href="https://www.ikea.com/de/de/p/arstid-tischleuchte-messing-weiss-30321373/" rel="noopener">2 × ÅRSTID table lamp, brass / white</a><small>IKEA · 55 cm high · fabric shade</small></td><td class="num">39.98 €</td><td class="num">+1</td></tr>
+        <tr class="opt"><td><b>Bedside table</b> <span>optional</span></td><td><a href="https://www.ikea.com/de/de/p/stockholm-2025-beistelltisch-kiefernfurnier-naturfarben-90586563/" rel="noopener">STOCKHOLM 2025 side table, pine veneer</a><small>IKEA · Ø 40 cm, 43 cm high</small></td><td class="num">79.99 €</td><td class="num">+1</td></tr>
+        <tr><td><b>Pictures</b></td><td><a href="https://www.ikea.com/de/de/p/flaeckuv-rahmen-nussbaumnachbildung-40637391/" rel="noopener">4 × FLÄCKUV frame, walnut effect</a><small>IKEA · 50 × 70 cm</small></td><td class="num">99.96 €</td><td class="num">+2</td></tr>
+        <tr class="opt"><td><b>Cushion covers and throw</b> <span>optional</span></td><td><a href="https://www.ikea.com/de/de/p/sanela-kissenbezug-ocker-50635990/" rel="noopener">3 × SANELA velvet covers: ochre, dark teal, light beige</a><small>IKEA · 50 × 50 cm each · link opens the ochre one; teal and beige are the same model</small></td><td class="num">20.97 €</td><td class="num">+3</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="2">Total without the optional pieces</td><td class="num">1,418.83 €</td><td></td></tr></tfoot>
+    </table>
+  </div>
+  <h3>What stays</h3>
+  <p>Bed, desk and desk chair, green sofa, wing chair, white 5 × 5 cube shelf, white dresser, TV, turntable, amp, CD player and speakers, music stand and bench.</p>
+</section>
 
 <section id="layout">
   <h2>The chosen layout: desk in the light</h2>
