@@ -20,9 +20,10 @@ width = nums[1] if len(nums) > 1 else 1920
 out_dir = os.path.join(rb.HERE, "..", "docs", "renders")
 os.makedirs(out_dir, exist_ok=True)
 
-jobs = [("empty", None)] + [(s, v) for v in ("lounge", "nook", "media") for s in styles.STYLES]
-for i, (style, view) in enumerate(jobs, 1):
-    name = "empty.jpg" if view is None else f"{style}_{view}.jpg"
+jobs = [("empty", None, "board")] + [(s, v, "board") for v in ("lounge", "nook", "media") for s in styles.STYLES]
+jobs += [(s, "hifi", "wall") for s in styles.STYLES]
+for i, (style, view, media) in enumerate(jobs, 1):
+    name = "empty.jpg" if view is None else f"{style}_{view}{'_wall' if media == 'wall' else ''}.jpg"
     path = os.path.join(out_dir, name)
     if os.path.exists(path) and not force:
         print(f"[{i}/{len(jobs)}] {name}: already there, skipped")
@@ -31,7 +32,7 @@ for i, (style, view) in enumerate(jobs, 1):
     if view is None:
         empty_room.main(path, samples, width)
     else:
-        styles.build(style)
+        styles.build(style, media)
         (cx, cy, cz), (tx, ty, tz), lens = styles.VIEWS[view]
         rb.camera(cx, cy, cz, tx, ty, tz, lens)
         rb.render(path, (width, width * 9 // 16), samples)

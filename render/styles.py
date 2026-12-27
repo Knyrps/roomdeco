@@ -1,8 +1,10 @@
 """Style proposals for the room, rendered with Cycles.
 
-Usage: python3 styles.py <style> <view> <out.jpg> [samples] [width]
+Usage: python3 styles.py <style> <view> <out.jpg> [samples] [width] [board|wall]
    or: blender -b -P styles.py -- <style> <view> <out.jpg> [samples] [width]
-Styles: nordic, japandi, retro.  Views: lounge, media, nook.
+Styles: nordic, japandi, retro.  Views: lounge, media, nook, hifi.
+The last argument picks the media furniture on the left wall: "board" (low TV unit)
+or "wall" (long cube shelving for records, with hi-fi and TV on top).
 
 All three use the same furniture layout, so only colours, materials and
 accessories differ. Existing pieces (green sofa, KALLAX, MALM, bed, desk) are kept.
@@ -56,6 +58,7 @@ VIEWS = {
     "lounge": ((38, 105, 152), (430, 395, 85), 15.5),
     "media": ((392, 468, 150), (60, 190, 90), 15.5),
     "nook": ((432, 496, 150), (575, 175, 75), 15.5),
+    "hifi": ((305, 148, 150), (15, 285, 75), 15.5),
 }
 
 
@@ -251,6 +254,70 @@ def lowboard(body, top, legs, w=2.0, d=0.45, h=0.50, doors=4, slatted=False):
     return e
 
 
+def cube_unit(mat, cols=4, rows=2):
+    """A cube shelf laid on its side (KALLAX proportions: 33.5 cm cells, which take LPs upright)."""
+    e = empty("cubeunit")
+    T, t, cell, D = 0.04, 0.016, 0.335, 0.39
+    Wd = 2 * T + cols * cell + (cols - 1) * t
+    Hh = 2 * T + rows * cell + (rows - 1) * t
+    lbox("top", (0, 0, Hh - T / 2), (Wd, D, T), mat, e, 0.002)
+    lbox("bottom", (0, 0, T / 2), (Wd, D, T), mat, e, 0.002)
+    for sx in (-1, 1):
+        lbox("side", (sx * (Wd - T) / 2, 0, Hh / 2), (T, D, Hh - 2 * T), mat, e, 0.002)
+    for k in range(1, cols):
+        lbox("v", (-Wd / 2 + T + k * cell + (k - 0.5) * t, 0, Hh / 2), (t, D, Hh - 2 * T), mat, e, 0.001)
+    for k in range(1, rows):
+        lbox("h", (0, 0, T + k * cell + (k - 0.5) * t), (Wd - 2 * T, D, t), mat, e, 0.001)
+    return e, (lambda c, r: (-Wd / 2 + T + (c + 0.5) * cell + c * t, T + r * (cell + t))), Wd, Hh
+
+
+def hifi_wall(mat, box_mat, covers, books, wood):
+    """Two 4x2 cube units side by side: 2.94 m of record storage with the hi-fi and TV on top."""
+    e = empty("hifiwall")
+    rnd = random.Random(7)
+    black = paint("hifiblack", "#161617", 0.4)
+    silver = paint("hifisilver", "#b9bbbe", 0.3, metal=1.0)
+    for half in (-1, 1):
+        u, cell_at, Wd, Hh = cube_unit(mat)
+        u.parent = e
+        u.location = (half * Wd / 2, 0, 0)
+        for r in range(2):
+            for c in range(4):
+                x, z = cell_at(c, r)
+                gc = c if half < 0 else c + 4                    # column 0..7 across both units
+                if (r == 0 and gc in (0, 1, 2, 3, 4, 5)) or (r == 1 and gc in (0, 1, 5)):
+                    bx = x - 0.155                                 # LPs standing upright
+                    stop = x + 0.155 - (0.06 if rnd.random() < 0.4 else 0)
+                    while bx < stop:
+                        w = rnd.uniform(0.004, 0.009)
+                        lbox("lp", (bx + w / 2, -0.02, z + 0.158), (w, 0.315, 0.315), rnd.choice(covers), u, 0, rot=(0, rnd.uniform(-0.02, 0.02), 0))
+                        bx += w + 0.0012
+                elif r == 0:
+                    lbox("box", (x, -0.005, z + 0.163), (0.325, 0.36, 0.32), box_mat, u, 0.012)
+                elif gc in (2, 6):
+                    bx = x - 0.15
+                    while bx < x + 0.10:
+                        w = rnd.uniform(0.018, 0.04)
+                        h = rnd.uniform(0.19, 0.28)
+                        lbox("book", (bx + w / 2, -0.03, z + h / 2), (w - 0.002, 0.19, h), rnd.choice(books), u, 0.002)
+                        bx += w
+                elif gc == 3:
+                    lbox("cdstack", (x, -0.03, z + 0.07), (0.28, 0.14, 0.14), rnd.choice(books), u, 0.003)
+                    lbox("bowl", (x + 0.02, -0.03, z + 0.165), (0.14, 0.14, 0.05), wood, u, 0.02)
+    top = 0.766
+    # hi-fi separates are 43 cm wide, wider than a cube, so they sit on top
+    place_local = lambda o, x, z=top: (setattr(o, "parent", e), setattr(o, "location", (x, 0, z)))
+    for x in (-1.33, 1.33):
+        place_local(speaker(), x)
+    place_local(turntable(), -0.92)
+    lbox("amp", (-0.40, 0.0, top + 0.065), (0.43, 0.32, 0.12), black, e, 0.005)
+    lbox("cdplayer", (-0.40, 0.0, top + 0.175), (0.43, 0.30, 0.085), black, e, 0.005)
+    cyl("knob", (-0.30, -0.165, top + 0.065), 0.028, 0.02, silver, e, rot=(math.pi / 2, 0, 0))
+    lbox("tray", (-0.44, -0.151, top + 0.185), (0.16, 0.004, 0.018), silver, e, 0)
+    place_local(tv(), 0.50)
+    return e
+
+
 def records(mats):
     e = empty("records")
     rnd = random.Random(2)
@@ -402,7 +469,7 @@ def art(frame, u, z, w, h, frame_mat, colors, seed=0):
 
 
 # ---- scene ----------------------------------------------------------------------
-def build(style):
+def build(style, media="board"):
     s = STYLES[style]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     rb._mats.clear()
@@ -425,14 +492,20 @@ def build(style):
     place(office_chair(), 300, 112, 195)
     place(malm(white), 318, 494, 180)
 
-    # new: media unit on the left wall, with TV, turntable and records
+    # new, option "board": a low media unit on the left wall with TV, turntable and a few records
+    # new, option "wall": 2.94 m of cube shelving for the LP collection, hi-fi and TV on top
     body = white if style == "nordic" else wood
-    place(lowboard(body, wood, metal if style != "nordic" else wood, slatted=(style == "retro")), 23, 258, -90)
-    place(tv(), 20, 268, -90, z=50)
-    place(turntable(), 24, 182, -90, z=50)
-    place(records(covers), 24, 340, 0, z=50)
-    place(speaker(), 22, 138, -90)
-    place(speaker(), 22, 380, -90)
+    if media == "wall":
+        e = hifi_wall(body, fabric("hifibox", s["box"], mix=0.85), covers, books, wood)
+        e.rotation_euler = (0, 0, math.pi / 2)
+        e.location = W(20.5, 250)
+    else:
+        place(lowboard(body, wood, metal if style != "nordic" else wood, slatted=(style == "retro")), 23, 258, -90)
+        place(tv(), 20, 268, -90, z=50)
+        place(turntable(), 24, 182, -90, z=50)
+        place(records(covers), 24, 340, 0, z=50)
+        place(speaker(), 22, 138, -90)
+        place(speaker(), 22, 380, -90)
 
     # new: closed wardrobe instead of the clothes rail
     place(wardrobe(paint("wardrobe", s["wardrobe"], 0.4), metal), 632, 440, 90)
@@ -483,7 +556,7 @@ if __name__ == "__main__":
     style, view, out = args[0], args[1], args[2]
     samples = int(args[3]) if len(args) > 3 else 64
     width = int(args[4]) if len(args) > 4 else 960
-    build(style)
+    build(style, args[5] if len(args) > 5 else "board")
     (cx, cy, cz), (tx, ty, tz), lens = VIEWS[view]
     rb.camera(cx, cy, cz, tx, ty, tz, lens)
     rb.render(out, (width, width * 9 // 16), samples)
