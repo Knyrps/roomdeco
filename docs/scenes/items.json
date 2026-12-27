@@ -1,0 +1,94 @@
+{
+ "rack": {
+  "title": "Ceiling drying rack",
+  "status": "new",
+  "text": "Replaces the winged floor rack. It hoists up under the ceiling above the radiator at the right-hand window, so laundry and damp coats dry in rising warm air and the floor stays free.",
+  "size": "71 × 107 cm frame, 12 cm below the 279 cm ceiling",
+  "options": [
+   {
+    "name": "Hangbird komplett 70 × 100, natural oiled",
+    "shop": "hangbird.net",
+    "price": 210,
+    "size": "71 × 107 cm, 9 lines, max 20 kg",
+    "note": "listed at 190–210 € depending on options; shipping shown in the cart",
+    "url": "https://hangbird.net/produkt/hangbird-70-100/"
+   }
+  ]
+ },
+ "kallax": {
+  "title": "White cube shelf, 5 × 5",
+  "status": "keep",
+  "text": "Your KALLAX stays where it is, as the divider between the lounge and the bed. The sofa backs onto it.",
+  "size": "182 × 39 × 182 cm"
+ },
+ "sofa": {
+  "title": "Green sofa",
+  "status": "keep",
+  "text": "Stays. It turns to face the TV wall, with its back against the cube shelf, about 2.6 m from the screen.",
+  "size": "about 185 × 90 cm (estimated)"
+ },
+ "wing": {
+  "title": "Wing chair",
+  "status": "keep",
+  "text": "Stays. It moves into the bed nook as a reading chair by the right-hand window.",
+  "size": "about 78 × 76 cm (estimated)"
+ },
+ "bed": {
+  "title": "Bed",
+  "status": "keep",
+  "text": "Stays in the nook, head against the notch wall.",
+  "size": "170 × 216 cm outside, 160 × 200 mattress"
+ },
+ "desk": {
+  "title": "Desk",
+  "status": "keep",
+  "text": "Stays, and moves between the two windows: daylight from both sides and your back to the room.",
+  "size": "200 × 80 cm"
+ },
+ "chair": {
+  "title": "Desk chair",
+  "status": "keep",
+  "text": "Stays. It is the one thing that sits in the way into the bed nook: about 85 cm to pass with the chair pushed in."
+ },
+ "dresser": {
+  "title": "White dresser",
+  "status": "keep",
+  "text": "Your MALM stays. It moves to the wall right of the door, where the desk is today.",
+  "size": "160 × 48 × 78 cm"
+ },
+ "tv": {
+  "title": "TV",
+  "status": "keep",
+  "text": "Stays. It leaves the window and stands low between the two record towers on the left wall."
+ },
+ "turntable": {
+  "title": "Turntable",
+  "status": "keep",
+  "text": "Stays, on top of the left record tower at a comfortable 77 cm."
+ },
+ "speaker": {
+  "title": "Speakers",
+  "status": "keep",
+  "text": "Stay, one on each record tower."
+ },
+ "hifi": {
+  "title": "Amp and CD player",
+  "status": "keep",
+  "text": "Stay. They are 43 cm wide, wider than a cube, so they stack on top of the right tower."
+ },
+ "records": {
+  "title": "Records",
+  "status": "keep",
+  "text": "Stand upright in the cubes: one cube takes roughly 50 to 60 LPs."
+ },
+ "musicstand": {
+  "title": "Music stand",
+  "status": "keep",
+  "text": "Stays in the corner by the left window, with about 1.2 × 1.2 m of floor kept clear."
+ },
+ "bench": {
+  "title": "Music bench",
+  "status": "keep",
+  "text": "Stays with the stand in the music corner."
+ }
+}

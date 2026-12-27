@@ -7,7 +7,7 @@ origin. The page moves the groups itself, so one file per style covers every arr
 desk by the door or at the windows, sofa at the shelf or at the windows, and so on.
 layout.json lists each group's footprint (to walk around it) and where one can sit.
 
-Usage: python3 render/export_web.py
+Usage: python3 render/export_web.py [style ...]      (default: plan)
 """
 import json, math, os, sys
 import bpy
@@ -121,6 +121,10 @@ def build_parts(style):
     fixed.remove("art_long")                    # this one slides along the wall, but never blocks the floor
 
     before = set(bpy.data.objects)
+    styles.place(styles.drying_rack(textured("rackwood", "white_oak_veneer", scale=0.9, value=1.5), paint("rackrope", "#f1efe9", 0.8), metal), *styles.RACK, z=rb.CEIL)
+    cluster("rack", before)
+
+    before = set(bpy.data.objects)
     styles.curtains(rb.sheer("curtain", s["curtain"], 0.42), metal if style != "nordic" else white)
     cluster("curtains", before)
     return G, fixed
@@ -143,13 +147,21 @@ def meshes_under(o):
     return ([o] if o.type == 'MESH' else []) + [c for c in o.children_recursive if c.type == 'MESH']
 
 
-for i, style in enumerate(styles.STYLES):
+# Names for the individual things inside a group, so the page can tell what was tapped.
+ITEMS = {"tv": "tv", "turntable": "turntable", "speaker": "speaker", "cubeunit": "cubes", "lowboard": "tvboard", "records": "records",
+         "musicstand": "musicstand", "bench": "bench", "floorlamp": "floorlamp", "tablelamp": "tablelamp", "sidetable": "sidetable",
+         "malm": "dresser", "desk_lamp_arm_01": "desklamp", "ceramic_vase_01": "vase"}
+
+for i, style in enumerate(rb.argv() or ["plan"]):
     G, fixed = build_parts(style)
+    for o in bpy.data.objects:
+        if o.type == 'EMPTY' and not o.name.startswith("g_") and o.name.split(".")[0] in ITEMS:
+            o.name = "i_" + ITEMS[o.name.split(".")[0]]
     bpy.context.view_layer.update()
     if i == 0:
         groups = {}
         for name, e in G.items():
-            if name in ("curtains", "art_long", "chair"):   # the desk chair rolls out of the way
+            if name in ("curtains", "art_long", "chair", "rack"):   # the desk chair rolls out of the way
                 rects = []
             elif name.startswith("plant"):                  # only the pot blocks, not the leaves
                 rects = [[-0.18, 0.18, -0.18, 0.18]]

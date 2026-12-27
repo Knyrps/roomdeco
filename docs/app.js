@@ -104,7 +104,6 @@ function applyScheme(name) {
   const s = SCHEMES[name];
   mat.white.color.set(s.white);
   mat.yellow.color.set(s.yellow);
-  for (const b of $('schemes').children) b.setAttribute('aria-pressed', String(b.dataset.scheme === name));
 }
 
 // ---- geometry ---------------------------------------------------------------
@@ -292,8 +291,8 @@ function setMode(mode) {
   $('over').setAttribute('aria-pressed', String(mode === 'over'));
   $('stick').classList.toggle('on', mode === 'walk');
   $('hint').textContent = mode === 'walk'
-    ? (matchMedia('(pointer: coarse)').matches ? 'Drag to look around · use the pad to walk · tap Sit near a seat' : 'Drag to look around · W A S D or arrow keys to walk · E to sit')
-    : 'Drag to turn the room · scroll or pinch to zoom';
+    ? (matchMedia('(pointer: coarse)').matches ? 'Drag to look · pad to walk · tap furniture for details' : 'Drag to look · W A S D to walk · E to sit · click furniture for details')
+    : 'Drag to turn · scroll or pinch to zoom · tap furniture for details';
 }
 
 addEventListener('keydown', (e) => { keys.add(e.code); if (e.code.startsWith('Arrow')) e.preventDefault(); });
@@ -302,8 +301,19 @@ addEventListener('blur', () => keys.clear());
 
 const pointers = new Map();
 let pinch = 0;
-canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
-const drop = (e) => { pointers.delete(e.pointerId); pinch = 0; };
+let tap = null;
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  pinch = 0;
+  tap = pointers.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
+});
+const drop = (e) => {
+  pointers.delete(e.pointerId);
+  pinch = 0;
+  if (tap && e.type === 'pointerup' && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 7 && performance.now() - tap.t < 450) pick(e.clientX, e.clientY);
+  tap = null;
+};
 canvas.addEventListener('pointerup', drop);
 canvas.addEventListener('pointercancel', drop);
 canvas.addEventListener('pointermove', (e) => {
@@ -349,26 +359,19 @@ pad.addEventListener('pointercancel', release);
 
 $('walk').onclick = () => setMode('walk');
 $('over').onclick = () => setMode('over');
-for (const [name, s] of Object.entries(SCHEMES)) {
-  const b = document.createElement('button');
-  b.textContent = s.label;
-  b.dataset.scheme = name;
-  b.onclick = () => applyScheme(name);
-  $('schemes').append(b);
-}
 
 // ---- furnished versions -------------------------------------------------------
 // Each style is one glTF file (render/export_web.py) in which every piece of furniture is a
 // named group standing at the origin. The page places the groups itself, so the visitor can
 // choose per area where things go. layout.json gives each group's footprint and the seats.
-const FURNISHINGS = { empty: 'Empty', nordic: 'Nordic', japandi: 'Japandi', retro: 'Mid-century' };
+const FURNISHINGS = { empty: 'Today, empty', plan: 'The plan' };
 const AREAS = {
   desk: { label: 'Desk', options: { door: 'By the door', window: 'At the windows' } },
   sofa: { label: 'Sofa', options: { shelf: 'Facing the TV', window: 'At the windows' } },
   wardrobe: { label: 'Wardrobe', options: { door: 'By the door', nook: 'Bed nook' } },
   tv: { label: 'TV wall', options: { board: 'Low board', towers: 'Record towers' } },
 };
-const area = { desk: 'window', sofa: 'shelf', wardrobe: 'door', tv: 'towers' };
+const area = { desk: 'window', sofa: 'shelf', wardrobe: 'nook', tv: 'towers' };
 const loader = new GLTFLoader();
 const loaded = {};
 let layout = null, current = 'empty', seated = null, standPos = null, seats = [];
@@ -382,7 +385,7 @@ function arrangement() {
   const dresserCarriesTv = a.desk === 'door' && a.sofa === 'window';    // no free wall left for the dresser
   P.kallax = [413.5, 224, 90];
   P.bed = [572, 241, 0];
-  P.music = P.nookside = P.curtains = [0, 0, 0];
+  P.music = P.nookside = P.curtains = P.rack = [0, 0, 0];
   P.art_long = [classic ? 0 : -46, 0, 0];
   if (a.sofa === 'shelf') {
     const y = a.desk === 'door' ? 258 : 232;
@@ -461,6 +464,8 @@ async function setFurnishing(name) {
   for (const [k, g] of Object.entries(loaded)) g.visible = k === name;
   $('areas').hidden = name === 'empty';
   $('arrange').hidden = name === 'empty';
+  $('listbtn').hidden = name === 'empty';
+  select(null);
   if (name === 'empty') { blockers = []; seats = []; applyScheme('today'); return; }
   applyScheme('white');
   try {
@@ -510,6 +515,141 @@ function standUp() {
   state.pos.copy(standPos);
   state.pos.y = EYE;
 }
+
+// ---- tap a piece: what it is, whether it stays, and what to buy ------------------
+// items.json describes every piece; pieces to buy carry product options with links.
+let items = {}, selected = null, selectedId = null;
+const choices = (() => { try { return JSON.parse(localStorage.getItem('roomplan.choices')) || {}; } catch { return {}; } })();
+const saveChoices = () => { try { localStorage.setItem('roomplan.choices', JSON.stringify(choices)); } catch { /* private mode */ } };
+fetch('./scenes/items.json').then((r) => r.json()).then((d) => { items = d; renderList(); }).catch(() => {});
+
+const GROUP_ITEM = { g_malm: 'dresser', g_wardrobe3: 'wardrobe', g_wardrobe4: 'wardrobe', g_plant1: 'plant', g_plant2: 'plant', g_tvA: 'tvboard',
+  g_tvB: 'hifi', g_tvC: 'hifi', g_tvD: 'dresser', g_music: 'musicstand', g_nookside: 'art', g_art_long: 'art' };
+const MESH_ITEM = [[/^(artframe|mount|print|shape)/, 'art'], [/^(amp|cdplayer|knob|tray)/, 'hifi'], [/^(curtain|rod)/, 'curtains']];
+
+function itemOf(object) {
+  for (const [re, id] of MESH_ITEM) if (re.test(object.name)) return [id, object.parent];
+  for (let o = object; o; o = o.parent) {
+    if (o.name.startsWith('i_')) return [o.name.slice(2).replace(/[._]?\d+$/, ''), o];
+    if (o.name.startsWith('g_')) return [GROUP_ITEM[o.name] || o.name.slice(2), o];
+  }
+  return [null, null];
+}
+
+const raycaster = new THREE.Raycaster();
+const marker = new THREE.BoxHelper(undefined, '#e07a1f');
+marker.visible = false;
+scene.add(marker);
+
+function pick(clientX, clientY) {
+  const scene3d = loaded[current];
+  if (!scene3d || current === 'empty') return;
+  const r = canvas.getBoundingClientRect();
+  raycaster.setFromCamera(new THREE.Vector2((clientX - r.left) / r.width * 2 - 1, -(clientY - r.top) / r.height * 2 + 1), camera);
+  const shown = (o) => { for (let q = o; q && q !== scene3d; q = q.parent) if (!q.visible) return false; return true; };
+  const hit = raycaster.intersectObjects(scene3d.children, true).find((h) => shown(h.object));
+  if (!hit) { select(null); return; }
+  const [id, node] = itemOf(hit.object);
+  select(id, node);
+}
+
+function select(id, node) {
+  selectedId = id; selected = node || null;
+  if (id) $('list').hidden = true;
+  marker.visible = !!node;
+  if (node) marker.setFromObject(node);
+  renderCard();
+}
+
+const money = (n) => n.toLocaleString('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 });
+const STATUS = { keep: 'You already own this', new: 'To buy', optional: 'Nice to have' };
+
+function optionRows(id, it) {
+  const wrap = document.createElement('div');
+  wrap.className = 'options';
+  const chosen = choices[id] ?? 0;
+  const row = (idx, label, sub, price, url) => {
+    const l = document.createElement('label');
+    l.className = 'opt';
+    const input = document.createElement('input');
+    input.type = 'radio'; input.name = 'opt-' + id; input.checked = chosen === idx;
+    input.onchange = () => { choices[id] = idx; saveChoices(); renderList(); };
+    const text = document.createElement('span');
+    text.className = 'opt-text';
+    const b = document.createElement('b'); b.textContent = label;
+    const small = document.createElement('small'); small.textContent = sub;
+    text.append(b, small);
+    l.append(input, text);
+    if (price != null) { const p = document.createElement('span'); p.className = 'price'; p.textContent = money(price); l.append(p); }
+    if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open'; l.append(a); }
+    return l;
+  };
+  it.options.forEach((o, idx) => wrap.append(row(idx, o.name, [o.shop, o.size, o.note].filter(Boolean).join(' · '), o.price * (o.qty || 1), o.url)));
+  wrap.append(row(-1, 'Leave out for now', 'Not counted in the total', null, null));
+  return wrap;
+}
+
+function renderCard() {
+  const card = $('card');
+  const it = items[selectedId];
+  card.hidden = !selectedId;
+  if (!selectedId) return;
+  card.replaceChildren();
+  const close = document.createElement('button');
+  close.className = 'close'; close.textContent = 'Close'; close.onclick = () => select(null);
+  const h = document.createElement('h2'); h.textContent = it ? it.title : selectedId;
+  card.append(close, h);
+  if (!it) return;
+  const tag = document.createElement('p'); tag.className = 'tag ' + it.status; tag.textContent = STATUS[it.status] || '';
+  const text = document.createElement('p'); text.textContent = it.text;
+  card.append(tag, text);
+  if (it.size) { const sz = document.createElement('p'); sz.className = 'size'; sz.textContent = 'In the model: ' + it.size; card.append(sz); }
+  if (it.options?.length) card.append(optionRows(selectedId, it));
+}
+
+function shopping() {
+  const rows = [];
+  for (const [id, it] of Object.entries(items)) {
+    if (!it.options?.length) continue;
+    const idx = choices[id] ?? 0;
+    rows.push({ id, it, option: idx >= 0 ? it.options[idx] : null });
+  }
+  return rows;
+}
+
+function renderList() {
+  const rows = shopping();
+  const total = rows.reduce((sum, r) => sum + (r.option ? r.option.price * (r.option.qty || 1) : 0), 0);
+  $('listbtn').textContent = rows.length ? `Shopping list · ${money(total)}` : 'Shopping list';
+  const list = $('list');
+  list.replaceChildren();
+  const close = document.createElement('button');
+  close.className = 'close'; close.textContent = 'Close'; close.onclick = () => { list.hidden = true; };
+  const h = document.createElement('h2'); h.textContent = 'Shopping list';
+  const lead = document.createElement('p'); lead.className = 'size';
+  lead.textContent = 'Tap a line to see the piece and change the choice. Prices are as found on the shop pages and can change.';
+  list.append(close, h, lead);
+  for (const r of rows) {
+    const line = document.createElement('button');
+    line.className = 'line' + (r.option ? '' : ' off');
+    const name = document.createElement('span');
+    const b = document.createElement('b'); b.textContent = r.it.title;
+    const small = document.createElement('small');
+    small.textContent = r.option ? `${r.option.qty > 1 ? r.option.qty + ' × ' : ''}${r.option.name} · ${r.option.shop}` : 'left out';
+    name.append(b, small);
+    const price = document.createElement('span'); price.className = 'price';
+    price.textContent = r.option ? money(r.option.price * (r.option.qty || 1)) : '–';
+    line.append(name, price);
+    line.onclick = () => { const node = loaded[current]?.children.find((c) => c.visible && (GROUP_ITEM[c.name] || c.name.slice(2)) === r.id); select(r.id, node); };
+    list.append(line);
+  }
+  const sum = document.createElement('p'); sum.className = 'total';
+  sum.textContent = `Total: ${money(total)}`;
+  list.append(sum);
+  if (selectedId) renderCard();
+}
+
+$('listbtn').onclick = () => { const open = $('list').hidden; select(null); $('list').hidden = !open; };
 
 $('arrange').onclick = () => { const open = $('areas').classList.toggle('open'); $('arrange').setAttribute('aria-expanded', String(open)); $('arrange').setAttribute('aria-pressed', String(open)); };
 $('sit').onclick = () => { if (seated) standUp(); else { const s = nearestSeat(); if (s) sitDown(s); } };
@@ -598,10 +738,10 @@ for (const [name, label] of Object.entries(FURNISHINGS)) {
 }
 applyScheme('today');
 setMode('walk');
-setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'nordic');
+setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'plan');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {

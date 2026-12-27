@@ -18,7 +18,7 @@ const STATES = [
   const room = await p.evaluate(async () => (await fetch('./room.json')).json());
   const worst = {};
   let checked = 0;
-  for (const style of ['nordic','japandi','retro']) {
+  for (const style of ['plan']) {
     await p.evaluate(s => roomView.setFurnishing(s), style);
     await p.waitForFunction(s => roomView.current === s && roomView.ready, style, {timeout: 180000});
     for (const [label, steps] of STATES) for (const tv of ['towers','board']) {

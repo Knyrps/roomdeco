@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Room 3D walkthrough</title>
-<meta name="claude:search" content="A walkable 3D model of an L-shaped room of about 31 square metres, built to scale from a measured floor plan. Walk around in first person, sit down on the sofa, chairs or bed, switch to an overview from above, and swap between the empty room and three furnished styles, and choose per area where the desk, sofa, wardrobe and TV wall go. It has a light oak floor, three windows, a panelled door and two radiators. Also called a 3D floor plan, room viewer or virtual room tour.">
+<meta name="claude:search" content="A walkable 3D model of an L-shaped room of about 31 square metres, built to scale from a measured floor plan. Walk around the furnished plan in first person, sit down on the sofa, chairs or bed, or switch to an overview from above. Tap any piece of furniture to see whether it stays or is new and which real products fit, choose between options, and keep a shopping list with a running total. Per-area switches move the desk, sofa, wardrobe and TV wall. It has a light oak floor, three windows, a panelled door and two radiators. Also called a 3D floor plan, room viewer or virtual room tour.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #dfe7ee; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2933; }
@@ -15,6 +15,23 @@
   #bar { padding: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
   .pair { display: flex; gap: 6px; }
   #arrange { border: 1px solid #cbd2d9; border-radius: 8px; display: none; }
+  #listbtn { border: 1px solid #1f2933; border-radius: 8px; background: #1f2933; color: #fff; }
+  .sheet { right: 12px; top: 12px; width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; padding: 14px 16px 16px; font-size: 14px; line-height: 1.45; z-index: 3; }
+  .sheet h2 { font-size: 18px; margin: 0 70px 6px 0; }
+  .sheet p { margin: 0 0 8px; }
+  .sheet .close { position: absolute; right: 10px; top: 10px; border: 1px solid #cbd2d9; border-radius: 8px; padding: 5px 10px; }
+  .sheet .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #e4e7eb; }
+  .sheet .tag.new { background: #fde7d3; color: #8a3d05; } .sheet .tag.keep { background: #dcefe0; color: #1e5b33; } .sheet .tag.optional { background: #e6e4f5; color: #3f3585; }
+  .sheet .size, .sheet small { color: #52606d; font-size: 12.5px; }
+  .options { display: grid; gap: 6px; margin-top: 10px; }
+  .opt { display: grid; grid-template-columns: auto 1fr auto auto; gap: 8px; align-items: start; border: 1px solid #d9dee4; border-radius: 10px; padding: 8px 10px; }
+  .opt-text b, .line b { display: block; font-weight: 600; } .opt small, .line small { display: block; }
+  .opt a { align-self: center; color: #1f2933; font-size: 13px; }
+  .price { font-variant-numeric: tabular-nums; white-space: nowrap; align-self: center; }
+  .line { display: grid; grid-template-columns: 1fr auto; gap: 10px; width: 100%; text-align: left; border: 0; border-top: 1px solid #e4e7eb; padding: 9px 2px; background: none; font-size: 14px; }
+  .line.off { color: #9aa5b1; }
+  .total { font-weight: 700; font-size: 16px; text-align: right; border-top: 2px solid #1f2933; padding-top: 10px; margin-top: 4px; }
+  @media (max-width: 760px) { .sheet { top: auto; bottom: 12px; right: 12px; max-height: 58vh; } }
   @media (max-width: 760px) { #arrange:not([hidden]) { display: block; } #areas:not(.open) { display: none !important; } }
   #areas { padding: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; max-width: calc(100vw - 24px); }
   #areas .label, #bar .label { align-self: center; font-size: 12px; color: #52606d; padding: 0 4px 0 6px; }
@@ -45,14 +62,16 @@
     <button id="over" aria-pressed="false">Overview</button>
   </div>
   <span class="pair"><span class="label">Room</span><div class="group" id="styles" role="group" aria-label="Furnishing"></div></span>
-  <span class="pair"><span class="label">Walls</span><div class="group" id="schemes" role="group" aria-label="Wall colours"></div></span>
   <button id="arrange" hidden aria-expanded="false">Arrange</button>
+  <button id="listbtn" hidden>Shopping list</button>
   <a id="more" href="./styles.html">Style proposals</a>
 </div>
 <div id="areas" class="panel" hidden></div>
 </div>
 <div id="stick"><i></i></div>
 <button id="sit" hidden></button>
+<div id="card" class="panel sheet" hidden></div>
+<div id="list" class="panel sheet" hidden></div>
 <div id="loading" class="panel" hidden>Loading furniture…</div>
 <div id="hint" class="panel"></div>
 <div id="err" class="panel"></div>

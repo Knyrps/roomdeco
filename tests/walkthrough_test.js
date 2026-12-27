@@ -23,7 +23,7 @@ const BODY = 0.15;
   await p.waitForFunction(() => window.roomView && window.roomView.ready, undefined, {timeout: 180000});
   const results = [];
   let shot = 0;
-  for (const style of ['nordic','japandi','retro']) {
+  for (const style of ['plan']) {
     await p.evaluate(s => roomView.setFurnishing(s), style);
     await p.waitForFunction(s => roomView.current === s && roomView.ready, style, {timeout: 120000});
     for (const [label, steps] of STATES) for (const tv of ['towers','board']) {
@@ -73,15 +73,15 @@ const BODY = 0.15;
       }, {steps, tv, BODY});
       r.style = style; r.label = label + ', TV ' + tv;
       results.push(r);
-      if (style === 'nordic') { await p.evaluate(() => roomView.setMode('over')); await p.waitForTimeout(700); await p.screenshot({path: `${S}/combo${shot++}.png`}); await p.evaluate(() => roomView.setMode('walk')); }
+      if (style === 'plan') { await p.evaluate(() => roomView.setMode('over')); await p.waitForTimeout(700); await p.screenshot({path: `${S}/combo${shot++}.png`}); await p.evaluate(() => roomView.setMode('walk')); }
     }
   }
   // empty room + switching back
   await p.evaluate(() => roomView.setFurnishing('empty'));
   const emptyOk = await p.evaluate(() => roomView.seats.length === 0 && roomView.blockers.length === 0 && document.getElementById('areas').hidden);
   // keyboard walking and sit button
-  await p.evaluate(() => { roomView.setFurnishing('nordic'); });
-  await p.waitForFunction(() => roomView.current === "nordic" && roomView.ready, undefined, {timeout: 180000});
+  await p.evaluate(() => { roomView.setFurnishing('plan'); });
+  await p.waitForFunction(() => roomView.current === "plan" && roomView.ready, undefined, {timeout: 180000});
   const before = await p.evaluate(() => { roomView.setArea('wardrobe','door'); roomView.state.pos.set(1.1,1.65,1.55); roomView.state.yaw = Math.PI; return [roomView.state.pos.x, roomView.state.pos.z]; });
   await p.keyboard.down('KeyW'); await p.waitForTimeout(900); await p.keyboard.up('KeyW');
   const after = await p.evaluate(() => [roomView.state.pos.x, roomView.state.pos.z]);

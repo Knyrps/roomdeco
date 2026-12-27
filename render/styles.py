@@ -55,6 +55,9 @@ STYLES = {
     ),
 }
 
+# The chosen plan: the mid-century look, with the rectangular coffee table from the Japandi set.
+STYLES["plan"] = dict(STYLES["retro"], title="The plan", table="modern_coffee_table_01")
+
 VIEWS = {
     #         camera x, y, z        target x, y, z     lens
     "lounge": ((38, 105, 152), (430, 395, 85), 15.5),
@@ -65,6 +68,7 @@ VIEWS = {
 
 # Camera positions that differ in a layout (the default spot would sit inside furniture there).
 VIEWS_FOR = {
+    "d": {"media": ((397, 418, 150), (55, 170, 90), 15.5), "hifi": ((292, 128, 150), (15, 285, 75), 15.5), "nook": ((408, 428, 150), (600, 215, 75), 15.5)},
     "c": {"media": ((397, 418, 150), (55, 170, 90), 15.5), "hifi": ((292, 128, 150), (15, 285, 75), 15.5), "nook": ((408, 428, 150), (600, 215, 75), 15.5)},
 }
 
@@ -220,6 +224,24 @@ def stool():
     for sx in (-1, 1):
         cyl("tube", (sx * 0.225, 0, 0.018), 0.018, 0.36, black, e, rot=(math.pi / 2, 0, 0))
         cyl("top", (sx * 0.225, 0, 0.465), 0.012, 0.26, black, e, rot=(math.pi / 2, 0, 0))
+    return e
+
+
+def drying_rack(wood, rope, metal, drop=0.12):
+    """Ceiling-hung drying frame (Hangbird 70 x 100: 71 x 107 cm), origin at the ceiling above its centre."""
+    e = empty("rack")
+    Lx, Ly, t = 1.07, 0.71, 0.033
+    z = -drop - t / 2
+    for sy in (-1, 1):
+        lbox("rail", (0, sy * (Ly - t) / 2, z), (Lx, t, t), wood, e, 0.004)
+    for sx in (-1, 1):
+        lbox("end", (sx * (Lx - t) / 2, 0, z), (t, Ly - 2 * t, t), wood, e, 0.004)
+        for sy in (-1, 1):                                   # four ropes up to ceiling hooks
+            cyl("rope", (sx * (Lx / 2 - 0.06), sy * (Ly - t) / 2, -drop / 2), 0.003, drop, rope, e, segs=8)
+            cyl("hook", (sx * (Lx / 2 - 0.06), sy * (Ly - t) / 2, -0.012), 0.012, 0.024, metal, e, segs=12)
+    for k in range(9):                                       # nine lines of 1 m
+        y = -Ly / 2 + t + (k + 0.5) * (Ly - 2 * t) / 9
+        cyl("line", (0, y, z), 0.0022, Lx - 2 * t, rope, e, segs=6, rot=(0, math.pi / 2, 0))
     return e
 
 
@@ -479,6 +501,8 @@ def art(frame, u, z, w, h, frame_mat, colors, seed=0):
 
 
 # ---- scene ----------------------------------------------------------------------
+RACK = (478, 470, 0)      # centre of the drying frame on the plan; long side along the window wall
+
 # Furniture layouts (plan cm; rot: 0 = facing the long window wall, 90 = facing the left wall,
 # 180 = facing the door wall, -90 = facing the right wall).
 LAYOUTS = {
@@ -497,6 +521,11 @@ LAYOUTS = {
               desk=(276, 478, 180), chair=(272, 408, -8), desk_lamp=(355, 500, 20),
               malm=(637, 436, 90), malm_decor=False, media_at=(24, 242), tv_on_malm=False,
               wardrobe=(286, 29, 0, 2.00, 4), plant1=(402, 482), plant2=(582, 488), art_x=(250, 306)),
+    # D (chosen): as C, but the wardrobe stands in the bed nook and the dresser by the door.
+    "d": dict(sofa=(349, 232, 90), wing=(496, 448, 150), rug=(198, 232), table=(208, 232, 0),
+              desk=(276, 478, 180), chair=(272, 408, -8), desk_lamp=(355, 500, 20),
+              malm=(268, 25, 0), malm_decor=False, media_at=(24, 242), tv_on_malm=False,
+              wardrobe=(632, 440, 90, 1.50, 3), plant1=(402, 482), plant2=(582, 488), art_x=(250, 306)),
 }
 
 
@@ -593,6 +622,8 @@ def build(style, media="board", layout="c"):
     art(notch_wall, 572 - 394 + 32, 158, 50, 70, wood, s["art"][1:] + s["art"][:1], 4)
 
     rb.model("desk_lamp_arm_01", L["desk_lamp"][0], L["desk_lamp"][1], L["desk_lamp"][2], z=75)
+    if layout == "d":       # drying frame under the ceiling, above the radiator at the right-hand window
+        place(drying_rack(textured("rackwood", "white_oak_veneer", scale=0.9), paint("rackrope", "#f1efe9", 0.8), metal), *RACK, z=CEIL)
     curtains(rb.sheer("curtain", s["curtain"], 0.42), metal if style != "nordic" else white)
     pendant(s["pendant"], s["lamp_shade"], metal)
 
