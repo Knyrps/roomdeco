@@ -8,103 +8,75 @@
     </marker>
   </defs>
   <rect x="-120" y="-125" width="890" height="810" fill="#ffffff"/>
-
-  <!-- room: corners A(0,0) B(394,0) C(394,129) D(660,111) E(661,511) F(0,518) -->
-  <polygon points="0,0 394,0 394,129 660.4,110.9 661,510.9 0,518" fill="#f7f4ee"/>
-  <polygon points="0,0 394,0 394,129 660.4,110.9 661,510.9 0,518" fill="url(#grid)"/>
-  <polygon points="0,0 394,0 394,129 660.4,110.9 661,510.9 0,518" fill="none" stroke="#1f2933" stroke-width="7" stroke-linejoin="miter"/>
-
-  <!-- diagonals still to measure -->
-  <g stroke="#2b6cb0" stroke-width="1" stroke-dasharray="2 5" fill="none">
-    <line x1="0" y1="0" x2="394" y2="129"/>
-    <line x1="0" y1="518" x2="394" y2="129"/>
-    <line x1="394" y1="129" x2="661" y2="511"/>
-  </g>
-  <g font-size="12" fill="#2b6cb0" text-anchor="middle">
-    <text transform="translate(240 70) rotate(18.1)">① ≈ 415 ?</text>
-    <text transform="translate(190 316) rotate(-44.6)">② ≈ 554 ?</text>
-    <text transform="translate(538 312) rotate(55)">③ ≈ 466 ?</text>
-  </g>
-
-  <!-- door: opening, leaf, swing -->
-  <line x1="65" y1="0" x2="155" y2="0" stroke="#f7f4ee" stroke-width="8"/>
-  <path d="M65 -5V5M155 -5V5" stroke="#1f2933" stroke-width="3"/>
-  <!-- door trim: 110 cm overall, assumed 10 cm each side of the 90 cm opening -->
-  <path d="M55 -5.5H65M155 -5.5H165M55 5.5H65M155 5.5H165M55 -5.5V5.5M165 -5.5V5.5" fill="none" stroke="#b3541e" stroke-width="1.5"/>
-  <text x="110" y="-10" font-size="10" fill="#b3541e" text-anchor="middle">90 opening</text>
-  <path d="M155 0A90 90 0 0 1 65 90" fill="none" stroke="#b3541e" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="65" y1="0" x2="65" y2="90" stroke="#b3541e" stroke-width="3.5"/>
-  <text x="94" y="70" font-size="12" fill="#b3541e" text-anchor="middle">Door</text>
-
-  <!-- window on bottom wall: 16 cm from left corner, 122.5 cm wide incl. frame, hinged left, opens inward -->
-  <line x1="16" y1="517.8" x2="138.5" y2="516.5" stroke="#ffffff" stroke-width="8"/>
-  <line x1="16" y1="517.8" x2="138.5" y2="516.5" stroke="#0f766e" stroke-width="2.5"/>
-  <path d="M16 512.8V522.8M138.5 511.5V521.5" stroke="#1f2933" stroke-width="3"/>
-  <path d="M138.5 516.5A122.5 122.5 0 0 0 16 395.3" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="16" y1="517.8" x2="16" y2="395.3" stroke="#0f766e" stroke-width="2.5"/>
-  <text x="62" y="490" font-size="12" fill="#0f766e" text-anchor="middle">Window</text>
-  <g stroke-width="1.2" fill="none" marker-start="url(#tick)" marker-end="url(#tick)">
-    <line x1="0" y1="545" x2="16" y2="545" stroke="#1f2933"/>
-    <line x1="16" y1="545" x2="138.5" y2="545" stroke="#0f766e"/>
-  </g>
-  <g font-size="13" font-weight="600" text-anchor="middle">
-    <text x="8" y="539" fill="#1f2933">16</text>
-    <text x="80" y="539" fill="#0f766e">122.5 cm window</text>
-  </g>
-
-  <!-- window 2 on bottom wall: 130 cm wide incl. frame, 117 cm from right corner; sashes unknown -->
-  <line x1="414" y1="513.6" x2="544" y2="512.2" stroke="#ffffff" stroke-width="8"/>
-  <line x1="414" y1="513.6" x2="544" y2="512.2" stroke="#0f766e" stroke-width="2.5"/>
-  <path d="M414 508.6V518.6M544 507.2V517.2" stroke="#1f2933" stroke-width="3"/>
-  <text x="479" y="500" font-size="12" fill="#0f766e" text-anchor="middle">Window</text>
-  <g stroke-width="1.2" fill="none" marker-start="url(#tick)" marker-end="url(#tick)">
-    <line x1="138.5" y1="545" x2="414" y2="545" stroke="#7b8794" stroke-dasharray="6 4"/>
-    <line x1="414" y1="545" x2="544" y2="545" stroke="#0f766e"/>
-    <line x1="544" y1="545" x2="661" y2="545" stroke="#1f2933"/>
-  </g>
-  <g font-size="13" font-weight="600" text-anchor="middle">
-    <text x="276" y="539" fill="#7b8794" font-weight="400" font-style="italic">≈ 275 cm (calculated)</text>
-    <text x="479" y="539" fill="#0f766e">130 cm window</text>
-    <text x="602" y="539" fill="#1f2933">117 cm</text>
-  </g>
-
-  <!-- measured dimensions -->
-  <g stroke="#1f2933" stroke-width="1.2" fill="none" marker-start="url(#tick)" marker-end="url(#tick)">
-    <line x1="0" y1="-75" x2="394" y2="-75"/>
-    <line x1="-40" y1="0" x2="-40" y2="518"/>
-    <line x1="421" y1="0" x2="421" y2="127"/>
-    <line x1="396" y1="159" x2="658" y2="141.2"/>
-    <line x1="0" y1="-35" x2="55" y2="-35"/>
-    <line x1="55" y1="-35" x2="165" y2="-35" stroke="#b3541e"/>
-    <line x1="165" y1="-35" x2="394" y2="-35"/>
-    <line x1="0" y1="585" x2="661" y2="585"/>
-    <line x1="700.4" y1="110.9" x2="701" y2="510.9"/>
-    <line x1="394" y1="133" x2="394" y2="513.8" stroke="#7b8794" stroke-width="0.9"/>
-  </g>
-  <g font-size="15" font-weight="600" fill="#1f2933" text-anchor="middle">
-    <text x="197" y="-83">394 cm</text>
-    <text transform="translate(-50 259) rotate(-90)">518 cm</text>
-    <text x="431" y="68" text-anchor="start">129 cm</text>
-    <text transform="translate(528 168) rotate(-3.9)">267 cm</text>
-    <text x="26" y="-43" font-size="13">55 cm</text>
-    <text x="110" y="-43" font-size="13" fill="#b3541e">110 cm door</text>
-    <text x="280" y="-43" font-size="13">≈ 229 cm</text>
-    <text x="330" y="605">661 cm</text>
-    <text transform="translate(712 311) rotate(90)">≈ 400 cm</text>
-    <text transform="translate(409 400) rotate(90)" font-size="13" font-weight="400" fill="#52606d">≈ 385 cm</text>
-  </g>
-
-  <text x="265" y="440" font-size="20" fill="#52606d" text-anchor="middle">≈ 31 m²</text>
-
-  <!-- legend + scale -->
-  <g font-size="12" fill="#52606d" transform="translate(0 30)">
-    <line x1="-100" y1="612" x2="-60" y2="612" stroke="#1f2933" stroke-width="1.2"/>
-    <text x="-52" y="616">measured</text>
-    <line x1="30" y1="612" x2="70" y2="612" stroke="#2b6cb0" stroke-width="1" stroke-dasharray="2 5"/>
-    <text x="78" y="616" fill="#2b6cb0">diagonal to measure, with predicted length</text>
-    <text x="-100" y="638" font-style="italic">Wall lengths are measured. The slight slant of the notch wall and long wall is a best guess.</text>
-    <path d="M543 608V616M543 612H643M643 608V616" stroke="#1f2933" stroke-width="1.5" fill="none"/>
-    <text x="593" y="603" text-anchor="middle">1 m</text>
-    <text x="593" y="630" text-anchor="middle">grid: 50 cm</text>
+  <polygon points="0.0,0.0 394.0,0.0 394.0,129.0 660.4,111.3 661.0,511.3 0.0,518.0" fill="#f7f4ee"/>
+  <polygon points="0.0,0.0 394.0,0.0 394.0,129.0 660.4,111.3 661.0,511.3 0.0,518.0" fill="url(#grid)"/>
+  <polygon points="0.0,0.0 394.0,0.0 394.0,129.0 660.4,111.3 661.0,511.3 0.0,518.0" fill="none" stroke="#1f2933" stroke-width="7" stroke-linejoin="miter"/>
+  <line x1="0.0" y1="0.0" x2="394.0" y2="129.0" stroke="#2b6cb0" stroke-width="1" stroke-dasharray="2 5"/>
+  <text transform="translate(247.7 69.5) rotate(18.1)" font-size="12" fill="#2b6cb0" text-anchor="middle">① ≈ 415 ?</text>
+  <line x1="0.0" y1="518.0" x2="394.0" y2="129.0" stroke="#2b6cb0" stroke-width="1" stroke-dasharray="2 5"/>
+  <text transform="translate(189.3 315.7) rotate(-44.6)" font-size="12" fill="#2b6cb0" text-anchor="middle">② ≈ 554 ?</text>
+  <line x1="394.0" y1="129.0" x2="661.0" y2="511.3" stroke="#2b6cb0" stroke-width="1" stroke-dasharray="2 5"/>
+  <text transform="translate(536.5 313.9) rotate(55.1)" font-size="12" fill="#2b6cb0" text-anchor="middle">③ ≈ 466 ?</text>
+  <line x1="65.0" y1="0.0" x2="155.0" y2="0.0" stroke="#f7f4ee" stroke-width="8"/>
+  <line x1="65.0" y1="-5.0" x2="65.0" y2="5.0" stroke="#1f2933" stroke-width="3"/>
+  <line x1="155.0" y1="-5.0" x2="155.0" y2="5.0" stroke="#1f2933" stroke-width="3"/>
+  <rect x="55.0" y="-5.5" width="10.0" height="11" fill="#f7f4ee" stroke="#b3541e" stroke-width="1.5"/>
+  <rect x="155.0" y="-5.5" width="10.0" height="11" fill="#f7f4ee" stroke="#b3541e" stroke-width="1.5"/>
+  <path d="M155.0,0.0A90.0 90.0 0 0 1 65.0,90.0" fill="none" stroke="#b3541e" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="65.0" y1="0.0" x2="65.0" y2="90.0" stroke="#b3541e" stroke-width="3.5"/>
+  <text x="97.0" y="42.0" font-size="12" fill="#b3541e" text-anchor="middle">Door</text>
+  <text x="97.0" y="55.0" font-size="10" fill="#b3541e" text-anchor="middle">90 opening</text>
+  <line x1="16.0" y1="517.8" x2="138.5" y2="516.6" stroke="#ffffff" stroke-width="8"/>
+  <line x1="15.9" y1="512.8" x2="16.0" y2="522.8" stroke="#1f2933" stroke-width="3"/>
+  <line x1="138.4" y1="511.6" x2="138.5" y2="521.6" stroke="#1f2933" stroke-width="3"/>
+  <line x1="16.0" y1="517.8" x2="138.5" y2="516.6" stroke="#0f766e" stroke-width="2.5"/>
+  <line x1="414.0" y1="513.8" x2="544.0" y2="512.5" stroke="#ffffff" stroke-width="8"/>
+  <line x1="413.9" y1="508.8" x2="414.0" y2="518.8" stroke="#1f2933" stroke-width="3"/>
+  <line x1="543.9" y1="507.5" x2="544.0" y2="517.5" stroke="#1f2933" stroke-width="3"/>
+  <line x1="414.0" y1="513.8" x2="544.0" y2="512.5" stroke="#0f766e" stroke-width="2.5"/>
+  <path d="M138.5,516.6A122.5 122.5 0 0 0 14.8,395.3" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="16.0" y1="517.8" x2="14.8" y2="395.3" stroke="#0f766e" stroke-width="2.5"/>
+  <text x="62.0" y="489.8" font-size="12" fill="#0f766e" text-anchor="middle">Window</text>
+  <text x="479.0" y="499.2" font-size="12" fill="#0f766e" text-anchor="middle">Window</text>
+  <line x1="394.0" y1="133.0" x2="397.9" y2="514.0" stroke="#7b8794" stroke-width="0.9"/>
+  <text transform="translate(407.0 391.5) rotate(-90)" font-size="12" fill="#52606d" text-anchor="middle">≈ 385 cm</text>
+  <line x1="0.0" y1="-32.0" x2="55.0" y2="-32.0" stroke="#1f2933" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(27.5 -42.0) rotate(0.0)" font-size="13" font-weight="600" fill="#1f2933" text-anchor="middle" dominant-baseline="central">55 cm</text>
+  <line x1="55.0" y1="-32.0" x2="165.0" y2="-32.0" stroke="#b3541e" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(110.0 -42.0) rotate(0.0)" font-size="13" font-weight="600" fill="#b3541e" text-anchor="middle" dominant-baseline="central">110 cm door</text>
+  <line x1="165.0" y1="-32.0" x2="394.0" y2="-32.0" stroke="#1f2933" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(279.5 -42.0) rotate(0.0)" font-size="13" font-weight="600" fill="#1f2933" text-anchor="middle" dominant-baseline="central">≈ 229 cm</text>
+  <line x1="0.0" y1="-72.0" x2="394.0" y2="-72.0" stroke="#1f2933" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(197.0 -82.0) rotate(0.0)" font-size="14" font-weight="600" fill="#1f2933" text-anchor="middle" dominant-baseline="central">394 cm</text>
+  <line x1="-40.0" y1="518.0" x2="-40.0" y2="0.0" stroke="#1f2933" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(-50.0 259.0) rotate(-90.0)" font-size="14" font-weight="600" fill="#1f2933" text-anchor="middle" dominant-baseline="central">518 cm</text>
+  <line x1="421.0" y1="0.0" x2="421.0" y2="129.0" stroke="#1f2933" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(431.0 64.5) rotate(-90.0)" font-size="14" font-weight="600" fill="#1f2933" text-anchor="middle" dominant-baseline="central">129 cm</text>
+  <line x1="396.0" y1="158.9" x2="662.4" y2="141.3" stroke="#1f2933" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(529.9 160.1) rotate(-3.8)" font-size="14" font-weight="600" fill="#1f2933" text-anchor="middle" dominant-baseline="central">267 cm</text>
+  <line x1="700.4" y1="111.3" x2="701.0" y2="511.3" stroke="#1f2933" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(710.7 311.3) rotate(89.9)" font-size="14" font-weight="600" fill="#1f2933" text-anchor="middle" dominant-baseline="central">≈ 400 cm</text>
+  <line x1="16.3" y1="544.8" x2="0.3" y2="545.0" stroke="#1f2933" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(8.4 554.9) rotate(-0.6)" font-size="12" font-weight="600" fill="#1f2933" text-anchor="middle" dominant-baseline="central">16</text>
+  <line x1="138.8" y1="543.6" x2="16.3" y2="544.8" stroke="#0f766e" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(77.6 554.2) rotate(-0.6)" font-size="13" font-weight="600" fill="#0f766e" text-anchor="middle" dominant-baseline="central">122.5 cm window</text>
+  <line x1="414.3" y1="540.8" x2="138.8" y2="543.6" stroke="#7b8794" stroke-width="1.2" stroke-dasharray="6 4" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(276.6 552.2) rotate(-0.6)" font-size="13" font-weight="400" font-style="italic" fill="#7b8794" text-anchor="middle" dominant-baseline="central">≈ 276 cm (calculated)</text>
+  <line x1="544.2" y1="539.5" x2="414.3" y2="540.8" stroke="#0f766e" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(479.3 550.2) rotate(-0.6)" font-size="13" font-weight="600" fill="#0f766e" text-anchor="middle" dominant-baseline="central">130 cm window</text>
+  <line x1="661.2" y1="538.3" x2="544.2" y2="539.5" stroke="#1f2933" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(602.8 548.9) rotate(-0.6)" font-size="13" font-weight="600" fill="#1f2933" text-anchor="middle" dominant-baseline="central">117 cm</text>
+  <line x1="661.6" y1="578.3" x2="0.7" y2="585.0" stroke="#1f2933" stroke-width="1.2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <text transform="translate(331.3 591.7) rotate(-0.6)" font-size="14" font-weight="600" fill="#1f2933" text-anchor="middle" dominant-baseline="central">661 cm</text>
+  <text x="265.0" y="430.0" font-size="20" fill="#52606d" text-anchor="middle">≈ 31 m²</text>
+  <g font-size="12" fill="#52606d">
+    <line x1="-100" y1="642" x2="-60" y2="642" stroke="#1f2933" stroke-width="1.2"/>
+    <text x="-52" y="646">measured</text>
+    <line x1="30" y1="642" x2="70" y2="642" stroke="#2b6cb0" stroke-width="1" stroke-dasharray="2 5"/>
+    <text x="78" y="646" fill="#2b6cb0">diagonal to check, with predicted length</text>
+    <text x="-100" y="668" font-style="italic">Wall lengths are measured. The slight slant of the notch wall and long wall is a best guess.</text>
+    <path d="M543 638V646M543 642H643M643 638V646" stroke="#1f2933" stroke-width="1.5" fill="none"/>
+    <text x="593" y="633" text-anchor="middle">1 m</text>
+    <text x="593" y="660" text-anchor="middle">grid: 50 cm</text>
   </g>
 </svg>
