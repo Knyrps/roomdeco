@@ -33,7 +33,7 @@ for i, (style, view, media) in enumerate(jobs, 1):
         empty_room.main(path, samples, width)
     else:
         styles.build(style, media)
-        (cx, cy, cz), (tx, ty, tz), lens = styles.VIEWS[view]
+        (cx, cy, cz), (tx, ty, tz), lens = styles.VIEWS_FOR.get("c", {}).get(view, styles.VIEWS[view])
         rb.camera(cx, cy, cz, tx, ty, tz, lens)
         rb.render(path, (width, width * 9 // 16), samples)
     print(f"[{i}/{len(jobs)}] {name}: {time.time() - t:.0f} s", flush=True)

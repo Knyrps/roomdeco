@@ -63,6 +63,11 @@ VIEWS = {
     "hifi": ((305, 148, 150), (15, 285, 75), 15.5),
 }
 
+# Camera positions that differ in a layout (the default spot would sit inside furniture there).
+VIEWS_FOR = {
+    "c": {"media": ((397, 418, 150), (55, 170, 90), 15.5), "hifi": ((292, 128, 150), (15, 285, 75), 15.5), "nook": ((408, 428, 150), (600, 215, 75), 15.5)},
+}
+
 
 def fabric(name, color, asset="rough_linen", mix=0.8, scale=0.5):
     return textured(name, asset, scale=scale, tint=color, tint_mix=mix, rough_mul=1.2, bump=1.2)
@@ -492,7 +497,7 @@ LAYOUTS = {
 }
 
 
-def build(style, media="board", layout="a"):
+def build(style, media="board", layout="c"):
     s = STYLES[style]
     L = LAYOUTS[layout]
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -594,7 +599,8 @@ if __name__ == "__main__":
     style, view, out = args[0], args[1], args[2]
     samples = int(args[3]) if len(args) > 3 else 64
     width = int(args[4]) if len(args) > 4 else 960
-    build(style, args[5] if len(args) > 5 else "board", args[6] if len(args) > 6 else "a")
-    (cx, cy, cz), (tx, ty, tz), lens = VIEWS[view]
+    layout = args[6] if len(args) > 6 else "c"
+    build(style, args[5] if len(args) > 5 else "board", layout)
+    (cx, cy, cz), (tx, ty, tz), lens = VIEWS_FOR.get(layout, {}).get(view, VIEWS[view])
     rb.camera(cx, cy, cz, tx, ty, tz, lens)
     rb.render(out, (width, width * 9 // 16), samples)
