@@ -1,0 +1,52 @@
+# Renders the style pictures on a self-hosted runner (your own PC) and commits them.
+# Does nothing until the repository variable RENDER_ON_PC is set to "true".
+name: Render pictures
+
+on:
+  push:
+    branches: [claude/wizardly-shannon-0v1rjk]
+    paths: ['render/**', 'docs/room.json']
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: Samples per pixel
+        default: '256'
+      width:
+        description: Picture width in pixels
+        default: '1920'
+
+concurrency:
+  group: render
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    if: vars.RENDER_ON_PC == 'true'
+    runs-on: self-hosted
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false          # keeps the downloaded models in render/assets between runs
+      - name: Render
+        shell: bash
+        env:
+          BLENDER: ${{ vars.BLENDER || 'blender' }}
+          SAMPLES: ${{ inputs.samples || '256' }}
+          WIDTH: ${{ inputs.width || '1920' }}
+        run: |
+          case "$SAMPLES$WIDTH" in *[!0-9]*) echo "samples and width must be numbers"; exit 1;; esac
+          "$BLENDER" -b -P render/render_all.py -- "$SAMPLES" "$WIDTH" --force
+      - name: Commit pictures
+        shell: bash
+        run: |
+          git config user.name "render-runner"
+          git config user.email "render-runner@users.noreply.github.com"
+          git add docs/renders
+          git diff --cached --quiet && { echo "no changes"; exit 0; }
+          git commit -m "Update renders"
+          git pull --rebase
+          git push

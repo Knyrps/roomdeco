@@ -23,7 +23,7 @@ STYLES = {
         curtain="#f4f1ea", rug=("wool_boucle", "#e9e3d6", 0.55),
         duvet="#f4f2ee", pillow="#e4dccb", throw="#a9b59b",
         cushions=["#e8dfcd", "#a9b59b", "#d9c7a6"],
-        box="#b9c2ae", armchair="modern_arm_chair_01", table="modern_coffee_table_01",
+        box="#b9c2ae", table="modern_coffee_table_01",
         pendant="drum", lamp_shade="#f5efe2", metal="#2b2b2b",
         art=["#cbd3c0", "#e9dfc9", "#8a9a80", "#f3efe7"], wardrobe="#f4f2ee",
     ),
@@ -34,7 +34,7 @@ STYLES = {
         curtain="#efe6d6", rug=("rough_linen", "#cdb894", 0.45),
         duvet="#e9e1d2", pillow="#cfc0a8", throw="#6f6558",
         cushions=["#d9cbb4", "#3b3835", "#b8a488"],
-        box="#8d8272", armchair="modern_arm_chair_01", table="modern_coffee_table_01",
+        box="#8d8272", table="modern_coffee_table_01",
         pendant="paper", lamp_shade="#f6ecd8", metal="#1f1f1f",
         art=["#d8c8b2", "#3b3835", "#efe6d6", "#a08c70"], wardrobe="#e6dccb",
     ),
@@ -45,7 +45,7 @@ STYLES = {
         curtain="#f3ead8", rug=("poly_wool_herringbone", "#d9b48a", 0.45),
         duvet="#f1e8d8", pillow="#d9a066", throw="#3f5f5a",
         cushions=["#d9a066", "#e9dcc3", "#3f5f5a"],
-        box="#c98f5a", armchair="mid_century_lounge_chair", table="round",
+        box="#c98f5a", table="round",
         pendant="globe", lamp_shade="#f4e6cb", metal="#b08d3c",
         art=["#d9a066", "#3f5f5a", "#f2eadb", "#b5533c"], wardrobe="#f2eadb",
     ),
@@ -161,6 +161,45 @@ def office_chair():
     for sx in (-1, 1):
         lbox("armrest", (sx * 0.28, 0.02, 0.68), (0.06, 0.26, 0.03), black, e, 0.008)
         lbox("armpost", (sx * 0.28, 0.08, 0.58), (0.03, 0.04, 0.20), black, e, 0.004)
+    return e
+
+
+def wing_chair(mat, leg):
+    """The existing wing chair, under its light throw."""
+    e = empty("wingchair")
+    lbox("base", (0, 0, 0.30), (0.74, 0.72, 0.18), mat, e, 0.045)
+    soft("seat", (0, -0.04, 0.46), (0.56, 0.60, 0.15), mat, e, 0.6)
+    lbox("back", (0, 0.30, 0.80), (0.70, 0.14, 0.88), mat, e, 0.06, rot=(-0.13, 0, 0))
+    for sx in (-1, 1):
+        lbox("wing", (sx * 0.335, 0.15, 0.94), (0.10, 0.34, 0.50), mat, e, 0.045, rot=(-0.1, 0, sx * 0.22))
+        lbox("arm", (sx * 0.335, -0.02, 0.53), (0.13, 0.62, 0.28), mat, e, 0.055)
+        for sy in (-1, 1):
+            cyl("leg", (sx * 0.30, sy * 0.28, 0.105), 0.022, 0.21, leg, e, r2=0.03)
+    return e
+
+
+def music_stand():
+    e = empty("musicstand")
+    black = paint("standblack", "#18181a", 0.35, metal=0.8)
+    cyl("pole", (0, 0, 0.62), 0.009, 1.0, black, e)
+    for k in range(3):
+        a = k * 2 * math.pi / 3 + 0.5
+        lbox("foot", (0.16 * math.cos(a), 0.16 * math.sin(a), 0.10), (0.36, 0.012, 0.012), black, e, 0.003, rot=(0, 0.50, a))
+    lbox("desk", (0, 0.02, 1.25), (0.50, 0.012, 0.34), black, e, 0.004, rot=(-0.35, 0, 0))
+    lbox("lip", (0, -0.06, 1.095), (0.50, 0.05, 0.012), black, e, 0.003, rot=(-0.35, 0, 0))
+    lbox("sheet", (-0.11, 0.012, 1.26), (0.21, 0.003, 0.29), paint("paper", "#f6f3ea", 0.8), e, 0, rot=(-0.35, 0, 0))
+    lbox("sheet", (0.11, 0.012, 1.26), (0.21, 0.003, 0.29), paint("paper", "#f6f3ea", 0.8), e, 0, rot=(-0.35, 0, 0))
+    return e
+
+
+def stool():
+    e = empty("stool")
+    black = paint("stoolblack", "#18181a", 0.4, metal=0.6)
+    soft("seat", (0, 0, 0.48), (0.34, 0.34, 0.06), fabric("stoolseat", "#1d1d1f", mix=0.9), e, 0.8)
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4
+        cyl("leg", (0.15 * math.cos(a), 0.15 * math.sin(a), 0.225), 0.010, 0.45, black, e)
+    cyl("ring", (0, 0, 0.16), 0.20, 0.012, black, e, segs=48)
     return e
 
 
@@ -374,7 +413,7 @@ def build(style):
               fabric("bedpillow", s["pillow"], "wool_boucle", 0.8), fabric("throw", s["throw"], "poly_wool_herringbone", 0.75, 0.25)), 572, 241, 0)
     place(desk(), 290, 45, 0)
     place(office_chair(), 300, 112, 195)
-    place(malm(white), 295, 494, 180)
+    place(malm(white), 318, 494, 180)
 
     # new: media unit on the left wall, with TV, turntable and records
     body = white if style == "nordic" else wood
@@ -397,23 +436,26 @@ def build(style):
         place(round_table(wood, metal), 205, 258)
     else:
         rb.model(s["table"], 208, 258, 0)
-    rb.model(s["armchair"], 92, 432, 225)
-    place(side_table(wood, metal), 150, 462)
-    rb.model("potted_plant_04", 150, 462, 0, z=51)
-    floor_lamp(36, 478, s["lamp_shade"], metal)
-    rb.model("potted_plant_01", 176, 492, 40)
-    rb.model("potted_plant_02", 395, 478, 120, scale=0.9)
+    # the wing chair stays: fourth seat of the lounge, turned towards the TV
+    place(wing_chair(fabric("wingchair", "#d9cdb8", "poly_wool_herringbone", 0.7, 0.3), paint("chairleg", "#3a2a1f", 0.5)), 190, 408, 160)
+    # music corner by the left window: stand, stool, and floor kept free around them
+    place(music_stand(), 66, 420, -30)
+    place(stool(), 96, 468, 0)
+    floor_lamp(34, 490, s["lamp_shade"], metal)
+    rb.model("potted_plant_01", 190, 495, 40)
+    rb.model("potted_plant_02", 574, 492, 120, scale=0.85)
 
     # on and above the dresser
-    table_lamp(240, 494, 78, s["lamp_shade"], paint("lampbase", "#e8e1d4", 0.4) if style != "retro" else metal)
-    rb.model("ceramic_vase_01", 345, 494, 0, z=78, scale=0.8)
+    table_lamp(262, 494, 78, s["lamp_shade"], paint("lampbase", "#e8e1d4", 0.4) if style != "retro" else metal)
+    rb.model("ceramic_vase_01", 376, 494, 0, z=78, scale=0.8)
+    rb.model("potted_plant_04", 350, 500, 0, z=78)
     e = empty("bookstack")
     for k, (w, d) in enumerate([(0.26, 0.20), (0.24, 0.18), (0.21, 0.16)]):
         lbox("b", (0, 0, 0.015 + k * 0.03), (w, d, 0.028), books[(k * 2 + 1) % len(books)], e, 0.003, rot=(0, 0, 0.1 * k))
-    place(e, 300, 496, 10, z=78)
+    place(e, 316, 496, 10, z=78)
     long_wall, notch_wall = Frame("E", "F"), Frame("C", "D")
-    art(long_wall, 661 - 272, 150, 50, 70, wood, s["art"], 1)
-    art(long_wall, 661 - 330, 156, 40, 50, wood, s["art"][::-1], 2)
+    art(long_wall, 661 - 296, 150, 50, 70, wood, s["art"], 1)
+    art(long_wall, 661 - 352, 156, 40, 50, wood, s["art"][::-1], 2)
 
     # bed nook
     place(side_table(wood, metal, 0.19, 0.48), 458, 158)
