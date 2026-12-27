@@ -165,41 +165,51 @@ def office_chair():
 
 
 def wing_chair(mat, leg):
-    """The existing wing chair, under its light throw."""
+    """The existing wing chair, under its herringbone throw (soft, draped shapes)."""
     e = empty("wingchair")
-    lbox("base", (0, 0, 0.30), (0.74, 0.72, 0.18), mat, e, 0.045)
-    soft("seat", (0, -0.04, 0.46), (0.56, 0.60, 0.15), mat, e, 0.6)
-    lbox("back", (0, 0.30, 0.80), (0.70, 0.14, 0.88), mat, e, 0.06, rot=(-0.13, 0, 0))
+    lbox("skirt", (0, 0, 0.25), (0.78, 0.76, 0.40), mat, e, 0.07)
+    soft("seat", (0, -0.06, 0.50), (0.60, 0.62, 0.15), mat, e, 0.7)
+    soft("back", (0, 0.29, 0.86), (0.74, 0.20, 0.94), mat, e, 0.5, rot=(-0.14, 0, 0))
     for sx in (-1, 1):
-        lbox("wing", (sx * 0.335, 0.15, 0.94), (0.10, 0.34, 0.50), mat, e, 0.045, rot=(-0.1, 0, sx * 0.22))
-        lbox("arm", (sx * 0.335, -0.02, 0.53), (0.13, 0.62, 0.28), mat, e, 0.055)
+        soft("wing", (sx * 0.36, 0.11, 0.99), (0.15, 0.42, 0.58), mat, e, 0.5, rot=(-0.12, 0, sx * 0.26))
+        soft("arm", (sx * 0.36, -0.05, 0.57), (0.19, 0.68, 0.34), mat, e, 0.5)
         for sy in (-1, 1):
-            cyl("leg", (sx * 0.30, sy * 0.28, 0.105), 0.022, 0.21, leg, e, r2=0.03)
+            cyl("leg", (sx * 0.30, sy * 0.28, 0.03), 0.025, 0.06, leg, e)
     return e
 
 
 def music_stand():
+    """Orchestra stand with a solid desk and an accessory tray, as in the photos."""
     e = empty("musicstand")
-    black = paint("standblack", "#18181a", 0.35, metal=0.8)
-    cyl("pole", (0, 0, 0.62), 0.009, 1.0, black, e)
+    black = paint("standblack", "#151517", 0.4, metal=0.7)
+    cyl("lower", (0, 0, 0.42), 0.014, 0.74, black, e)
+    cyl("upper", (0, 0, 0.93), 0.009, 0.40, black, e)
+    cyl("clamp", (0, 0, 0.78), 0.02, 0.05, black, e)
     for k in range(3):
         a = k * 2 * math.pi / 3 + 0.5
-        lbox("foot", (0.16 * math.cos(a), 0.16 * math.sin(a), 0.10), (0.36, 0.012, 0.012), black, e, 0.003, rot=(0, 0.50, a))
-    lbox("desk", (0, 0.02, 1.25), (0.50, 0.012, 0.34), black, e, 0.004, rot=(-0.35, 0, 0))
-    lbox("lip", (0, -0.06, 1.095), (0.50, 0.05, 0.012), black, e, 0.003, rot=(-0.35, 0, 0))
-    lbox("sheet", (-0.11, 0.012, 1.26), (0.21, 0.003, 0.29), paint("paper", "#f6f3ea", 0.8), e, 0, rot=(-0.35, 0, 0))
-    lbox("sheet", (0.11, 0.012, 1.26), (0.21, 0.003, 0.29), paint("paper", "#f6f3ea", 0.8), e, 0, rot=(-0.35, 0, 0))
+        lbox("foot", (0.17 * math.cos(a), 0.17 * math.sin(a), 0.085), (0.38, 0.016, 0.016), black, e, 0.004, rot=(0, 0.42, a))
+    tilt = -0.42
+    lbox("desk", (0, 0.03, 1.24), (0.50, 0.008, 0.34), black, e, 0.003, rot=(tilt, 0, 0))
+    lbox("lip", (0, -0.068, 1.088), (0.50, 0.055, 0.008), black, e, 0.003, rot=(tilt, 0, 0))
+    lbox("tray", (0, -0.03, 0.86), (0.36, 0.11, 0.008), black, e, 0.003)
+    lbox("trayedge", (0, -0.085, 0.868), (0.36, 0.006, 0.02), black, e, 0.002)
+    for sx in (-1, 1):
+        lbox("sheet", (sx * 0.108, 0.018, 1.255), (0.21, 0.002, 0.295), paint("paper", "#f6f3ea", 0.8), e, 0, rot=(tilt, 0, 0))
     return e
 
 
 def stool():
-    e = empty("stool")
-    black = paint("stoolblack", "#18181a", 0.4, metal=0.6)
-    soft("seat", (0, 0, 0.48), (0.34, 0.34, 0.06), fabric("stoolseat", "#1d1d1f", mix=0.9), e, 0.8)
-    for k in range(4):
-        a = k * math.pi / 2 + math.pi / 4
-        cyl("leg", (0.15 * math.cos(a), 0.15 * math.sin(a), 0.225), 0.010, 0.45, black, e)
-    cyl("ring", (0, 0, 0.16), 0.20, 0.012, black, e, segs=48)
+    """X-frame keyboard bench with a padded rectangular seat, as in the photos."""
+    e = empty("bench")
+    black = paint("benchblack", "#151517", 0.45, metal=0.6)
+    vinyl = paint("benchseat", "#1b1b1d", 0.5, bump=0.3, bump_scale=600)
+    lbox("seat", (0, 0, 0.50), (0.58, 0.30, 0.07), vinyl, e, 0.025)
+    for sy in (-1, 1):
+        for rz in (0.83, -0.83):
+            lbox("bar", (0, sy * 0.12, 0.25), (0.66, 0.022, 0.03), black, e, 0.006, rot=(0, rz, 0))
+    for sx in (-1, 1):
+        cyl("tube", (sx * 0.225, 0, 0.018), 0.018, 0.36, black, e, rot=(math.pi / 2, 0, 0))
+        cyl("top", (sx * 0.225, 0, 0.465), 0.012, 0.26, black, e, rot=(math.pi / 2, 0, 0))
     return e
 
 
@@ -437,10 +447,10 @@ def build(style):
     else:
         rb.model(s["table"], 208, 258, 0)
     # the wing chair stays: fourth seat of the lounge, turned towards the TV
-    place(wing_chair(fabric("wingchair", "#d9cdb8", "poly_wool_herringbone", 0.7, 0.3), paint("chairleg", "#3a2a1f", 0.5)), 190, 408, 160)
+    place(wing_chair(textured("wingchair", "poly_wool_herringbone", scale=0.22, tint="#d8ccb4", tint_mix=0.35, rough_mul=1.3, bump=1.8, value=1.15), paint("chairleg", "#3a2a1f", 0.5)), 190, 408, 160)
     # music corner by the left window: stand, stool, and floor kept free around them
     place(music_stand(), 66, 420, -30)
-    place(stool(), 96, 468, 0)
+    place(stool(), 98, 470, 60)
     floor_lamp(34, 490, s["lamp_shade"], metal)
     rb.model("potted_plant_01", 190, 495, 40)
     rb.model("potted_plant_02", 574, 492, 120, scale=0.85)
