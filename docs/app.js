@@ -446,6 +446,7 @@ function applyArrangement() {
     return { name: s.name, x, z, eye: s.eye, yaw: Math.atan2(-(fx - x), -(fz - z)) };
   }).filter(Boolean);
   applyAllModels();
+  updateRack();
   if (!inside(state.pos.x, state.pos.z)) state.pos.set(1.1, EYE, 1.55);     // do not end up inside a piece
 }
 
@@ -456,7 +457,7 @@ function setArea(key, value) {
   if (key === 'desk' && value === 'door') area.wardrobe = 'nook';
   if (key === 'sofa' && value === 'window') { area.desk = 'door'; area.wardrobe = 'nook'; }
   if (key === 'wardrobe' && value === 'door') { area.desk = 'window'; area.sofa = 'shelf'; }
-  for (const b of document.querySelectorAll('#areas button')) b.setAttribute('aria-pressed', String(area[b.dataset.area] === b.dataset.value));
+  for (const b of document.querySelectorAll('#areas button[data-area]')) b.setAttribute('aria-pressed', String(area[b.dataset.area] === b.dataset.value));
   applyArrangement();
 }
 
@@ -617,7 +618,7 @@ function applyModel(id, idx) {
     const keep = id === 'cubes' && proxy ? (c) => !/^(top|bottom|side|v|h)(_?\d+)?$/.test(c.name) : () => false;
     // pieces that carry something (TV, turntable, bedside lamp) never vanish: left out means the plain stand-in stays
     const carries = id === 'tvboard' || id === 'sidetable' || id === 'cubes';
-    for (const c of node.children) c.visible = (!proxy && (idx >= 0 || carries)) || keep(c);
+    for (const c of node.children) if (!c.userData.extra) c.visible = (!proxy && (idx >= 0 || carries)) || keep(c);
     if (proxy) {
       // pieces that stand against a wall keep their back where the generic piece had it
       const generic = { wardrobe: 58, tvboard: 45, cubes: 39 }[id];
@@ -644,6 +645,62 @@ function applyModel(id, idx) {
   if (selected && selectedId === id) marker.setFromObject(selected);
 }
 
+// ---- drying rack: up under the ceiling or lowered to hip height, with or without laundry ----------
+const rack = { pos: 'up', laundry: 'on' };
+const RACK_LOW = 0.95;                         // height of the frame when lowered, metres
+function rackNode() {
+  const scene3d = loaded[current];
+  let n = null;
+  scene3d?.traverse((o) => { if (o.name.startsWith('i_rack')) n = o; });
+  return n;
+}
+function updateRack() {
+  const node = rackNode();
+  if (!node) return;
+  node.userData.y0 ??= node.position.y;
+  if (!node.userData.extras) {
+    const g = new THREE.Group();
+    g.userData.extra = true;
+    const cloth = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide });
+    const laundry = new THREE.Group();
+    // [along the rack, line position across it, width, drop] in cm; things hang from the lines, 10 cm below the ceiling when raised
+    for (const [x, z, w, drop, color] of [[-48, -26, 52, 62, '#e9e4d8'], [22, -26, 46, 48, '#3f5f5a'], [-12, -13, 70, 66, '#d9a066'], [50, -13, 40, 44, '#f4f2ee'],
+      [-40, 0, 48, 58, '#8a8f96'], [28, 0, 60, 70, '#e9e4d8'], [-8, 13, 44, 46, '#2f3d2b'], [48, 13, 46, 60, '#c9c2b4'], [-45, 26, 60, 64, '#f4f2ee'], [20, 26, 50, 52, '#b5533c']]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w * M, drop * M, 0.012), cloth(color));
+      m.position.set(x * M, -0.105 - drop * M / 2, z * M);
+      m.castShadow = true;
+      laundry.add(m);
+    }
+    const ropes = new THREE.Group();
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 1, 6), new THREE.MeshStandardMaterial({ color: '#edede8' }));
+      m.position.set(sx * 0.765, 0, sz * 0.225);
+      ropes.add(m);
+    }
+    // an invisible box so the rack is easy to tap
+    const grab = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.14, 0.75), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+    grab.position.y = -0.07;
+    g.add(laundry, ropes, grab);
+    node.add(g);
+    node.userData.extras = { laundry, ropes };
+  }
+  const drop = rack.pos === 'down' ? node.userData.y0 - 0.12 - RACK_LOW : 0;
+  node.position.y = node.userData.y0 - drop;
+  const { laundry, ropes } = node.userData.extras;
+  laundry.visible = rack.laundry === 'on';
+  ropes.visible = drop > 0;
+  for (const m of ropes.children) { m.scale.y = drop + 0.12; m.position.y = (drop + 0.12) / 2 - 0.12; }
+  blockers = blockers.filter((b) => b.name !== 'rack');
+  if (drop > 0) {                             // lowered, it stands in the way like furniture
+    node.updateWorldMatrix(true, true);
+    const box = new THREE.Box3().setFromObject(node.userData.proxy || node);
+    blockers.push({ name: 'rack', x0: box.min.x - BODY, x1: box.max.x + BODY, z0: box.min.z - BODY, z1: box.max.z + BODY });
+    if (!seated && !inside(state.pos.x, state.pos.z)) state.pos.set(2.6, EYE, 1.55);     // step out from under it
+  }
+  if (selected && selectedId === 'rack') marker.setFromObject(selected);
+  for (const b of document.querySelectorAll('#areas button[data-rack]')) b.setAttribute('aria-pressed', String(rack[b.dataset.rack] === b.dataset.value));
+}
+
 const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : (items[id]?.default ?? 0));
 function applyAllModels() {
   for (const id of Object.keys(items)) if (items[id]?.options?.length) applyModel(id, chosenIndex(id));
@@ -658,10 +715,19 @@ function pick(clientX, clientY) {
   const scene3d = loaded[current];
   if (!scene3d || current === 'empty') return;
   const r = canvas.getBoundingClientRect();
-  raycaster.setFromCamera(new THREE.Vector2((clientX - r.left) / r.width * 2 - 1, -(clientY - r.top) / r.height * 2 + 1), camera);
-  const shown = (o) => { for (let q = o; q && q !== scene3d; q = q.parent) if (!q.visible) return false; return true; };
-  const hit = raycaster.intersectObjects(scene3d.children, true).find((h) => shown(h.object));
+  const shown = (o) => { for (let q = o; q && q !== world; q = q.parent) if (!q.visible) return false; return true; };
+  const targets = [...scene3d.children, pendantProxy, ...emptyLamp];
+  // thin things (lamp cords, the drying rack's rails) are hard to hit: try the exact spot first, then a ring around it
+  let hit = null;
+  for (const [dx, dy] of [[0, 0], [10, 0], [-10, 0], [0, 10], [0, -10], [8, 8], [-8, 8], [8, -8], [-8, -8], [18, 0], [-18, 0], [0, 18], [0, -18]]) {
+    raycaster.setFromCamera(new THREE.Vector2((clientX + dx - r.left) / r.width * 2 - 1, -(clientY + dy - r.top) / r.height * 2 + 1), camera);
+    hit = raycaster.intersectObjects(targets, true).find((h) => shown(h.object));
+    if (hit) break;
+  }
   if (!hit) { select(null); return; }
+  for (let o = hit.object; o; o = o.parent) {
+    if (o === pendantProxy || emptyLamp.includes(o)) { select('pendant', o === pendantProxy ? pendantProxy : emptyLamp[0]); return; }
+  }
   const [id, node] = itemOf(hit.object);
   select(id, node);
 }
@@ -858,6 +924,23 @@ for (const [key, def] of Object.entries(AREAS)) {
   pair.append(label, group);
   $('areas').append(pair);
 }
+for (const [key, label, options] of [['pos', 'Drying rack', { up: 'Up', down: 'Lowered' }], ['laundry', 'Laundry', { on: 'Hanging', off: 'None' }]]) {
+  const pair = document.createElement('span');
+  pair.className = 'pair';
+  const l = document.createElement('span');
+  l.className = 'label'; l.textContent = label;
+  const group = document.createElement('div');
+  group.className = 'group'; group.setAttribute('role', 'group'); group.setAttribute('aria-label', label);
+  for (const [value, text] of Object.entries(options)) {
+    const b = document.createElement('button');
+    b.textContent = text; b.dataset.rack = key; b.dataset.value = value;
+    b.setAttribute('aria-pressed', String(rack[key] === value));
+    b.onclick = () => { rack[key] = value; updateRack(); };
+    group.append(b);
+  }
+  pair.append(l, group);
+  $('areas').append(pair);
+}
 for (const [name, label] of Object.entries(FURNISHINGS)) {
   const b = document.createElement('button');
   b.textContent = label;
@@ -870,7 +953,7 @@ setMode('walk');
 setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'plan');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, rack, updateRack, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
