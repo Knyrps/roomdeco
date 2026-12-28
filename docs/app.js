@@ -838,7 +838,7 @@ function applyModel(id, idx, slot) {
       if (id === 'boardtop') {             // it stands on whichever board is chosen, and needs the TV on the wall
         const b = models[`tvboard/${shown.tvboard ?? chosenIndex('tvboard')}`];
         g.position.y = ((b?.top ?? b?.dims?.[2] ?? 52)) * M;
-        if (rack.tv !== 'wall') { rack.tv = 'wall'; updateRack(); layoutTvWall(); }
+        g.visible = rack.tv === 'wall';           // only under a TV that hangs on the wall; with the TV on its foot it is left out, like the underframes under other towers
       }
     }
     if (id === 'neonsign') updateLights();
@@ -1252,7 +1252,7 @@ function renderList() {
     const name = document.createElement('span');
     const b = document.createElement('b'); b.textContent = r.it.title;
     const small = document.createElement('small');
-    small.textContent = r.option ? `${ordered ? 'Ordered · ' : ''}${r.option.qty > 1 ? r.option.qty + ' × ' : ''}${r.option.name} · ${r.option.shop}` : r.idea ? (r.idea === 'left out' ? 'left out · ideas, not priced' : `${r.idea} · an idea, not priced`) : 'left out';
+    small.textContent = r.option ? `${ordered ? 'Ordered · ' : ''}${r.option.qty > 1 ? r.option.qty + ' × ' : ''}${r.option.name} · ${r.option.shop}` : r.idea ? (r.idea === 'left out' ? 'left out · ideas, not priced' : r.id === 'boardtop' && rack.tv !== 'wall' ? `${r.idea} · not shown while the TV stands on the board` : `${r.idea} · an idea, not priced`) : 'left out';
     name.append(b, small);
     const price = document.createElement('span'); price.className = 'price';
     price.textContent = r.option ? money(r.option.price * (r.option.qty || 1)) : '–';
@@ -1370,7 +1370,7 @@ for (const [key, label, options] of [['tv', 'TV', { stand: 'On the board', wall:
     b.setAttribute('aria-pressed', String(rack[key] === value));
     b.onclick = () => {
       rack[key] = value; updateRack();
-      if (key === 'tv') { layoutTvWall(); updateLights(); extraGroups.boardtop.visible = value === 'wall'; }
+      if (key === 'tv') { layoutTvWall(); updateLights(); extraGroups.boardtop.visible = value === 'wall'; renderList(); }
       if (key === 'bike') { choices.bike = value === 'hung' ? Math.max(0, items.bike?.lastChosen ?? 0) : -1; saveChoices(); applyModel('bike', choices.bike); renderList(); }
     };
     group.append(b);
