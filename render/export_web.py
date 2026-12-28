@@ -181,14 +181,29 @@ for i, style in enumerate(rb.argv() or ["plan"]):
             {"name": "Edge of the bed", "x": 572, "y": 336, "look": [0, 1], "eye": 1.12},
         ]
         json.dump({"groups": groups, "seats": seats}, open(os.path.join(out, "layout.json"), "w"), indent=1)
+    for img in bpy.data.images:                      # small textures: this is a walkthrough, not a render
+        if img.size[0] > 512:
+            img.scale(512, 512 * img.size[1] // img.size[0])
     path = os.path.join(out, style + ".glb")
     opts = dict(filepath=path, export_format='GLB', export_apply=True, export_cameras=False, export_lights=False,
-                export_image_format='JPEG', export_jpeg_quality=78, export_yup=True)
+                export_image_format='JPEG', export_jpeg_quality=72, export_yup=True,
+                export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=6)
     try:
         bpy.ops.export_scene.gltf(**opts)
     except TypeError as ex:
         print("retrying export with fewer options:", ex)
-        for k in ("export_jpeg_quality", "export_image_format"):
+        for k in ("export_jpeg_quality", "export_image_format", "export_draco_mesh_compression_enable", "export_draco_mesh_compression_level"):
             opts.pop(k, None)
         bpy.ops.export_scene.gltf(**opts)
-    print(f"{style}: {os.path.getsize(path) / 1e6:.1f} MB, groups: {', '.join(G)}")
+    raw = os.path.getsize(path) / 1e6
+    # Shrink it for phones: fewer triangles, then mesh compression (the page decodes it with three's
+    # MeshoptDecoder). Needs Node.js; without it the uncompressed file still works.
+    import shutil, subprocess, tempfile
+    if shutil.which("npx"):
+        tmp = tempfile.mkdtemp()
+        try:
+            subprocess.run(["npx", "--yes", "@gltf-transform/cli", "simplify", path, tmp + "/s.glb", "--ratio", "0.5", "--error", "0.002"], check=True, capture_output=True)
+            subprocess.run(["npx", "--yes", "@gltf-transform/cli", "meshopt", tmp + "/s.glb", path], check=True, capture_output=True)
+        except Exception as ex:
+            print("compression skipped:", ex)
+    print(f"{style}: {raw:.1f} MB exported, {os.path.getsize(path) / 1e6:.1f} MB after compression, groups: {', '.join(G)}")

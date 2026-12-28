@@ -2,6 +2,7 @@
 // writes from the measurements. Plan x/y (cm) map to world x/z (m); y is up.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const $ = (id) => document.getElementById(id);
 const fail = (msg) => { $('err').style.display = 'block'; $('err').textContent = msg; };
@@ -373,6 +374,7 @@ const AREAS = {
 };
 const area = { desk: 'window', sofa: 'shelf', wardrobe: 'nook', tv: 'towers' };
 const loader = new GLTFLoader();
+loader.setMeshoptDecoder(MeshoptDecoder);        // the furniture file is mesh-compressed (render/export_web.py)
 const loaded = {};
 let layout = null, current = 'empty', seated = null, standPos = null, seats = [];
 const BODY = 0.15;                                // how close one can get to furniture, metres
@@ -473,7 +475,11 @@ async function setFurnishing(name) {
     if (!layout) layout = await (await fetch('./scenes/layout.json')).json();
     if (!loaded[name]) {
       $('loading').hidden = false;
-      const gltf = await loader.loadAsync(`./scenes/${name}.glb`);
+      $('loading').textContent = 'Loading furniture…';
+      const gltf = await loader.loadAsync(`./scenes/${name}.glb`, (e) => {
+        if (e.total) $('loading').textContent = `Loading furniture… ${Math.round(e.loaded / e.total * 100)} %`;
+        else if (e.loaded) $('loading').textContent = `Loading furniture… ${(e.loaded / 1e6).toFixed(1)} MB`;
+      });
       gltf.scene.traverse((o) => {
         if (!o.isMesh) return;
         o.castShadow = o.receiveShadow = true;
@@ -608,9 +614,21 @@ function applyModel(id, idx) {
     const proxy = def?.parts ? buildProxy(def) : null;
     for (const c of node.children) c.visible = !proxy && idx >= 0;
     if (proxy) { node.add(proxy); node.userData.proxy = proxy; }
-    if (id === 'tvboard') {                 // the TV stands on whatever board is shown
-      const tvNode = node.parent.children.find((c) => c.name.startsWith('i_tv') && !c.name.startsWith('i_tvboard'));
+    if (id === 'tvboard') {                 // the TV stands on whatever board is shown, and the towers close up to it
+      const sibs = node.parent.children.filter((c) => c !== node);
+      const tvNode = sibs.find((c) => c.name.startsWith('i_tv') && !c.name.startsWith('i_tvboard'));
       if (tvNode) { tvNode.userData.y0 ??= tvNode.position.y; tvNode.position.y = proxy && def.dims ? def.dims[2] * M : tvNode.userData.y0; }
+      if (node.parent.name === 'g_tvB') {
+        const shift = proxy && def.dims ? def.dims[0] * M / 2 - 0.70 : 0;       // the generic board is 1.40 m wide
+        for (const c of sibs) {
+          c.userData.x0 ??= c.position.x;
+          if (Math.abs(c.userData.x0) > 0.7) c.position.x = c.userData.x0 + Math.sign(c.userData.x0) * shift;
+        }
+      }
+    }
+    if (id === 'sidetable') {               // the bedside lamp stands on it
+      const lampNode = node.parent.children.find((c) => c.name.startsWith('i_tablelamp'));
+      if (lampNode) { lampNode.userData.y0 ??= lampNode.position.y; lampNode.position.y = proxy && def.dims ? def.dims[2] * M : lampNode.userData.y0; }
     }
   }
   if (selected && selectedId === id) marker.setFromObject(selected);

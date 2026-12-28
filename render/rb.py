@@ -252,7 +252,7 @@ BOX_FACES = [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5
 def bevel(o, width=0.006, segments=3):
     b = o.modifiers.new("bevel", 'BEVEL')
     b.width = width
-    b.segments = segments
+    b.segments = 1 if EXPORT else segments
     b.limit_method = 'ANGLE'
     for p in o.data.polygons:
         p.use_smooth = True
@@ -318,7 +318,7 @@ def soft(name, c, s, mat, parent=None, puff=0.35, rot=None, seed=0, wrinkle=0.0)
     """A cushion: subdivided, rounded box."""
     o = lbox(name, c, s, mat, parent, bev=0, rot=rot)
     sub = o.modifiers.new("sub", 'SUBSURF')
-    sub.levels = sub.render_levels = 3
+    sub.levels = sub.render_levels = 1 if EXPORT else 3
     bm = bmesh.new()
     bm.from_mesh(o.data)
     bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=2, use_grid_fill=True)
