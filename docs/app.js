@@ -580,7 +580,7 @@ const NOOK_X = [5.04, 6.40], NOOK_Y = 1.25,          // clear of the two picture
   NOOK_UNUSED = 0, NOOK_Z = corner.C.y;      // on the wall behind the headboard
 // [x, z, turn]: where they stand in the room (metres); the stand-in's front (+z) is turned to face the room
 const EXTRA = {
-  guitarcase: () => [0.24, 4.42, Math.PI / 2],                                   // along the TV wall, in the practice corner
+  guitarcase: () => [0.24, 4.50, Math.PI / 2],                                   // along the TV wall, in the practice corner
   deskstorage: () => (area.desk === 'window' ? [3.5, 4.88, Math.PI] : [3.72, 0.3, 0]),   // under one end of the desk
 };
 const extraGroups = Object.fromEntries(Object.keys(EXTRA).map((id) => { const g = new THREE.Group(); world.add(g); return [id, g]; }));
@@ -648,19 +648,21 @@ function recordsFor(def, seed) {
 // the board, the hi-fi stands on the towers; on a unit whose top is partly open, the speakers move onto the board.
 function layoutTvWall() {
   const scene3d = loaded[current];
-  const bDef = models[`tvboard/${chosenIndex('tvboard')}`], cDef = models[`cubes/${chosenIndex('cubes')}`];
+  const bDef = models[`tvboard/${shown.tvboard ?? chosenIndex('tvboard')}`], cDef = models[`cubes/${shown.cubes ?? chosenIndex('cubes')}`];
   for (const g of scene3d?.children || []) {
     if (!/^g_tv[A-D]$/.test(g.name)) continue;
     const board = g.children.find((c) => c.name.startsWith('i_tvboard'));
     const bOn = board?.userData.proxy && bDef?.dims, cOn = cDef?.dims && g.children.some((c) => c.name.startsWith('i_cubes') && c.userData.proxy);
     const boardTop = bOn ? (bDef.top ?? bDef.dims[2]) * M : null, half = bOn ? bDef.dims[0] * M / 2 : 0.70;
-    const shift = g.name === 'g_tvB' ? half - 0.70 : 0, lift = cOn ? cDef.dims[2] * M - 0.765 : 0;
+    const shift = g.name === 'g_tvB' ? Math.max(half, 0.63) - 0.70 : 0,        // never closer than the 123 cm TV is wide
+       lift = cOn ? cDef.dims[2] * M - 0.765 : 0;
     const closed = cOn && cDef.closedTop ? (cDef.closedTop[0] + cDef.closedTop[1]) / 2 * M : null, towerW = cOn ? cDef.dims[0] * M : 0.765;
     for (const c of g.children) {
       if (c === board) continue;
       c.userData.x0 ??= c.position.x; c.userData.y0 ??= c.position.y;
       const x0 = c.userData.x0, side = Math.sign(x0);
       c.position.x = x0; c.position.y = c.userData.y0;
+      if (c.name.startsWith('i_speaker')) c.visible = true;
       if (c.name.startsWith('i_tv')) { if (boardTop != null) c.position.y = boardTop; continue; }
       if (Math.abs(x0) <= 0.7) continue;
       const grow = g.name === 'g_tvB' ? (towerW - 0.765) / 2 : 0;       // wider towers still start at the board's end
@@ -668,7 +670,8 @@ function layoutTvWall() {
       if (c.name.startsWith('i_cubes') || c.userData.y0 < 0.5) continue;
       c.position.y = c.userData.y0 + lift;
       if (closed == null) continue;
-      if (c.name.startsWith('i_speaker')) { c.position.x = side * (half - 0.13); c.position.y = boardTop ?? 0.45; }   // no closed top left for them
+      c.visible = !c.name.startsWith('i_speaker');      // no closed top left for the speakers: they need their own stands, not shown
+      if (!c.visible) continue;
       else c.position.x += side * (closed - 0.105);                    // turntable and amp centred on the closed part
     }
   }
@@ -714,7 +717,9 @@ function buildProxy(def) {
 }
 
 // Show option `idx` of an item in the room (-1 = left out, undefined model = the generic piece).
+const shown = {};            // the option each item currently shows (hovering shows one without choosing it)
 function applyModel(id, idx) {
+  shown[id] = idx;
   const def = idx >= 0 ? models[`${id}/${idx}`] : null;
   const it = items[id];
   if (!it?.options?.length) return;
@@ -777,6 +782,10 @@ function applyModel(id, idx) {
     // pieces that carry something (TV, turntable, bedside lamp) never vanish: left out means the plain stand-in stays
     const carries = id === 'tvboard' || id === 'sidetable' || id === 'cubes';
     for (const c of node.children) if (!c.userData.extra) c.visible = (!proxy && (idx >= 0 || carries)) || keep(c);
+    if (id === 'cubes' && proxy && def.hideBelow) {       // closed doors: nothing shows through them
+      const b = new THREE.Box3();
+      for (const c of node.children) if (c.visible && !c.userData.extra && c !== proxy) { b.setFromObject(c); if ((b.min.y + b.max.y) / 2 < def.hideBelow * M) c.visible = false; }
+    }
     if (proxy) {
       // pieces that stand against a wall keep their back where the generic piece had it
       const generic = { wardrobe: 58, tvboard: 45, cubes: 39 }[id];
@@ -790,6 +799,7 @@ function applyModel(id, idx) {
       if (lampNode) { lampNode.userData.y0 ??= lampNode.position.y; lampNode.position.y = proxy && def.dims ? (def.top ?? def.dims[2]) * M : lampNode.userData.y0; }
     }
   }
+  if (id === 'cubes' || id === 'tvboard') layoutTvWall();
   if (selected && selectedId === id) marker.setFromObject(selected);
 }
 
@@ -865,7 +875,6 @@ function exportText() {
   }
   lines.push('', `Total: ${money(total)}`);
   return lines.join('\n');
-  if (id === 'cubes' || id === 'tvboard') layoutTvWall();
 }
 
 const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : (items[id]?.default ?? 0));
