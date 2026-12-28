@@ -7,7 +7,7 @@ import rb
 def main(out, samples=64, width=960):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     rb._mats.clear()
-    floor = rb.textured("floor", "laminate_floor_02", scale=1.6, rough_mul=0.9, value=1.55, tint="#d2b083", tint_mix=0.3)
+    floor = rb.textured("floor", "laminate_floor_02", scale=1.6, rough_mul=0.9, value=1.6, tint="#dcc8a6", tint_mix=0.5)     # pale wood, as in the real room
     rb.build_shell({"white": "#f1eee8", "yellow": "#e3a81c"}, floor)
     rb.setup_world(1.0)
     rb.camera(45, 60, 155, 520, 430, 100, lens=15)

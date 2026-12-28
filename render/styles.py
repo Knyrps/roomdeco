@@ -546,7 +546,7 @@ def build(style, media="board", layout="c"):
     L = LAYOUTS[layout]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     rb._mats.clear()
-    floor = textured("floor", "laminate_floor_02", scale=1.6, rough_mul=0.9, value=1.55, tint="#d2b083", tint_mix=0.3)
+    floor = textured("floor", "laminate_floor_02", scale=1.6, rough_mul=0.9, value=1.6, tint="#dcc8a6", tint_mix=0.5)     # pale wood, as in the real room
     rb.build_shell({"white": s["wall"], "yellow": s["accent"]}, floor, frame_override="#f2f0ea")
     rb.setup_world(1.0)
 
