@@ -672,6 +672,34 @@
      "d": 40,
      "h": 52
     }
+   },
+   {
+    "name": "KAYAN TV unit, dark walnut tone, relief flap doors, open middle, 160 cm",
+    "shop": "Beliani",
+    "price": 199.99,
+    "url": "https://www.beliani.de/tv-mobel-dunkler-holzfarbton-160-x-40-x-46-cm-kayan.html",
+    "size": "160 wide × 40 deep × 46 high (cm)",
+    "exact": "160 wide × 40 deep × 46 high (cm)",
+    "note": "Straight box on tapered legs; doors carry a horizontal wave-like carved relief. Struck price 289 €. 5 kg limit per compartment. Open compartment about 61 cm wide × 23 cm high (estimated from photos). Misses: No colour, shape or size miss. Doors are flaps with a wavy-looking surface relief, not cane or slats; 5 kg compartment limit may be too low for the amplifier.",
+    "dims": {
+     "w": 160,
+     "d": 40,
+     "h": 46
+    }
+   },
+   {
+    "name": "Harmony lowboard, walnut effect, slatted door, open middle, 160 cm",
+    "shop": "Höffner",
+    "price": 201.66,
+    "url": "https://www.hoeffner.de/artikel/40204692",
+    "size": "160 wide × 40 deep × 50 high (cm)",
+    "exact": "160 wide × 40 deep × 50 high (cm)",
+    "note": "Straight box, splayed legs; lighter greyish walnut than the KALLAX, dark grey panel behind the slats. Open compartment about 39 cm wide × 33 cm high (estimated from photos). Shipping 19.00 €. Misses: HI-FI: open compartment only about 39 cm wide (amplifier is 43.5 cm, does not fit). Colour is borderline: lighter and greyer than brown walnut KALLAX.",
+    "dims": {
+     "w": 160,
+     "d": 40,
+     "h": 50
+    }
    }
   ],
   "default": 3
