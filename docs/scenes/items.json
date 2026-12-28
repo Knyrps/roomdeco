@@ -700,9 +700,23 @@
      "d": 40,
      "h": 50
     }
+   },
+   {
+    "name": "Eos I lowboard with sliding doors, black / brown (same board as the Höffner one)",
+    "shop": "home24 (sold by Merax)",
+    "price": 209.99,
+    "url": "https://www.home24.de/produkt/tv-lowboard-mit-schiebetueren-eos-61cd",
+    "size": "160 wide × 40 deep × 58 high (cm)",
+    "exact": "160 wide × 40 deep × 58 high (cm)",
+    "dims": {
+     "w": 160,
+     "d": 40,
+     "h": 58
+    },
+    "note": "Same design as the Höffner lowboard at 245 €: fluted black sliding doors, two walnut-look drawers, rim on three sides. Price and size from your screenshot of home24's Austrian page (sold and shipped by Merax, seller rating 3.5 of 5); shipping cost and the German page's price not checked. Inside sizes as on Höffner's drawing: side compartments 52.5 × 30.5 cm."
    }
   ],
-  "default": 3
+  "default": 16
  },
  "table": {
   "title": "Coffee table",
