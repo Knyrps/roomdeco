@@ -393,7 +393,7 @@ function arrangement() {
   } else {
     P.sofa = [276, 470, 180]; P.rug = [228, 345, 0]; P.table = [232, 362, 90];
   }
-  P.wing = a.sofa === 'window' ? [345, 225, 90] : a.desk === 'door' ? [190, 408, 160] : [496, 448, 150];
+  P.wing = a.sofa === 'window' ? [345, 225, 90] : a.desk === 'door' ? [190, 408, 160] : [481, 448, 150];
   if (a.desk === 'door') { P.desk = [290, 45, 0]; P.chair = [300, 112, 195]; }
   else { P.desk = [276, 478, 180]; P.chair = [272, 408, -8]; }
   if (a.wardrobe === 'door') P.wardrobe4 = [286, 29, 0]; else P.wardrobe3 = [632, 440, 90];

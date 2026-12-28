@@ -519,12 +519,12 @@ LAYOUTS = {
               malm=None, malm_decor=False, media_at=(24.5, 221), tv_on_malm=True,
               wardrobe=(632, 440, 90, 1.50, 3), plant1=(396, 480), plant2=(582, 488), art_x=(250, 306)),
     # C: desk moves to the window wall, wardrobe to the door wall, dresser and wing chair into the nook.
-    "c": dict(sofa=(349, 232, 90), wing=(496, 448, 150), rug=(198, 232), table=(208, 232, 0),
+    "c": dict(sofa=(349, 232, 90), wing=(481, 448, 150), rug=(198, 232), table=(208, 232, 0),
               desk=(276, 478, 180), chair=(272, 408, -8), desk_lamp=(355, 500, 20),
               malm=(637, 436, 90), malm_decor=False, media_at=(24, 242), tv_on_malm=False,
               wardrobe=(286, 29, 0, 2.00, 4), plant1=(402, 482), plant2=(582, 488), art_x=(250, 306)),
     # D (chosen): as C, but the wardrobe stands in the bed nook and the dresser by the door.
-    "d": dict(sofa=(349, 232, 90), wing=(496, 448, 150), rug=(198, 232), table=(208, 232, 0),
+    "d": dict(sofa=(349, 232, 90), wing=(481, 448, 150), rug=(198, 232), table=(208, 232, 0),
               desk=(276, 478, 180), chair=(272, 408, -8), desk_lamp=(355, 500, 20),
               malm=(268, 25, 0), malm_decor=False, media_at=(24, 242), tv_on_malm=False,
               wardrobe=(632, 440, 90, 1.50, 3), plant1=(402, 482), plant2=(582, 488), art_x=(250, 306)),
