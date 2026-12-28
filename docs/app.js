@@ -588,8 +588,8 @@ const EXTRA = {
 const extraGroups = Object.fromEntries(Object.keys(EXTRA).map((id) => { const g = new THREE.Group(); world.add(g); return [id, g]; }));
 const nookLamps = new THREE.Group();
 world.add(nookLamps);
-const light = { time: 'day', on: { sign: true, ceiling: true, floor: true, bedside: true, dresser: true, desk: true, nook: true } };
-const LAMPS = { sign: ['Neon sign', 2.2], ceiling: ['Ceiling', 10], floor: ['Floor lamp', 5], bedside: ['Bedside', 1.6], dresser: ['Dresser', 1.6], desk: ['Desk', 2.5], nook: ['Bed wall', 3] };
+const light = { time: 'day', on: { tv: false, sign: true, ceiling: true, floor: true, bedside: true, dresser: true, desk: true, nook: true } };
+const LAMPS = { tv: ['TV', 2.6], sign: ['Neon sign', 2.2], ceiling: ['Ceiling', 10], floor: ['Floor lamp', 5], bedside: ['Bedside', 1.6], dresser: ['Dresser', 1.6], desk: ['Desk', 2.5], nook: ['Bed wall', 3] };
 const lampLights = [];
 function updateLights() {
   const night = light.time === 'evening';
@@ -615,12 +615,27 @@ function updateLights() {
     if (light.on.nook && nookLamps.userData.kind === 'strip') spots.push(['nook', [(NOOK_X[0] + NOOK_X[1]) / 2, 1.05, NOOK_Z + 0.06]]);
     else if (light.on.nook && nookLamps.userData.kind) for (const x of NOOK_X) spots.push(['nook', [x, NOOK_Y, NOOK_Z + 0.16]]);
     if (light.on.sign && extraGroups.neonsign.children.length) { spots.push(['sign', [0.10, 1.80, EXTRA.neonsign()[1]]]); spots.push(['sign', [0.45, 1.80, EXTRA.neonsign()[1]]]); }
+    if (light.on.tv) scene3d.traverse((o) => {            // a running TV: cool light from a little in front of the screen
+      if (!o.isMesh || !o.name.startsWith('screen') || !shown(o)) return;
+      o.updateWorldMatrix(true, false);
+      const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), out = new THREE.Vector3(3.3 - c.x, 0, 2.6 - c.z).normalize();
+      spots.push(['tv', [c.x + out.x * 0.35, c.y, c.z + out.z * 0.35]]);
+    });
     for (const [key, t] of spots) {
-      const l = new THREE.PointLight(key === 'sign' ? '#2f55ff' : '#ffd9a6', LAMPS[key][1], key === 'sign' ? 5 : 8, 1.9);
+      const l = new THREE.PointLight(key === 'sign' ? '#2f55ff' : key === 'tv' ? '#a9c6ff' : '#ffd9a6', LAMPS[key][1], key === 'sign' ? 5 : 8, 1.9);
       l.position.set(...t);
       scene.add(l); lampLights.push(l);
     }
   }
+  // the TV's picture: a soft, bright image when it runs, black glass when it is off
+  const tvOn = night && light.on.tv;
+  scene3d?.traverse((o) => {
+    if (!o.isMesh || !o.name.startsWith('screen')) return;
+    const m = o.material;
+    m.userData.color0 ??= m.color.clone();
+    m.emissive.set(tvOn ? '#9fbcff' : '#000000'); m.emissiveIntensity = tvOn ? 1.6 : 0;
+    m.color.copy(tvOn ? new THREE.Color('#5f78b8') : m.userData.color0);
+  });
   // the sign: off, pale letters on a blue board; on, the letters glow blue and the wall behind it gets a royal-blue halo
   const signOn = night && light.on.sign;
   extraGroups.neonsign.traverse((o) => {
@@ -1272,28 +1287,7 @@ function resize() {
 }
 addEventListener('resize', resize);
 resize();
-for (const [key, def] of Object.entries(AREAS)) {
-  const label = document.createElement('span');
-  label.className = 'label';
-  label.textContent = def.label;
-  const group = document.createElement('div');
-  group.className = 'group';
-  group.setAttribute('role', 'group');
-  group.setAttribute('aria-label', def.label);
-  for (const [value, text] of Object.entries(def.options)) {
-    const b = document.createElement('button');
-    b.textContent = text;
-    b.dataset.area = key;
-    b.dataset.value = value;
-    b.setAttribute('aria-pressed', String(area[key] === value));
-    b.onclick = () => setArea(key, value);
-    group.append(b);
-  }
-  const pair = document.createElement('span');
-  pair.className = 'pair';
-  pair.append(label, group);
-  $('areas').append(pair);
-}
+// The layout itself is decided (desk at the windows, sofa facing the TV, wardrobe in the bed nook, record towers), so the menu no longer offers it.
 for (const [key, label, options] of [['pos', 'Drying rack', { up: 'Up', down: 'Lowered' }], ['laundry', 'Laundry', { on: 'Hanging', off: 'None' }]]) {
   const pair = document.createElement('span');
   pair.className = 'pair';
