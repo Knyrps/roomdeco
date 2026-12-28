@@ -276,7 +276,10 @@
     }
    }
   ],
-  "default": 4
+  "default": 4,
+  "ordered": [
+   4
+  ]
  },
  "cubes": {
   "title": "Record towers",
@@ -375,7 +378,11 @@
    }
   ],
   "default": 0,
-  "default2": 5
+  "default2": 5,
+  "ordered": [
+   0,
+   5
+  ]
  },
  "cubeboxes": {
   "title": "Boxes for the cubes",
@@ -494,6 +501,9 @@
     },
     "note": "15 € each, reduced from 25 € (price from your screenshot). Raises the tower top from 76.5 to 94.5 cm. Check the load limit on IKEA's page before filling the tower with records."
    }
+  ],
+  "ordered": [
+   0
   ]
  },
  "tvboard": {
@@ -1097,7 +1107,11 @@
      "w": 160
     }
    }
-  ]
+  ],
+  "ordered": [
+   5
+  ],
+  "default": 5
  },
  "curtains": {
   "title": "Curtains",
@@ -2216,6 +2230,9 @@
     "exact": "42.8 W × 58 D × 59 H cm; utensil tray + 3 drawers; walnut finish, lockable",
     "note": "Plus 59.90 EUR shipping; arrives assembled. The photo shows a fairly light, warm walnut. Page doesn't state whether height includes castors."
    }
+  ],
+  "ordered": [
+   0
   ]
  },
  "neonsign": {

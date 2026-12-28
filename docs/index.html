@@ -69,6 +69,11 @@
   .line { display: grid; grid-template-columns: 1fr auto; gap: 10px; width: 100%; text-align: left; border-top: 1px solid var(--line); padding: 11px 2px; }
   .line b { display: block; font-weight: 600; } .line small { display: block; }
   .line.off { color: #a3aab1; } .line.off .price { font-weight: 400; }
+  .row { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; border-top: 1px solid var(--line); }
+  .row .line { border-top: 0; }
+  .row input { width: 18px; height: 18px; accent-color: #1e5b33; cursor: pointer; }
+  .row.ordered .line b, .row.ordered .price { color: #1e5b33; } .row.ordered .price { text-decoration: line-through; font-weight: 400; }
+  .subtotal { display: flex; justify-content: space-between; margin: 6px 0 0; font-variant-numeric: tabular-nums; }
   .total { font-weight: 700; font-size: 17px; display: flex; justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 12px; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
   .total::before { content: "Total"; }
 

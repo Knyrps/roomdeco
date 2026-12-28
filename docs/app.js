@@ -972,12 +972,12 @@ function exportText() {
     if (!it?.options?.length) continue;
     const idx = chosenIndex(id), o = it.options[idx];
     if (isMixed(id)) {
-      [0, 1].forEach((k) => { const i2 = chosenAt(id, k), o2 = it.options[i2]; if (o2) total += o2.price; lines.push(`${it.title} – ${MIX[id][k].toLowerCase()}: ${o2 ? `${o2.name} (${o2.shop}) – ${money(o2.price)}` : 'left out'} [${id}${k ? ':2' : ''}/${i2}]`); });
+      [0, 1].forEach((k) => { const i2 = chosenAt(id, k), o2 = it.options[i2]; if (o2) total += o2.price; lines.push(`${it.title} – ${MIX[id][k].toLowerCase()}: ${o2 ? `${o2.name} (${o2.shop}) – ${money(o2.price)}` : 'left out'} [${id}${k ? ':2' : ''}/${i2}]${isOrdered({ id, idx: i2, option: o2 }) ? ' – ordered' : ''}`); });
       continue;
     }
     if (!o) { lines.push(`${it.title}: left out`); continue; }
     const price = o.price * (o.qty || 1); total += price;
-    lines.push(`${it.title}: ${o.qty > 1 ? o.qty + ' × ' : ''}${o.name} (${o.shop}) – ${money(price)} [${id}/${idx}${choices[id] == null ? ', default' : ''}]`);
+    lines.push(`${it.title}: ${o.qty > 1 ? o.qty + ' × ' : ''}${o.name} (${o.shop}) – ${money(price)} [${id}/${idx}${choices[id] == null ? ', default' : ''}]${isOrdered({ id, idx, option: o }) ? ' – ordered' : ''}`);
   }
   lines.push('', `Total: ${money(total)}`);
   return lines.join('\n');
@@ -1157,42 +1157,55 @@ function renderCard() {
   }
 }
 
+// What is already ordered: the options named in items.json ("ordered"), plus whatever is ticked or unticked here.
+const ticks = (() => { try { return JSON.parse(localStorage.getItem('roomplan.ordered')) || {}; } catch { return {}; } })();
+const tickKey = (r) => `${r.id}/${r.idx}`;
+const isOrdered = (r) => !!r.option && (ticks[tickKey(r)] ?? (items[r.id]?.ordered || []).includes(r.idx));
 function shopping() {
   const rows = [];
   for (const [id, it] of Object.entries(items)) {
     if (!it?.options?.length || it.status === 'keep') continue;      // things you own are not shopping
     const idx = chosenIndex(id);
-    if (isMixed(id)) { [0, 1].forEach((k) => { const o = it.options[chosenAt(id, k)]; rows.push({ id, it: { ...it, title: `${it.title} – ${MIX[id][k].toLowerCase()}` }, option: o ? { ...o, qty: 1 } : null }); }); continue; }
-    rows.push({ id, it, option: idx >= 0 ? it.options[idx] : null });
+    if (isMixed(id)) { [0, 1].forEach((k) => { const o = it.options[chosenAt(id, k)]; rows.push({ id, idx: chosenAt(id, k), slot: k, it: { ...it, title: `${it.title} – ${MIX[id][k].toLowerCase()}` }, option: o ? { ...o, qty: 1 } : null }); }); continue; }
+    rows.push({ id, idx, slot: 0, it, option: idx >= 0 ? it.options[idx] : null });
   }
   return rows;
 }
 
 function renderList() {
   const rows = shopping();
-  const total = rows.reduce((sum, r) => sum + (r.option ? r.option.price * (r.option.qty || 1) : 0), 0);
-  $('listbtn').textContent = rows.length ? `Shopping list · ${money(total)}` : 'Shopping list';
+  const cost = (r) => r.option ? r.option.price * (r.option.qty || 1) : 0;
+  const total = rows.reduce((sum, r) => sum + cost(r), 0), done = rows.reduce((sum, r) => sum + (isOrdered(r) ? cost(r) : 0), 0);
+  $('listbtn').textContent = rows.length ? `Shopping list · ${money(total - done)}${done ? ' to go' : ''}` : 'Shopping list';
   const list = $('list');
   list.replaceChildren();
   const close = document.createElement('button');
   close.className = 'close'; close.textContent = 'Close'; close.onclick = () => { list.hidden = true; };
   const h = document.createElement('h2'); h.textContent = 'Shopping list';
   const lead = document.createElement('p'); lead.className = 'size';
-  lead.textContent = `Tap a line to see the piece and change the choice. Prices as found on the shop pages${items._checked ? ' on ' + items._checked : ''}; they can change.`;
+  lead.textContent = `Tick what you have ordered. Tap a line to see the piece and change the choice. Prices as found on the shop pages${items._checked ? ' on ' + items._checked : ''}; they can change.`;
   list.append(close, h, lead);
   for (const r of rows) {
+    const ordered = isOrdered(r);
+    const wrapRow = document.createElement('div'); wrapRow.className = 'row' + (ordered ? ' ordered' : '');
+    const tick = document.createElement('input'); tick.type = 'checkbox'; tick.checked = ordered; tick.disabled = !r.option;
+    tick.setAttribute('aria-label', `${r.it.title}: ordered`);
+    tick.onchange = () => { ticks[tickKey(r)] = tick.checked; try { localStorage.setItem('roomplan.ordered', JSON.stringify(ticks)); } catch { /* private mode */ } renderList(); };
     const line = document.createElement('button');
     line.className = 'line' + (r.option ? '' : ' off');
     const name = document.createElement('span');
     const b = document.createElement('b'); b.textContent = r.it.title;
     const small = document.createElement('small');
-    small.textContent = r.option ? `${r.option.qty > 1 ? r.option.qty + ' × ' : ''}${r.option.name} · ${r.option.shop}` : 'left out';
+    small.textContent = r.option ? `${ordered ? 'Ordered · ' : ''}${r.option.qty > 1 ? r.option.qty + ' × ' : ''}${r.option.name} · ${r.option.shop}` : 'left out';
     name.append(b, small);
     const price = document.createElement('span'); price.className = 'price';
     price.textContent = r.option ? money(r.option.price * (r.option.qty || 1)) : '–';
     line.append(name, price);
     line.onclick = () => { const node = loaded[current]?.children.find((c) => c.visible && (GROUP_ITEM[c.name] || c.name.slice(2)) === r.id); select(r.id, node); };
-    list.append(line);
+    wrapRow.append(tick, line); list.append(wrapRow);
+  }
+  if (done) {
+    for (const [label, n] of [['Ordered', done], ['Still to buy', total - done]]) { const p = document.createElement('p'); p.className = 'subtotal'; const a = document.createElement('span'); a.textContent = label; const v = document.createElement('span'); v.textContent = money(n); p.append(a, v); list.append(p); }
   }
   const sum = document.createElement('p'); sum.className = 'total';
   sum.textContent = money(total);
