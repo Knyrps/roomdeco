@@ -715,7 +715,17 @@ function applyModel(id, idx) {
     if (node.userData.proxy) { node.remove(node.userData.proxy); node.userData.proxy = null; }
     const proxy = (def?.parts || def?.svg) ? buildProxy(def) : null;
     // a cube shelf keeps its contents (records, boxes); only its boards are swapped
-    const keep = id === 'cubes' && proxy ? (c) => !/^(top|bottom|side|v|h)(_?\d+)?$/.test(c.name) : () => false;
+    // ... but only where they fit: records laid out for the 77 cm cube would poke through other units' boards
+    const likeKallax = def?.dims && Math.abs(def.dims[0] - 76.5) < 1.5 && Math.abs(def.dims[2] - 76.5) < 1.5 && def.dims[1] > 38;
+    const keep = id === 'cubes' && proxy && likeKallax ? (c) => !/^(top|bottom|side|v|h)(_?\d+)?$/.test(c.name) : () => false;
+    if (id === 'cubes' && node.parent) {           // the hi-fi stands on top of whatever tower is shown
+      const lift = proxy && def.dims ? def.dims[2] * M - 0.765 : 0;
+      for (const c of node.parent.children) {
+        if (c === node || c.name.startsWith('i_cubes') || c.name.startsWith('i_tv')) continue;
+        c.userData.y0 ??= c.position.y;
+        if (Math.abs(c.userData.x0 ?? c.position.x) > 0.7 && c.userData.y0 > 0.5) c.position.y = c.userData.y0 + lift;
+      }
+    }
     // pieces that carry something (TV, turntable, bedside lamp) never vanish: left out means the plain stand-in stays
     const carries = id === 'tvboard' || id === 'sidetable' || id === 'cubes';
     for (const c of node.children) if (!c.userData.extra) c.visible = (!proxy && (idx >= 0 || carries)) || keep(c);
