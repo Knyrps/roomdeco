@@ -581,7 +581,7 @@ const NOOK_X = [4.94, 6.30], NOOK_Y = 1.25,          // clear of the two picture
   NOOK_UNUSED = 0, NOOK_Z = corner.C.y;      // on the wall behind the headboard
 // [x, z, turn]: where they stand in the room (metres); the stand-in's front (+z) is turned to face the room
 const EXTRA = {
-  guitarcase: () => [0.24, 4.50, Math.PI / 2],
+  guitarcase: () => [0.30, 4.50, Math.PI / 2],
   neonsign: () => [0.005, 3.5, Math.PI / 2],                                     // on the TV wall, above the window-side record tower                                   // along the TV wall, in the practice corner
   deskstorage: () => (area.desk === 'window' ? [3.5, 4.88, Math.PI] : [3.72, 0.3, 0]),   // under one end of the desk
 };
@@ -705,6 +705,7 @@ function buildProxy(def) {
       const at = p.pos || [0, 0, 0];
       sub.position.set(at[0] * M, at[1] * M, at[2] * M);
       if (p.rot) sub.rotation.set(p.rot[0] * Math.PI / 180, p.rot[1] * Math.PI / 180, p.rot[2] * Math.PI / 180);
+      if (p.scale) sub.scale.set(...p.scale);
       g.add(sub);
       continue;
     }

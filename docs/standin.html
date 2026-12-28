@@ -32,6 +32,7 @@ function buildProxy(def) {
       const at = p.pos || [0, 0, 0];
       sub.position.set(at[0] * M, at[1] * M, at[2] * M);
       if (p.rot) sub.rotation.set(p.rot[0] * Math.PI / 180, p.rot[1] * Math.PI / 180, p.rot[2] * Math.PI / 180);
+      if (p.scale) sub.scale.set(...p.scale);
       g.add(sub);
       continue;
     }

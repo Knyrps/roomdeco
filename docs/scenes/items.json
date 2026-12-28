@@ -1982,7 +1982,7 @@
   "title": "Guitar case storage",
   "status": "new",
   "text": "A fixed place for the concert guitar in its closed hard case, next to the music stand. First choice: the case lies flat on a low bench, where it cannot tip over. The racks hold it upright and need less floor. Nothing hangs on the wall. Keep it away from the radiator and out of direct sun.",
-  "size": "at the TV wall in the practice corner; shown with a brown classical-guitar hard case, 107 × 42 × 15.5 cm, outline traced from product photos",
+  "size": "at the TV wall in the practice corner; shown with a brown classical-guitar hard case, 102 × 42 × 15.5 cm",
   "options": [
    {
     "name": "LACK TV-Bank, black-brown",
@@ -2063,6 +2063,21 @@
     "size": "42.8 W × 58 D × 59 H cm; utensil tray + 3 drawers; walnut finish, lockable",
     "exact": "42.8 W × 58 D × 59 H cm; utensil tray + 3 drawers; walnut finish, lockable",
     "note": "Plus 59.90 EUR shipping; arrives assembled. The photo shows a fairly light, warm walnut. Page doesn't state whether height includes castors."
+   }
+  ]
+ },
+ "neonsign": {
+  "title": "Blue LED sign",
+  "status": "keep",
+  "text": "Your back-lit beer sign. Suggested place: on the TV wall above the turntable, where it reads as part of the music corner. It glows cold blue, so it is a mood light for music evenings, not for everyday lighting. Switch to Evening under Arrange to see it lit, and turn it on or off there.",
+  "size": "about 60 cm wide (assumed; tell me the real size), centre 1.80 m above the floor",
+  "options": [
+   {
+    "name": "Keep it, above the turntable",
+    "shop": "",
+    "price": 0,
+    "exact": "about 60 cm wide, 3 cm deep board with raised letters",
+    "note": "yours already; needs a socket: the cable runs down behind the record tower"
    }
   ]
  }
