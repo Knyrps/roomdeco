@@ -2095,16 +2095,72 @@
  "bike": {
   "title": "Bike on the wall",
   "status": "optional",
-  "text": "Your Canyon Aeroad, hung above the dresser with the tyres 1.25 m off the floor and the saddle at 2.28 m. It takes the place of a pin wall there. Switch it under Arrange: Bike.",
+  "text": "Your Canyon Aeroad, hung above the dresser with the tyres 1.25 m off the floor and the saddle at 2.28 m. It takes the place of a pin wall there. Switch it under Arrange: Bike. The price is the wall hanger's.",
   "options": [
    {
-    "name": "Wall hanger not chosen yet",
-    "shop": "to be chosen",
-    "price": 0,
-    "url": "",
+    "name": "Parax S-RACK (size M, black, walnut veneer)",
+    "shop": "parax.de",
+    "price": 109.0,
+    "url": "https://parax.de/products/s-rack",
     "exact": "bike about 178 long × 103 high, 46 cm out from the wall",
-    "size": "about 178 × 103 cm",
-    "note": "Shows the bike on a plain black arm under the top tube. Which hanger is safe for a carbon aero frame is being looked up.",
+    "size": "holds the bike level against the wall",
+    "note": "Black rounded box shelf with a walnut floor; a felt-lined V-notch channel across the top, near the front, holds the top tube. Price is 99 EUR + 10 EUR walnut; M fits bars up to 50 cm. Concrete/masonry; plasterboard needs a check. Carries up to 20 kg. About carbon the maker says: \"Ja, Carbonrahmen sind grundsätzlich geeignet. (parax.de FAQ)\" About the top tube: Lists road bikes with sloping top tube (with mounting sketch). Cutout is 55 mm; tubes narrower than 55 mm or taller than wide are generally fine, very wide flat profiles should be checked against the drawing. Not confirmed: Aeroad top tube width vs 55 mm cutout; resulting bike centre-line distance from wall; stock.",
+    "dims": {
+     "w": 178,
+     "d": 46,
+     "h": 103
+    }
+   },
+   {
+    "name": "Parax U-RACK Premium (oak + black steel)",
+    "shop": "parax.de",
+    "price": 79.0,
+    "url": "https://parax.de/products/u-rack",
+    "exact": "bike about 178 long × 103 high, 46 cm out from the wall",
+    "size": "holds the bike level against the wall",
+    "note": "Two oak boards with black steel loops cradle the tyres; a separate oak diamond with a hook holds a black cord looped around the top tube so the bike leans safely. Weight sits on the tyres; cord only stops tipping. Parts: anchor 14x14x1.9 cm, each tyre holder 21x7.5x9.5 cm (WxDxH). Includes drywall in listed walls (use cavity plugs). Carries up to 30 kg. About carbon the maker says: \"Ja, Carbonrahmen sind grundsätzlich geeignet. (parax.de FAQ)\" About the top tube: Lists road bikes with sloping top tube; top tube shape 'beliebig' (any). Aero not mentioned. Not confirmed: projection (depends on anchor height and lean); Premium price: page showed 79 EUR, variant (Premium/Regular) for that price not confirmed; stock; fit of 25-32 mm road tyres in 100 mm-max holders. Drawn 8 cm higher than the others so its tyre holders clear the lamp on the dresser; how far the bike then stands from the wall is approximate.",
+    "dims": {
+     "w": 178,
+     "d": 46,
+     "h": 103
+    }
+   },
+   {
+    "name": "Parax D-RACK (size M, black, Kebony front)",
+    "shop": "parax.de",
+    "price": 199.0,
+    "url": "https://parax.de/products/d-rack",
+    "exact": "bike about 178 long × 103 high, 46 cm out from the wall",
+    "size": "holds the bike level against the wall",
+    "note": "Slim black triangular-section arm with a wood end cap and a silicone-lined V notch on top where the top tube rests. 199 EUR is the base price; a wood front costs extra (page says +30 and elsewhere +40 EUR). Concrete/masonry. Carries up to 20 kg. About carbon the maker says: \"Ja, Carbonrahmen sind grundsätzlich geeignet. (parax.de FAQ)\" About the top tube: Straight or slightly sloping top tubes up to 10°, width up to 60 mm; square tubes stated OK. Aero not mentioned. Not confirmed: price with Kebony front; projection: page lists 33x10x10 as W x H x D, but photo shows the 33 cm arm sticking out from the wall; Aeroad top tube slope vs 10° limit; stock.",
+    "dims": {
+     "w": 178,
+     "d": 46,
+     "h": 103
+    }
+   },
+   {
+    "name": "Parax T-RACK (size M)",
+    "shop": "parax.de",
+    "price": 49.0,
+    "url": "https://parax.de/products/fahrrad-wandhalterung-t-rack",
+    "exact": "bike about 178 long × 103 high, 46 cm out from the wall",
+    "size": "holds the bike level against the wall",
+    "note": "Folded grey steel plate with a V cut at the back and a felt-lined angled lip at the front that the top tube rests in. Cheapest and widest cradle; no drywall, drill with a spirit level. Carries up to 20 kg. About carbon the maker says: \"Ja, Carbonrahmen sind grundsätzlich geeignet. (parax.de FAQ)\" About the top tube: Lists road bikes with sloping top tube; cutout 65 mm, tubes narrower than that or taller than wide generally fine, wide flat profiles to be checked. Not confirmed: colour options; stock.",
+    "dims": {
+     "w": 178,
+     "d": 46,
+     "h": 103
+    }
+   },
+   {
+    "name": "Parax TWIN STICKS",
+    "shop": "parax.de",
+    "price": 65.0,
+    "url": "https://parax.de/products/twinsticks",
+    "exact": "bike about 178 long × 103 high, 46 cm out from the wall",
+    "size": "holds the bike level against the wall",
+    "note": "Two separate oak arms with black rubber saddles, placed to follow the slope, support the top tube at two points. W/H/D is per stick. Follows any slope; concrete/masonry only; bars up to 58 cm. Carries up to 20 kg. About carbon the maker says: \"Ja, Carbonrahmen sind grundsätzlich geeignet. (parax.de FAQ)\" About the top tube: Lists road bikes with sloping top tube; no fixed tube diameter limit, square tubes OK. Aero not mentioned. Not confirmed: wall distance to bike centre line; stock.",
     "dims": {
      "w": 178,
      "d": 46,

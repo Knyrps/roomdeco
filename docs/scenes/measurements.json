@@ -2141,7 +2141,23 @@
 "dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
 },
 "bike/0": {
-"product_name": "Canyon Aeroad (the owner's), traced from their picture",
-"dimension_text": "178 cm long in the model at the picture's proportions (tyres 68 cm); a real frame of this kind is nearer 172 cm"
+"product_name": "S-RACK (size M, black, walnut veneer)",
+"dimension_text": "hanger 24 x 10 x 30 cm; bike traced from the owner's picture"
+},
+"bike/1": {
+"product_name": "U-RACK Premium (oak + black steel)",
+"dimension_text": "hanger None x None x None cm; bike traced from the owner's picture"
+},
+"bike/2": {
+"product_name": "D-RACK (size M, black, Kebony front)",
+"dimension_text": "hanger 10 x 10 x 33 cm; bike traced from the owner's picture"
+},
+"bike/3": {
+"product_name": "T-RACK (size M)",
+"dimension_text": "hanger 24 x 10 x 29 cm; bike traced from the owner's picture"
+},
+"bike/4": {
+"product_name": "TWIN STICKS",
+"dimension_text": "hanger 4 x 4 x 32 cm; bike traced from the owner's picture"
 }
 }
