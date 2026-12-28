@@ -676,6 +676,7 @@ function recordsFor(def, seed) {
 
 // Everything on the TV wall follows the chosen board and towers: towers close up to the board, the TV stands on
 // the board, the hi-fi stands on the towers; on a unit whose top is partly open, the speakers move onto the board.
+const TV_WALL_GAP = 2.5, TV_WALL_BOTTOM = 78;      // cm: a flat wall bracket; lower edge of the set above the floor
 function layoutTvWall() {
   const scene3d = loaded[current];
   const bDef = models[`tvboard/${shown.tvboard ?? chosenIndex('tvboard')}`], cDef = models[`cubes/${shown.cubes ?? chosenIndex('cubes')}`];
@@ -698,7 +699,22 @@ function layoutTvWall() {
       const x0 = c.userData.x0, side = Math.sign(x0), { legs, lift, closed, w: towerW } = tower[+(x0 > 0)];
       c.position.x = x0; c.position.y = c.userData.y0;
       if (c.name.startsWith('i_speaker')) c.visible = true;
-      if (c.name.startsWith('i_tv')) { if (boardTop != null) c.position.y = boardTop; continue; }
+      if (c.name.startsWith('i_tv')) {
+        if (boardTop != null) c.position.y = boardTop;
+        const set = c.userData.tvSet, foot = c.userData.tvFoot;
+        if (set) {                                    // the real set: on its foot on the board, or hung on the wall behind it
+          const [cx, y0, cz] = c.userData.tvAt, wall = rack.tv === 'wall' && /^g_tv[AB]$/.test(g.name);
+          foot.visible = !wall;
+          set.position.set(cx, y0 + models['tv/stand'].dims[2] * M, cz);
+          if (wall) {
+            c.updateWorldMatrix(true, false);
+            const w = new THREE.Vector3().setFromMatrixPosition(c.matrixWorld), back = c.worldToLocal(new THREE.Vector3(0, w.y, w.z));      // the wall (x = 0) straight behind it
+            set.position.z = back.z + (TV_WALL_GAP + models['tv/own'].dims[1] / 2) * M;
+            set.position.y = TV_WALL_BOTTOM * M - c.position.y;
+          }
+        }
+        continue;
+      }
       if (Math.abs(x0) <= 0.7) continue;
       const grow = g.name === 'g_tvB' ? (towerW - 0.765) / 2 : 0;       // wider towers still start at the board's end
       c.position.x = x0 + side * (shift + grow);
@@ -778,6 +794,7 @@ function buildProxy(def) {
     const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
       color: p.color || '#cccccc', roughness: p.rough ?? 0.7, metalness: p.metal ?? 0, transparent: see, opacity: p.opacity ?? 1,
       emissive: p.glow ? p.color : '#000000', emissiveIntensity: p.glow || 0, side: p.open ? THREE.DoubleSide : THREE.FrontSide }));
+    if (p.name === 'screen') mesh.name = 'screen';      // the TV's picture: the evening light and the renders look for it
     const at = p.pos || [0, 0, 0];
     mesh.position.set(at[0] * M, at[1] * M, at[2] * M);
     if (p.scale) mesh.scale.set(...p.scale);          // squash a sphere into an ellipsoid, a cylinder into an oval
@@ -904,7 +921,7 @@ function applyModel(id, idx, slot) {
 }
 
 // ---- drying rack: up under the ceiling or lowered to hip height, with or without laundry ----------
-const rack = { pos: 'up', laundry: 'on' };
+const rack = { pos: 'up', laundry: 'on', tv: 'stand' };
 const RACK_LOW = 0.95;                         // height of the frame when lowered, metres
 function rackNode() {
   const scene3d = loaded[current];
@@ -1023,6 +1040,19 @@ function applyOwn() {
   for (const [key, def] of Object.entries(models)) {
     if (!key.endsWith('/own') || !def.parts) continue;
     const id = key.slice(0, -4);
+    if (id === 'tv') {
+      scene3d.traverse((t) => {
+        if (!/^i_tv([._]?\d+)?$/.test(t.name) || t.userData.own) return;
+        const b = new THREE.Box3();                     // where the generic TV stood, in the node's own coordinates
+        for (const c of t.children) { c.geometry?.computeBoundingBox(); if (c.geometry) b.union(c.geometry.boundingBox.clone().applyMatrix4(c.matrix)); c.visible = false; }
+        const cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2;
+        const set = buildProxy(def), foot = buildProxy(models['tv/stand']);
+        set.userData.extra = foot.userData.extra = true;
+        foot.position.set(cx, b.min.y, cz); set.position.set(cx, b.min.y + models['tv/stand'].dims[2] * M, cz);
+        t.add(set, foot); t.userData.own = true; t.userData.tvSet = set; t.userData.tvFoot = foot; t.userData.tvAt = [cx, b.min.y, cz];
+      });
+      continue;
+    }
     const targets = [];
     if (OWN_GROUPS[id]) scene3d.children.forEach((c) => { if (c.name === OWN_GROUPS[id]) targets.push(c); });
     else if (id === 'hifi') scene3d.traverse((o) => { if (o.name === 'amp' || /^amp[._]?\d+$/.test(o.name)) targets.push(o); });
@@ -1315,7 +1345,7 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 // The layout itself is decided (desk at the windows, sofa facing the TV, wardrobe in the bed nook, record towers), so the menu no longer offers it.
-for (const [key, label, options] of [['pos', 'Drying rack', { up: 'Up', down: 'Lowered' }], ['laundry', 'Laundry', { on: 'Hanging', off: 'None' }]]) {
+for (const [key, label, options] of [['tv', 'TV', { stand: 'On the board', wall: 'Wall-mounted' }], ['pos', 'Drying rack', { up: 'Up', down: 'Lowered' }], ['laundry', 'Laundry', { on: 'Hanging', off: 'None' }]]) {
   const pair = document.createElement('span');
   pair.className = 'pair';
   const l = document.createElement('span');
@@ -1326,7 +1356,7 @@ for (const [key, label, options] of [['pos', 'Drying rack', { up: 'Up', down: 'L
     const b = document.createElement('button');
     b.textContent = text; b.dataset.rack = key; b.dataset.value = value;
     b.setAttribute('aria-pressed', String(rack[key] === value));
-    b.onclick = () => { rack[key] = value; updateRack(); };
+    b.onclick = () => { rack[key] = value; updateRack(); if (key === 'tv') { layoutTvWall(); updateLights(); } };
     group.append(b);
   }
   pair.append(l, group);
