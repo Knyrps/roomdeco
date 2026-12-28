@@ -935,6 +935,17 @@ function updateSitButton() {
   if (text && b.textContent !== text) b.textContent = text;
 }
 
+let inspect = null;
+// where an item is in the room right now: its box, for tests/view_in_room.js
+function itemBox(id) {
+  const box = new THREE.Box3();
+  const add = (o) => { o.updateWorldMatrix(true, true); box.union(new THREE.Box3().setFromObject(o)); };
+  if (id === 'pendant') { add(pendantProxy); if (box.isEmpty()) emptyLamp.forEach(add); }
+  else if (id === 'nooklight') add(nookLamps);
+  else if (RECOLOUR[id]) loaded[current]?.traverse((o) => { if (o.isMesh && RECOLOUR[id].test(o.name) && o.visible) add(o); });
+  else for (const n of nodesOf(id)) add(n.userData.proxy || n);
+  return box.isEmpty() ? null : [box.min.toArray(), box.max.toArray()];
+}
 function step(dt) {
   updateSitButton();
   if (state.mode === 'walk' && seated) {
@@ -968,6 +979,7 @@ function step(dt) {
       c.z + state.dist * Math.sin(state.pol) * Math.cos(state.az));
     camera.lookAt(c);
   }
+  if (inspect) { camera.position.set(...inspect.from); camera.lookAt(...inspect.to); }      // tests/view_in_room.js
 }
 
 function resize() {
@@ -1044,7 +1056,7 @@ setMode('walk');
 setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'plan');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, rack, updateRack, light, updateLights, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, rack, updateRack, light, updateLights, itemBox, set inspect(v) { inspect = v; }, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
