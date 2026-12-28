@@ -372,6 +372,21 @@
      "d": 39,
      "h": 76.5
     }
+   },
+   {
+    "name": "IKEA KALLAX with 2 doors, walnut effect, on black KALLAX underframe",
+    "shop": "IKEA.de",
+    "price": 74.99,
+    "url": "https://www.ikea.com/de/de/p/kallax-regal-mit-2-tueren-braun-nussbaumnachbildung-s79634985/",
+    "exact": "76.5 wide × 39 deep × 94.5 high (cm)",
+    "note": "The walnut KALLAX with doors (59.99 €) standing on IKEA's black KALLAX underframe 76 × 39 × 18 cm (15 €, reduced from 25 €; price from your screenshot). Top surface at 94.5 cm instead of 76.5 cm. Check the underframe's load limit on IKEA's page before filling it with records.",
+    "size": "76.5 wide × 39 deep × 94.5 high (cm)",
+    "qty": 2,
+    "dims": {
+     "w": 76.5,
+     "d": 39,
+     "h": 94.5
+    }
    }
   ]
  },
