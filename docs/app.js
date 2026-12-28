@@ -979,9 +979,9 @@ function applyOwn() {
       proxy.userData.extra = true;
       if (id === 'hifi') {                    // the generic amp, CD player, knob and tray are loose meshes side by side
         const holder = new THREE.Group(); holder.name = 'own_hifi';
-        const b = new THREE.Box3().setFromObject(t), c = b.getCenter(new THREE.Vector3());
-        t.parent.worldToLocal(c);
-        holder.position.set(c.x, t.parent.worldToLocal(new THREE.Vector3(0, b.min.y, 0)).y, c.z);
+        t.geometry.computeBoundingBox();      // the amp's own box, in its parent's coordinates
+        const b = t.geometry.boundingBox.clone().applyMatrix4(t.matrix), c = b.getCenter(new THREE.Vector3());
+        holder.position.set(c.x, b.min.y, c.z);
         holder.rotation.y = Math.PI / 2;      // fronts face the room, like the generic ones
         holder.add(proxy); t.parent.add(holder);
         for (const s of t.parent.children) if (/^(amp|cdplayer|knob|tray)/.test(s.name)) s.visible = false;
