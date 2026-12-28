@@ -848,6 +848,14 @@ function applyModel(id, idx) {
       if (lampNode) { lampNode.userData.y0 ??= lampNode.position.y; lampNode.position.y = proxy && def.dims ? (def.top ?? def.dims[2]) * M : lampNode.userData.y0; }
     }
   }
+  if (id === 'cubes' || id === 'cubeboxes') {       // boxes in the towers only when boxes are chosen
+    const on = (shown.cubeboxes ?? chosenIndex('cubeboxes')) >= 0;
+    loaded[current]?.traverse((o) => {
+      if (!/^i_cubes/.test(o.name)) return;
+      const contents = o.children.some((c) => /^lp/.test(c.name) && c.visible);       // this tower shows the generic records
+      for (const c of o.children) if (/^box/.test(c.name)) c.visible = on && contents;
+    });
+  }
   if (id === 'cubes' || id === 'tvboard') layoutTvWall();
   if (selected && selectedId === id) marker.setFromObject(selected);
 }
@@ -953,8 +961,41 @@ function syncExtras() {
   if (!plan) { for (const l of lampLights) scene.remove(l); lampLights.length = 0; hemi.intensity = 1.25; sun.intensity = 3.2; scene.background.set('#dfe7ee'); lamp.intensity = 5; lamp.castShadow = false; }
   else updateLights();
 }
+// The owner's own pieces, modelled from their photos (models.json, "<item>/own"): they replace the generic shapes.
+const OWN_GROUPS = { sofa: 'g_sofa', wing: 'g_wing', bed: 'g_bed', desk: 'g_desk', chair: 'g_chair', dresser: 'g_malm' };
+function applyOwn() {
+  const scene3d = loaded[current];
+  if (!scene3d) return;
+  for (const [key, def] of Object.entries(models)) {
+    if (!key.endsWith('/own') || !def.parts) continue;
+    const id = key.slice(0, -4);
+    const targets = [];
+    if (OWN_GROUPS[id]) scene3d.children.forEach((c) => { if (c.name === OWN_GROUPS[id]) targets.push(c); });
+    else if (id === 'hifi') scene3d.traverse((o) => { if (o.name === 'amp' || /^amp[._]?\d+$/.test(o.name)) targets.push(o); });
+    else scene3d.traverse((o) => { if (o.name.startsWith('i_') && o.name.slice(2).replace(/[._]?\d+$/, '') === id) targets.push(o); });
+    for (const t of targets) {
+      if (t.userData.own) continue;
+      const proxy = buildProxy(def);
+      proxy.userData.extra = true;
+      if (id === 'hifi') {                    // the generic amp, CD player, knob and tray are loose meshes side by side
+        const holder = new THREE.Group(); holder.name = 'own_hifi';
+        const b = new THREE.Box3().setFromObject(t), c = b.getCenter(new THREE.Vector3());
+        t.parent.worldToLocal(c);
+        holder.position.set(c.x, t.parent.worldToLocal(new THREE.Vector3(0, b.min.y, 0)).y, c.z);
+        holder.rotation.y = Math.PI / 2;      // fronts face the room, like the generic ones
+        holder.add(proxy); t.parent.add(holder);
+        for (const s of t.parent.children) if (/^(amp|cdplayer|knob|tray)/.test(s.name)) s.visible = false;
+      } else {
+        for (const c of t.children) if (!c.name.startsWith('i_')) c.visible = false;     // keep lamps, vases and such standing on it
+        t.add(proxy);
+      }
+      t.userData.own = true;
+    }
+  }
+}
 function applyAllModels() {
   syncExtras();
+  applyOwn();
   for (const id of Object.keys(items)) if (items[id]?.options?.length) applyModel(id, chosenIndex(id));
 }
 
