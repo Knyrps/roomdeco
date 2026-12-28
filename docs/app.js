@@ -522,6 +522,8 @@ function standUp() {
 let items = {}, selected = null, selectedId = null;
 const choices = (() => { try { return JSON.parse(localStorage.getItem('roomplan.choices')) || {}; } catch { return {}; } })();
 const saveChoices = () => { try { localStorage.setItem('roomplan.choices', JSON.stringify(choices)); } catch { /* private mode */ } };
+let measurements = {};
+fetch('./scenes/measurements.json').then((r) => r.json()).then((d) => { measurements = d; }).catch(() => {});
 fetch('./scenes/items.json').then((r) => r.json()).then((d) => { items = d; renderList(); applyAllModels(); }).catch(() => {});
 
 const GROUP_ITEM = { g_malm: 'dresser', g_wardrobe3: 'wardrobe', g_wardrobe4: 'wardrobe', g_plant1: 'plant', g_plant2: 'plant', g_tvA: 'tvboard',
@@ -690,6 +692,19 @@ function renderCard() {
   card.append(tag, text);
   if (it.size) { const sz = document.createElement('p'); sz.className = 'size'; sz.textContent = 'In the model: ' + it.size; card.append(sz); }
   if (it.options?.length) card.append(optionRows(selectedId, it));
+  if (it.options?.length) {                     // everything the shop page lists, for the chosen option
+    const m = measurements[`${selectedId}/${Math.max(0, chosenIndex(selectedId))}`];
+    if (m?.dimension_text) {
+      const d = document.createElement('details');
+      const sum = document.createElement('summary');
+      sum.textContent = 'All measurements from the shop page';
+      const pre = document.createElement('p');
+      pre.className = 'size'; pre.style.whiteSpace = 'pre-wrap';
+      pre.textContent = m.dimension_text + (m.pack_contents ? '\n\nIn the pack: ' + m.pack_contents : '');
+      d.append(sum, pre);
+      card.append(d);
+    }
+  }
 }
 
 function shopping() {

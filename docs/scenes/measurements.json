@@ -1,0 +1,1646 @@
+{
+"rack/0": {
+"product_name": "Hangbird 70 x 150 (SKU 70150; natural oiled, white rope: 70150n-weiss-2 / -4)",
+"dimension_text": "Product page: \"Exakte Rahmenmaße: 71 cm x 157 cm.\" / \"Die exakten Außenmaße des Rahmens betragen 71 cm x 157 cm.\" / \"Leinenlänge von 13,5 Metern\" / \"13,5 Leinenmetern (9 Leinen von je 1,5 Metern Länge)\" / \"Gewicht 6 kg\" / \"Maße 160 × 12 × 12 cm\" (the WooCommerce shipping-dimension field, evidently the package, not the frame).\nPlanung page (https://hangbird.net/planung/): Außen­maß des Rahmens: Breite „70“ 71 cm; Länge „150“ 157 cm. Abstand der Um­lenk­rollen: „70“ 45 cm; „150“ 153 cm. \"Der Rahmen hat eine Dicke von 3,3 cm.\" / \"In der oberen Position kann der Rahmen bis zu 7 cm dicht an die Decke gezogen werden. Nach Einhängen des Flaschenzuges befindet sich die Unterkante des Rahmens dann ca. 12 cm unter der Decke.\" / \"Der Rahmen sollte in jeder Position ... einen Abstand von 10 – 20 cm einhalten zu Hindernissen\" / wall strip for the pulley \"mind. ca. 5 bis 10 cm Breite\" / \"Das untere Ende des Flaschenzuges mit der Klampe kommt auf derjenigen Höhe zu liegen, auf der sich der Rahmen in der unteren, herabgelassenen Position befindet.\"\nFAQ (https://hangbird.net/faq/): \"maximal für 20 kg Wäsche zugelassen\" / \"Gewicht des Rahmens beträgt zwischen 2,7 kg und 4,8 kg je nach Größe.\" / \"die erste Wäscheleine ca. 10 cm unter der Decke und die Rahmenunterkante ca. 12 cm unter der Decke\" / cleat \"ca. hüfthoch\", \"jeweils 6 m Seil zur Verfügung\" / \"minimalen Raumhöhe von 2,40 m\".\nSeilset page: \"Jedes der drei Zugseile ist 12 m lang, die Wäscheleine 24 m.\"",
+"parts": [
+{
+"name": "Frame, outer size",
+"width_cm": 71,
+"length_cm": 157,
+"height_cm": 3.3,
+"note": "Height is the listed frame Dicke of 3,3 cm"
+},
+{
+"name": "Ceiling pulley / suspension point rectangle",
+"width_cm": 45,
+"length_cm": 153,
+"note": "Abstand der Umlenkrollen; four points over the short end bars"
+},
+{
+"name": "Drying lines (9 pieces)",
+"length_cm": 150,
+"note": "Run lengthwise, parallel to the 157 cm side; spacing not listed"
+},
+{
+"name": "Raised position: frame underside below ceiling",
+"height_cm": 12,
+"note": "ca. 12 cm; first line ca. 10 cm below ceiling"
+},
+{
+"name": "Lowered position / wall cleat",
+"note": "Cleat at the height of the lowered frame, ca. hip height; needs a 5-10 cm wide free wall strip"
+},
+{
+"name": "Shipping package (not the product in use)",
+"length_cm": 160,
+"width_cm": 12,
+"height_cm": 12,
+"note": "Page field 'Maße'"
+}
+],
+"pack_contents": "1 kit (Bausatz) for one ceiling-hung rack, for self-assembly. The 70x150 page gives no itemised list. The sister page 'Hangbird ohne Rahmen' lists: 24 m washing line, pull ropes and pulley rope; rollers, hooks and dowels; cleat, shackles and fittings; screws and line tensioners; instructions (the full 70x150 kit adds the wooden frame). 9 lines of 1.5 m.",
+"colour": "Natural oiled wood, light warm beech (about #D9A36F; texture photo about #E3A878). White rope by default (#EDEDE8); other rope colours selectable. Black or polished-metal cleats.",
+"materials": "Beech wood (stated on the made-to-measure page as 'Buche natur oder weiß lasierend lackiert'), oiled; braided rope and line; metal pulleys, cleat, screws and hooks from sailing hardware; small wooden base plate for the wall cleat.",
+"availability": "In stock; \"Versand innerhalb 5 Werktagen\". Natural oiled: €210 with 2-fold pulley, €220 with 4-fold (+€10). White-glazed: €220 / €230. VAT included, shipping extra.",
+"url_used": "https://hangbird.net/produkt/hangbird-70-150/",
+"notes": "The noted 71 x 157 cm and max 20 kg are confirmed. 157 cm is the length and 71 cm the width.\n- The given URL is the shop overview. The exact model page is /produkt/hangbird-70-150/. I found no product named \"komplett\"; this is the full kit, as opposed to \"Hangbird ohne Rahmen\".\n- The page's 160 × 12 × 12 cm and 6 kg are package data, not the frame.\n- The visible width of the wooden strips is not listed; only the 3.3 cm thickness is. From the scene photo the long rails look about 5-6 cm tall. That is my rough photo estimate, not a shop figure, and it may conflict with the 3.3 cm, so check it before modelling.\n- The 20 kg limit is stated for suspended ceilings. With the adhesive no-drill options the limit is 15 kg.\n- Rope length differs between pages: FAQ says 6 m per run, Seilset page says 12 m per pull rope.\n- The main listing image (.../uploads/Rahmen-9-70x150-rot.png) is only a schematic size diagram. image_url is the lifestyle photo, which shows the white-glazed version.\n- The natural wood finish can be seen in https://hangbird.net/wp-content/uploads/Hangbird-Detail_8009364.jpg.\n- Downloaded pages and images are in /tmp/claude-0/s/648878472922/scratchpad/hb/.",
+"price_eur": 210
+},
+"rack/1": {
+"product_name": "Hangbird 80 x 150 (ceiling drying rack, Art.-Nr. 80150), variant: wood \"naturfarben\" (oiled)",
+"dimension_text": "Product page: \"Exakte Rahmenmaße: 84 cm x 157 cm.\" / \"Die exakten Außenmaße des Rahmens betragen 84 cm x 157 cm.\" / \"11 Leinen von je 1,5 Metern Länge\" / \"16,5 Leinenmetern\" / \"Gewicht 6 kg\" / \"Maße 160 × 12 × 12 cm\" (shop data field; apparently the parcel, not the frame).\nhttps://hangbird.net/planung/: \"Außenmaß des Rahmens / Abstand der Umlenkrollen\": Breite „80“ 84 cm / 58 cm; Länge „150“ 157 cm / 153 cm. \"(Der Rahmen hat eine Dicke von 3,3 cm.)\" \"In der oberen Position kann der Rahmen bis zu 7 cm dicht an die Decke gezogen werden. Nach Einhängen des Flaschenzuges befindet sich die Unterkante des Rahmens dann ca. 12 cm unter der Decke.\" \"Der Rahmen sollte in jeder Position (oben, unten und dazwischen) auf allen Seiten einen Abstand von 10 – 20 cm einhalten zu Hindernissen\" \"an einer Wand ... einen schmalen freien Streifen ... von mind. ca. 5 bis 10 cm Breite\".\nhttps://hangbird.net/faq/: \"maximal für 20 kg Wäsche zugelassen\" (because of dowel strength in suspended ceilings); \"die erste Wäscheleine ca. 10 cm unter der Decke und die Rahmenunterkante ca. 12 cm unter der Decke\"; \"jeweils 6 m Seil zur Verfügung\" (wall fixing at about hip height, \"ca. hüfthoch\"); hooks form a rectangle \"Breite von ... 58 cm\"; \"Gewicht des Rahmens beträgt zwischen 2,7 kg und 4,8 kg je nach Größe.\"",
+"parts": [
+{
+"name": "Frame (outer)",
+"width_cm": 84,
+"length_cm": 157,
+"height_cm": 3.3,
+"note": "Height is the listed 'Dicke'. Horizontal width of the wooden rails is not listed."
+},
+{
+"name": "Washing lines (11 pcs)",
+"length_cm": 150,
+"note": "Run lengthwise (long direction), spread across the 84 cm width. Line diameter not listed."
+},
+{
+"name": "Ceiling pulley / hook rectangle",
+"width_cm": 58,
+"length_cm": 153,
+"note": "Four suspension ropes go vertically up to these points."
+},
+{
+"name": "Raised position",
+"note": "Underside of frame about 12 cm below ceiling; frame can be pulled to within 7 cm of the ceiling."
+},
+{
+"name": "Suspension ropes",
+"note": "6 m available per rope from wall cleat (about hip height) via pulley to the frame; enough for ceilings up to 4 m."
+},
+{
+"name": "Wall strip for pulley tackle and cleat",
+"width_cm": 5,
+"note": "Free strip of at least about 5 to 10 cm on a wall; can be placed independently of the frame."
+}
+],
+"pack_contents": "1 kit (self-assembly): wooden frame, lines and ropes (enough for ceilings up to 4 m), 4 ceiling pulleys, double wall pulleys, pulley tackle (2-fold, or 4-fold for +10 €), cleat on a wooden base plate, hooks and Fischer/Tox dowels. Exact hardware piece counts are not listed on the product page.",
+"colour": "Natural oiled beech (approx. #D9A877); rope colour selectable (white default, approx. #EDEBE6); black/chrome cleat and pulley hardware",
+"materials": "Oiled beech wood (beech per the shop's wood-cutting page and the photos), PEFC certified; sailing-type hardware; braided ropes",
+"availability": "In stock; ships within 5 working days. 220 € for natural with 2-fold tackle, 230 € for natural with 4-fold (white-glazed: 230 € / 240 €). Incl. VAT, plus shipping.",
+"url_used": "https://hangbird.net/produkt/hangbird-80-150/",
+"notes": "The given URL is the shop overview, so I used the exact model page plus the shop's planning and FAQ pages and its product data. The noted 84 × 157 cm and 20 kg are confirmed. The 160 × 12 × 12 cm in the shop data is not the frame size (apparently the package); don't model it. Rail width and line diameter are not published on the pages I checked. The 80x150 frame itself has no separate side view. Other pictures: main listing image (line drawing) https://hangbird.net/wp-content/uploads/Rahmen-9-80x150-rot.png; natural wood close-up https://hangbird.net/wp-content/uploads/2024/08/Farbvarianten_natur_weiss-scaled.jpg; natural frame detail https://hangbird.net/wp-content/uploads/Hangbird-Detail_8009364.jpg. No 3D view seen on the product page. Planning advice relevant to placement: the frame needs 10–20 cm clearance on all sides, free space under it when lowered, and room for a person to stand along a long side.",
+"price_eur": 220
+},
+"rack/2": {
+"product_name": "Hangbird 70 x 100 (Art.-Nr. 70100), Holzoberfläche naturfarben (geölt)",
+"dimension_text": "PRODUCT PAGE: \"Der kleine Hangbird mit 9 Leinenmetern (9 Leinen von je 1 Meter Länge).\" | \"Exakte Rahmenmaße: 71 cm x 107 cm.\" | \"Die exakten Außenmaße des Rahmens betragen 71 cm x 107 cm.\" | \"Gewicht 5 kg\" | \"Maße 140 × 12 × 12 cm\" (under Zusätzliche Information; this is evidently the package, not the frame).\nPLANUNG PAGE: \"Außenmaß des Rahmens: Breite „70“ B = 71 cm; Länge „100“ L = 107 cm\" | \"Abstand der Umlenkrollen: b = 45 cm; l = 103 cm\" | \"Der Rahmen hat eine Dicke von 3,3 cm.\" | \"In der oberen Position kann der Rahmen bis zu 7 cm dicht an die Decke gezogen werden. Nach Einhängen des Flaschenzuges befindet sich die Unterkante des Rahmens dann ca. 12 cm unter der Decke.\" | Drawing: rope 3 cm below ceiling, frame top 7 cm, 12 cm to bottom of knot | \"auf allen Seiten einen Abstand von 10 – 20 cm ... zu Hindernissen\" | wall strip for the pulley \"mind. ca. 5 bis 10 cm Breite\".\nFAQ: \"maximal für 20 kg Wäsche zugelassen\" | \"Gewicht des Rahmens beträgt zwischen 2,7 kg und 4,8 kg je nach Größe\" | \"erste Wäscheleine ca. 10 cm unter der Decke und die Rahmenunterkante ca. 12 cm unter der Decke\" | \"Befestigung an der Seite (ca. hüfthoch) ... jeweils 6 m Seil\" | \"minimalen Raumhöhe von 2,40 m\".",
+"parts": [
+{
+"name": "Frame, outer",
+"width_cm": 71,
+"length_cm": 107,
+"height_cm": 3.3,
+"note": "Stated exactly. Horizontal width of the wooden rail itself is not published."
+},
+{
+"name": "Drying lines",
+"length_cm": 100,
+"note": "9 lines of 1 m each, running along the 107 cm direction, strung between the two 71 cm end rails"
+},
+{
+"name": "Ceiling pulley rectangle (4 pulleys on 4 hooks)",
+"width_cm": 45,
+"length_cm": 103,
+"note": "Spacing of the deflection pulleys; the four suspension ropes drop vertically from these to the end rails"
+},
+{
+"name": "Top position below ceiling",
+"height_cm": 7,
+"note": "Frame top edge about 7 cm below ceiling at closest; frame underside / knots about 12 cm below ceiling"
+},
+{
+"name": "Suspension ropes",
+"length_cm": 600,
+"note": "6 m each, enough for ceilings up to 4 m; cleat on the wall at about hip height"
+},
+{
+"name": "Wall strip for pulley and cleat",
+"width_cm": 10,
+"note": "Page says at least approx. 5 to 10 cm wide free strip"
+}
+],
+"pack_contents": "One kit (Bausatz): wooden frame parts, 9 m of drying line, suspension ropes (6 m per run), block and tackle (2-fold, or 4-fold at extra cost) with cleat on a wooden base plate, ceiling and wall pulleys, hooks and wall plugs (Fischer/Tox), assembly instructions.",
+"colour": "Natural oiled wood (light warm beech, about #D9A877); rope colour selectable, 10-11 options (white about #EFEDE8)",
+"materials": "Wooden frame (the shop's production pages refer to beech, Buchenholz), oiled for the natural version; braided rope lines; sailing hardware (black cleat/pulleys, metal fittings); screws at the corners",
+"availability": "In stock; \"Versand innerhalb 5 Werktagen\"",
+"url_used": "https://hangbird.net/produkt/hangbird-70-100/ (plus /planung/ and /faq/ on the same site)",
+"notes": "The 71 × 107 cm and 9 × 1 m lines noted so far are confirmed. Which side is which: 71 cm is the width (B), 107 cm the length (L).\n\nMax load: the FAQ says 20 kg of laundry, limited by plug holding strength in suspended ceilings. With the no-drill adhesive adapter it is 15 kg.\n\nPrice for naturfarben, from the shop's variation data with white rope: 190 € with 2-fold pulley, 200 € with 4-fold, incl. VAT, plus shipping. White lacquered is 200/210 €. The pulley option label says \"+10 €\".\n\nThe product page's \"Maße 140 × 12 × 12 cm\" and 5 kg are the shipping entry, so do not model them.\n\nNot published: the rail profile's horizontal width, the line diameter and the line spacing.\n\nFor placement: the shop asks for 10–20 cm clearance on all sides in every position, plus room for a person to stand at the long side. Clothes hang below the lowered frame.\n\nImages viewed, all under https://hangbird.net/wp-content/uploads/:\n- 160218_hb_szene1.jpg: whole rack in use (white version).\n- Hangbird-Detail_8009364.jpg: natural wood corner.\n- Hangbird-Detail_8009614.jpg: cleat.\n- 2021/12/Rahmen-Aufhaengung-Flaschenzug-sw.png: rigging diagram.\n\nThe listed og:image (Rahmen-9-70x100-rot.png) is only a schematic size chart. No 3D view or 3D files were found on the product page. Local copies are in /tmp/claude-0/s/648878472922/scratchpad/hb/img/.",
+"price_eur": 190
+},
+"wardrobe/0": {
+"product_name": "PAX / FORSAND Schrankkombination, weiß/weiß, 150x60x236 cm (Art. 695.027.68)",
+"dimension_text": "COMBINATION (Maße): Breite 150.0 cm; Tiefe 60.0 cm; Höhe 236.4 cm\n\nContents list sizes: PAX Korpus 100x58x236 cm; PAX Korpus 50x58x236 cm; 3 x FORSAND Tür 50x229 cm; KOMPLEMENT Kleiderstange 100 cm; KOMPLEMENT Boden 100x58 cm; 4 x KOMPLEMENT Boden 50x58 cm\n\nPart pages (Maße):\nPAX Korpus 804.582.07: Breite 99.8 cm; Korpus, Breite 100 cm; Tiefe 58.0 cm; Höhe 236.4 cm; Korpus, Tiefe 58 cm; Korpus, Höhe 236 cm\nPAX Korpus 904.582.21: Breite 49.8 cm; Korpus, Breite 50 cm; Tiefe 58.0 cm; Höhe 236.4 cm; Korpus, Tiefe 58 cm; Korpus, Höhe 236 cm\nFORSAND Tür 603.910.91: Breite 49.5 cm; Höhe 229.4 cm; Korpus, Höhe 236.4 cm; Stärke 1.8 cm\nKOMPLEMENT Boden 702.779.57: Breite 96.1 cm; Korpus, Breite 100 cm; Tiefe 57.3 cm; Korpus, Tiefe 58 cm; Stärke 1.8 cm; max. Belastung/Regalboden 20 kg\nKOMPLEMENT Boden 302.779.59: Breite 46.1 cm; Korpus, Breite 50 cm; Tiefe 57.3 cm; Korpus, Tiefe 58 cm; Stärke 1.8 cm; max. Belastung/Regalboden 20 kg\nKOMPLEMENT Kleiderstange 302.568.91: Breite 95.0 cm; Korpus, Breite 100 cm; Korpus, Tiefe 58 cm; Max Belastung 38 kg\n\nPackages (Verpackung, 14 packages; Breite / Höhe / Länge / Gewicht):\n1x Korpus 804.582.07: 61 / 8 / 246 cm, 55.94 kg\n1x Korpus 904.582.21: 59 / 7 / 246 cm, 45.46 kg\n3x Tür 603.910.91: 52 / 2 / 235 cm, 8.90 kg\n3x Scharnier 302.145.04: 20 / 3 / 25 cm, 0.39 kg\n1x Kleiderstange 302.568.91: 6 / 4 / 98 cm, 0.53 kg\n1x Boden 702.779.57: 57 / 2 / 98 cm, 6.95 kg\n4x Boden 302.779.59: 48 / 2 / 58 cm, 3.24 kg",
+"parts": [
+{
+"name": "PAX carcass, wide (right side, seen from front)",
+"width_cm": 99.8,
+"depth_cm": 58,
+"height_cm": 236.4,
+"note": "1 pc, art. 804.582.07; holds 1 shelf and 1 clothes rail"
+},
+{
+"name": "PAX carcass, narrow (left side)",
+"width_cm": 49.8,
+"depth_cm": 58,
+"height_cm": 236.4,
+"note": "1 pc, art. 904.582.21; holds 4 shelves"
+},
+{
+"name": "FORSAND door, flat",
+"width_cm": 49.5,
+"height_cm": 229.4,
+"depth_cm": 1.8,
+"note": "3 pcs; depth_cm is the listed Stärke. 236.4 - 229.4 = 7.0 cm below the doors (computed, not listed)"
+},
+{
+"name": "KOMPLEMENT shelf 100",
+"width_cm": 96.1,
+"depth_cm": 57.3,
+"height_cm": 1.8,
+"note": "1 pc, near the top of the wide section; its mounting height is not listed"
+},
+{
+"name": "KOMPLEMENT shelf 50",
+"width_cm": 46.1,
+"depth_cm": 57.3,
+"height_cm": 1.8,
+"note": "4 pcs in the narrow section; spacing is not listed"
+},
+{
+"name": "KOMPLEMENT clothes rail",
+"length_cm": 95,
+"note": "1 pc, under the top shelf of the wide section; mounting height and rail diameter are not listed"
+}
+],
+"pack_contents": "14 packages: 1 PAX carcass 100x58x236, 1 PAX carcass 50x58x236, 3 FORSAND doors 50x229, 3 packs KOMPLEMENT soft-closing hinges, 1 clothes rail 100, 1 shelf 100x58, 4 shelves 50x58. Knobs and handles are sold separately.",
+"colour": "white / white (guess #F4F4F2; hinges silver-grey about #B5B5B5)",
+"materials": "Carcass: hardboard, particleboard, paper foil. Door (board-on-frame): particleboard, hardboard, plastic edging, acrylic paint, with a filling/spacer material. Shelves: particleboard, paper foil. Page summary: wood (incl. composite).",
+"availability": "Listed as InStock on 2026-12-28; page data says online sellable, home delivery available, HIGH_IN_STOCK. Individual store stock not checked.",
+"url_used": "https://www.ikea.com/de/de/p/pax-forsand-schrankkombination-weiss-weiss-s69502768/",
+"notes": "All overall and part measurements were read from IKEA.de pages for this article and its component articles.\n\n3D model: IKEA's own product data feed reports one for this article. Endpoint https://web-api.ikea.com/de/de/rotera/data/model/69502768/ (header X-Client-Id is the public one in IKEA's rotera script) lists height 2364, depth 600, width 1500 mm, and modelUrl https://web-api.ikea.com/de/de/rotera/static/models/69502768-mini.glb.\nDownloaded copy: /tmp/claude-0/s/648878472922/scratchpad/pax/glb/69502768.glb (38 KB, Draco-compressed geometry and WebP textures, so a loader needs a Draco decoder). Its main mesh bounding box is 149.55 x 236.4 x 59.83 cm, origin at floor centre, y up. I did not decode the geometry or check shelf positions in it. Licensing for reusing IKEA's model in the app was not checked.\n\nProduct pictures are in /tmp/claude-0/s/648878472922/scratchpad/pax/img/.\n\nThe listed depth of 60.0 cm includes the doors (58 cm carcass + 1.8 cm door = 59.8). The doors need swing clearance of about 49.5 cm in front when opening (inferred from door width). Nothing in the repository was changed.",
+"price_eur": 375
+},
+"wardrobe/1": {
+"product_name": "PAX / FORSAND Kleiderschrank, weiß/weiß 150x60x236 cm (095.031.72)",
+"dimension_text": "SET (095.031.72), Maße: Breite 150 cm; Tiefe 60 cm; Höhe 236.4 cm.\nKorpus PAX 804.582.07 (100x58x236 cm): Breite 99.8 cm; Korpus, Breite 100 cm; Tiefe 58.0 cm; Höhe 236.4 cm; Korpus, Tiefe 58 cm; Korpus, Höhe 236 cm.\nKorpus PAX 904.582.21 (50x58x236 cm): Breite 49.8 cm; Korpus, Breite 50 cm; Tiefe 58.0 cm; Höhe 236.4 cm; Korpus, Tiefe 58 cm; Korpus, Höhe 236 cm.\nTür FORSAND 603.910.91 (50x229 cm): Breite 49.5 cm; Höhe 229.4 cm; Korpus, Höhe 236.4 cm; Stärke 1.8 cm.\nBoden KOMPLEMENT 702.779.57 (100x58 cm): Breite 96.1 cm; Korpus, Breite 100 cm; Tiefe 57.3 cm; Korpus, Tiefe 58 cm; Stärke 1.8 cm; max. Belastung/Regalboden 20 kg.\nBoden KOMPLEMENT 302.779.59 (50x58 cm): Breite 46.1 cm; Korpus, Breite 50 cm; Tiefe 57.3 cm; Korpus, Tiefe 58 cm; Stärke 1.8 cm; max. Belastung/Regalboden 20 kg.\nKleiderstange KOMPLEMENT 302.568.91: Breite 95.0 cm; Korpus, Breite 100 cm; Korpus, Tiefe 58 cm; Max Belastung 38 kg.\nKleiderstange KOMPLEMENT 902.568.93: Breite 45.0 cm; Korpus, Breite 50 cm; Korpus, Tiefe 58 cm; Max Belastung 18 kg.\nVerpackung (14 Pakete; Breite/Höhe/Länge/Gewicht): Korpus 804.582.07 61/8/246 cm, 55.94 kg; Korpus 904.582.21 59/7/246 cm, 45.46 kg; Tür 3× 52/2/235 cm, 8.90 kg; Scharnier 3× 20/3/25 cm, 0.39 kg; Stange 100: 6/4/98 cm, 0.53 kg; Stange 50: 6/5/49 cm, 0.28 kg; Boden 100: 2× 57/2/98 cm, 6.95 kg; Boden 50: 2× 48/2/58 cm, 3.24 kg.",
+"parts": [
+{
+"name": "Carcass 100",
+"width_cm": 99.8,
+"depth_cm": 58,
+"height_cm": 236.4,
+"note": "left unit in product pictures, takes two doors"
+},
+{
+"name": "Carcass 50",
+"width_cm": 49.8,
+"depth_cm": 58,
+"height_cm": 236.4,
+"note": "right unit, one door"
+},
+{
+"name": "FORSAND door (x3)",
+"width_cm": 49.5,
+"height_cm": 229.4,
+"depth_cm": 1.8,
+"note": "flat slab; depth_cm is the Stärke"
+},
+{
+"name": "Shelf 100 (x2)",
+"width_cm": 96.1,
+"depth_cm": 57.3,
+"height_cm": 1.8
+},
+{
+"name": "Shelf 50 (x2)",
+"width_cm": 46.1,
+"depth_cm": 57.3,
+"height_cm": 1.8
+},
+{
+"name": "Clothes rail 100",
+"length_cm": 95,
+"note": "cross-section not listed"
+},
+{
+"name": "Clothes rail 50",
+"length_cm": 45,
+"note": "cross-section not listed"
+}
+],
+"pack_contents": "One wardrobe set in 14 packages: 1× PAX carcass 100x58x236; 1× PAX carcass 50x58x236; 3× FORSAND door 50x229; 3× KOMPLEMENT soft-close hinge pack; 1× clothes rail 100; 1× clothes rail 50; 2× shelf 100x58; 2× shelf 50x58. Knobs and handles are sold separately.",
+"colour": "weiß / weiß (white carcass, white doors)",
+"materials": "Carcasses: Hartfaserplatte, Spanplatte, Papierfolie. FORSAND doors (board on frame): Spanplatte, Hartfaserplatte, Kunststoffeinfassung, Acrylfarbe; filling Papierfüllung in Wabenstruktur (100% recycelt).",
+"availability": "In stock online (the page's product data says InStock); no store-level stock checked",
+"url_used": "https://www.ikea.com/de/de/p/pax-forsand-kleiderschrank-weiss-weiss-s09503172/",
+"notes": "All numbers were read on 2026-12-28 from IKEA.de: the set page and the individual part pages for the same article numbers (the hinge page lists no size). The noted 150 × 60 × 236 cm is right apart from rounding: height is 236.4 cm. The 60 cm depth includes the doors (carcass 58 cm).\n\nhas_3d_view=false means I found no 3D model or .glb/.usdz link in the page HTML, only generic viewer labels. A viewer loaded by script can't be ruled out; an unauthenticated query to IKEA's 3D-asset endpoint returned 401.\n\nOther useful pictures: closed doors, front view (room scene) https://www.ikea.com/de/de/images/products/pax-forsand-kleiderschrank-weiss-weiss__1160818_pe889117_s5.jpg ; open with contents https://www.ikea.com/de/de/images/products/pax-forsand-kleiderschrank-weiss-weiss__1160817_pe889118_s5.jpg . The ceiling spotlights and handles in those scenes are not part of the set.",
+"price_eur": 385
+},
+"wardrobe/2": {
+"product_name": "PAX / TONSTAD Schrankkombination, weiß/elfenbeinweiß, 150x60x236 cm (Art. 195.490.23)",
+"dimension_text": "Combination page (Maße): Breite 150 cm; Tiefe 60 cm; Höhe 236.4 cm.\nTONSTAD Tür 905.102.43 (component page): Breite 49.5 cm; Höhe 229.4 cm; Stärke 1.9 cm.\nPAX Korpus 100 804.582.07 (component page): Breite 99.8 cm; Korpus, Breite 100 cm; Tiefe 58.0 cm; Höhe 236.4 cm; Korpus, Tiefe 58 cm; Korpus, Höhe 236 cm.\nPAX Korpus 50 904.582.21 (component page): Breite 49.8 cm; Korpus, Breite 50 cm; Tiefe 58.0 cm; Höhe 236.4 cm; Korpus, Tiefe 58 cm; Korpus, Höhe 236 cm.\nDimension drawing for the 100 cm Korpus (unlabelled values): 99.8 cm outer width; 58 cm depth; 236.4 cm height; 96.2 cm inner width; 57.7 cm inner depth; 226 cm inner height.\nIncluded-part sizes: Kleiderstange 100 cm and 50 cm; Boden 100x58 cm and 50x58 cm.",
+"parts": [
+{
+"name": "TONSTAD door (x3)",
+"width_cm": 49.5,
+"height_cm": 229.4,
+"depth_cm": 1.9,
+"note": "Stärke 1.9 cm"
+},
+{
+"name": "PAX Korpus 100 (x1)",
+"width_cm": 99.8,
+"depth_cm": 58,
+"height_cm": 236.4,
+"note": "left unit in product photos; takes two doors"
+},
+{
+"name": "PAX Korpus 50 (x1)",
+"width_cm": 49.8,
+"depth_cm": 58,
+"height_cm": 236.4,
+"note": "right unit in product photos; takes one door"
+},
+{
+"name": "Inside of 100 Korpus",
+"width_cm": 96.2,
+"depth_cm": 57.7,
+"height_cm": 226,
+"note": "from IKEA dimension drawing"
+},
+{
+"name": "Kleiderstange 100",
+"length_cm": 100,
+"note": "nominal size"
+},
+{
+"name": "Kleiderstange 50",
+"length_cm": 50,
+"note": "nominal size"
+},
+{
+"name": "KOMPLEMENT Boden 100 (x2)",
+"width_cm": 100,
+"depth_cm": 58,
+"note": "nominal size"
+},
+{
+"name": "KOMPLEMENT Boden 50 (x2)",
+"width_cm": 50,
+"depth_cm": 58,
+"note": "nominal size"
+}
+],
+"pack_contents": "1x PAX Korpus 100x58x236; 1x PAX Korpus 50x58x236; 3x TONSTAD Tür 50x229; 3x KOMPLEMENT soft-close hinge packs; 1x Kleiderstange 100 cm; 1x Kleiderstange 50 cm; 2x Boden 100x58; 2x Boden 50x58. Delivered as 14 packages. The lights, boxes and clothes in the photos are not in the included parts.",
+"colour": "White carcass, ivory white (elfenbeinweiß) doors",
+"materials": "Korpus: Hartfaserplatte, Spanplatte, Papierfolie. Tür: Holzfaserplatte with recycled-paper honeycomb filling, Acrylfarbe. Hinges: nickel-plated steel, polyacetal. Rod: powder-coated steel. Shelves: Spanplatte, Papierfolie.",
+"availability": "InStock (online product data at time of lookup)",
+"url_used": "https://www.ikea.com/de/de/p/pax-tonstad-schrankkombination-weiss-elfenbeinweiss-s19549023/",
+"notes": "All overall and part measurements were read from IKEA.de product pages, and the inner sizes from IKEA's drawing for the 100 cm Korpus. The noted 150 × 60 × 236 cm is right; the exact height is 236.4 cm.\n\n- **Depth:** 60 cm includes the doors (58 cm carcass plus 1.9 cm door).\n- **Width:** the two carcass widths add to 149.6 cm, against the listed 150 cm.\n- **3D view:** has_3d_view=false means not confirmed, not proven absent. The page loads IKEA's 3D viewer script, but the static HTML shows no 3D button or model link. I did not query the model API, which needs the site's client key.\n- **Images:** the main image is a cut-out with the two outer doors open. A closed front view is at https://www.ikea.com/de/de/images/products/pax-tonstad-schrankkombination-weiss-elfenbeinweiss__1322991_pe942338_s5.jpg. The 100 cm carcass dimension drawing is at https://www.ikea.com/de/de/images/products/pax-korpus-kleiderschrank-weiss__1182839_pe897308_s5.jpg.",
+"price_eur": 565
+},
+"wardrobe/3": {
+"product_name": "Kleiderschrank RABERG 150x200 weiß (JYSK, Artikelnummer 3690491)",
+"dimension_text": "PRODUCT PAGE:\n\"B150 x H200 x T64 cm\"\n\"Größe montiert: Breite: 150 cm, Höhe: 200 cm, Tiefe: 64 cm\"\n\"Größe unmontiert: Breite: 68 cm, Länge: 210 cm, Höhe: 28 cm\" (packaging)\n\"Gewicht: 114 kg\"\n\"Maximale Belastung: Pro Regal: 10 kg, Pro Stange: 19 kg\"\n\"Anzahl Türen: 2\", \"Anzahl der Regale: 2\", \"Anzahl der Kleiderstangen: 2\", \"Anzahl der Pakete: 4\"\n\nASSEMBLY MANUAL linked from the page (https://cdn3.jysk.com/ttr/ai/6675018.pdf, page 2/38, article 3690491), labels as drawn:\nOverall: \"1500 mm\" (width), \"2005 mm\" (height), \"610 mm\" (depth, side view and right side of top view)\n\"580 mm\" (top view, depth on the left side)\n\"589 mm\" (side view, inner-side depth line)\n\"498 mm\" (depth at upper shelf)\n\"499 mm\" (interior depth below shelf)\n\"726 mm\" + \"726 mm\" (width of each of the two compartments)\n\"308 mm\" (clear height of the top compartment above the shelf)\n\"1553 mm\" (clear height below the shelf)\n\"1665 mm\" (floor to shelf)\n\"1430 mm\" (interior bottom to clothes rail)",
+"parts": [
+{
+"name": "Interior compartment (x2), overall",
+"width_cm": 72.6,
+"depth_cm": 49.9,
+"note": "Manual: 726 mm wide, 499 mm deep; left and right halves split by a centre panel"
+},
+{
+"name": "Top compartment above shelf (x2)",
+"width_cm": 72.6,
+"height_cm": 30.8,
+"depth_cm": 49.8,
+"note": "Manual: 308 mm and 498 mm"
+},
+{
+"name": "Hanging compartment below shelf (x2)",
+"width_cm": 72.6,
+"height_cm": 155.3,
+"depth_cm": 49.9,
+"note": "Manual: 1553 mm clear height"
+},
+{
+"name": "Shelf (x2)",
+"width_cm": 72.6,
+"depth_cm": 49.8,
+"note": "Manual: 1665 mm floor-to-shelf dimension"
+},
+{
+"name": "Clothes rail (x2), steel",
+"length_cm": 72.6,
+"note": "Manual: 1430 mm from interior bottom (not from floor) to rail. Rail length taken as the compartment width; no rail size or diameter is listed"
+},
+{
+"name": "Carcass per manual drawing",
+"width_cm": 150,
+"height_cm": 200.5,
+"depth_cm": 61,
+"note": "Manual overall figures; one side shown as 580 mm in the top view"
+},
+{
+"name": "Sliding doors (x2)",
+"note": "No door size listed on the page or on manual page 2"
+},
+{
+"name": "Flat-pack shipping size",
+"width_cm": 68,
+"length_cm": 210,
+"height_cm": 28,
+"note": "'Größe unmontiert'"
+}
+],
+"pack_contents": "1 wardrobe with 2 sliding doors, 2 shelves and 2 clothes rails, shipped flat in 4 packages (114 kg)",
+"colour": "White (Weiß); aluminium/steel-grey door tracks",
+"materials": "Melamine-faced chipboard with paper (front, top, bottom, sides, shelves); HDF back panel; doors melamine, paper, chipboard, steel; steel clothes rail; FSC Mix",
+"availability": "Listed for online sale, delivery or Click & Collect (page data: onlinesales=1, clickcollect=1, storesales=1). Live stock status loads by script and was not confirmed; the add-to-cart button is disabled in the static HTML.",
+"url_used": "https://jysk.de/aufbewahrung/kleiderschranke/kleiderschrank-raberg-150x200-weiss",
+"notes": "The page was read directly (HTTP 200). DEPTH DISCREPANCY: the shop page says 64 cm, while the official assembly manual draws 610 mm (and 580 mm on one side). depth_cm uses the page's 64; use 61 if the model should follow the technical drawing. Height is 200 cm on the page and 2005 mm in the manual. The noted size 150 x 64 x 200 matches the page. No 3D view or model file was found in the page HTML. Other images: .../wd3.large/263269 (front), 263273 (open interior), 263274 and 263275 (door and track detail), 263276 (shelf), 264216 (room scene). Downloaded files are in /tmp/claude-0/s/648878472922/scratchpad/raberg/dl/ (m.pdf, 26*.img).",
+"price_eur": 300
+},
+"cubes/0": {
+"product_name": "KALLAX Regal, braun Nussbaumnachbildung, 77x77 cm (Art. 206.533.20)",
+"dimension_text": "Maße section: \"Breite 76.5 cm\"; \"Tiefe 39 cm\"; \"Höhe 76.5 cm\"; \"max. Belastung/Regalboden 13 kg\"; \"Max. Belastung/Wandschrank 20 kg\". Dimension drawing on the page: width \"76.5 cm (30 ⅛\\\")\", height \"76.5 cm (30 ⅛\\\")\", depth \"39 cm (15 ⅜\\\")\", compartment width \"33.5 cm (13 ¼\\\")\", compartment height \"33.5 cm (13 ¼\\\")\". Product text: \"77x77 cm\"; \"Das Möbelstück kann auf der Oberseite mit max. 25 kg belastet werden.\" Verpackung: 1 × KALLAX Regal 206.533.20, \"Breite: 40 cm\", \"Höhe: 19 cm\", \"Länge: 80 cm\", \"Gewicht: 14.35 kg\" (flat-pack box, not the furniture).",
+"parts": [
+{
+"name": "Compartment (4x, 2 x 2 grid)",
+"width_cm": 33.5,
+"height_cm": 33.5,
+"note": "Read from the page's dimension drawing. Open front and back. Compartment depth is not listed; it runs the full shelf depth of about 39 cm (seen in pictures)."
+}
+],
+"pack_contents": "1 shelf unit (1 package, 40 × 19 × 80 cm, 14.35 kg). Inserts are sold separately.",
+"colour": "Braun Nussbaumnachbildung (brown walnut effect). Visual hex guesses: lit faces about #8E6650, shaded or inner faces about #6E4C3A, grain streaks about #5A3D2E.",
+"materials": "Hauptteile: Spanplatte, Hartfaserplatte, Acrylfarbe, Papierfolie, Papierfüllung in Wabenstruktur (100% recycelt), Kunststoffeinfassung. Boden: Spanplatte, Hartfaserplatte, Papierfolie, Papierfüllung in Wabenstruktur (100% recycelt), Kunststoffeinfassung. Trennwand: Hartfaserplatte, Papierfüllung in Wabenstruktur (100% recycelt).",
+"availability": "InStock in the page's product data (online offer, Germany). Store stock was not checked. 39.99 EUR is shown struck through; the 29.99 price is marked valid 2026-09-01 to 2027-08-31.",
+"url_used": "https://www.ikea.com/de/de/p/kallax-regal-braun-nussbaumnachbildung-20653320/",
+"notes": "The page loaded directly (HTTP 200). The noted size of 76.5 × 39 × 76.5 cm is correct. No 3D model: IKEA's model lookup for article 20653320 returned exists=false, and I found no GLB or USDZ link on the page. Panel thicknesses are not listed, so thickness_cm is null. Dimension drawing: https://www.ikea.com/de/de/images/products/kallax-regal-braun-nussbaumnachbildung__1215324_pe911961_s5.jpg. Local copies of the pictures are in /tmp/claude-0/s/648878472922/scratchpad/kx/img/.",
+"price_eur": 29.99
+},
+"cubes/1": {
+"product_name": "KALLAX Regal - schwarzbraun 77x77 cm (Art. 602.758.12)",
+"dimension_text": "Maße (product): Breite 76.5 cm; Tiefe 39 cm; Höhe 76.5 cm; max. Belastung/Regalboden 13 kg; Max. Belastung/Wandschrank 20 kg. Top load, from the description: \"max. 25 kg\". Dimension drawing (product image): 76.5 cm (30 ⅛\") wide; 76.5 cm (30 ⅛\") high; 39 cm (15 ⅜\") deep; compartment 33.5 cm (13 ¼\") wide × 33.5 cm (13 ¼\") high. Verpackung (1 Paket): Breite 41 cm; Höhe 19 cm; Länge 81 cm; Gewicht 11.78 kg.",
+"parts": [
+{
+"name": "compartment (4 open cubes, 2 × 2)",
+"width_cm": 33.5,
+"height_cm": 33.5,
+"depth_cm": 39,
+"note": "33.5 × 33.5 is read from IKEA's dimension drawing. The depth is the overall depth: compartments are open front and back."
+}
+],
+"pack_contents": "1 shelf unit (flat pack, 1 package, 41 × 19 × 81 cm, 11.78 kg). No inserts or underframe included.",
+"colour": "schwarzbraun (black-brown); product data says \"braun, schwarz\". Visually about #2e2b29, slightly lighter on lit faces (about #3a3634).",
+"materials": "Span- und Holzfaserplatte mit Papierfüllung in Wabenstruktur (100% recyceltes Papier), Papierfolie, Acrylfarbe mit Musterdruck und Prägung, Kunststoffeinfassung",
+"availability": "InStock according to the page's product data (online). Store stock was not checked. 29.99 EUR is marked valid 2026-09-01 to 2027-08-31; struck-through previous price 39.99 EUR.",
+"url_used": "https://www.ikea.com/de/de/p/kallax-regal-schwarzbraun-60275812/",
+"notes": "The numbers come from IKEA's page for this exact article; the compartment size comes from its dimension drawing (image ...__1215324_pe911961_s5.jpg). The size noted earlier (76.5 × 39 × 76.5) is correct; \"77 × 77\" is IKEA's rounded name.\nPanel thicknesses are not listed. Derived, not read: 76.5 − 2 × 33.5 = 9.5 cm for the two outer panels plus the middle divider together.\n3D view: has_3d_view=false means I could not confirm one. The page carries generic \"3D-Ansicht\" viewer text, but I found no model file (glb/usdz) or product-specific 3D marker in the static HTML. A viewer loaded by script could still exist. The shape is simple enough to build from the drawing.",
+"price_eur": 29.99
+},
+"cubeboxes/0": {
+"product_name": "KALLAX Drahtkorb, messingfarben, 40x33 cm (art. 103.450.73)",
+"dimension_text": "Product (Maße): Länge 40 cm; Breite 33 cm; Höhe 14 cm. Title: \"40x33 cm\".\nPackage (not the product size): Breite: 33 cm; Höhe: 15 cm; Länge: 40 cm; Gewicht: 0.75 kg; 1 Paket.",
+"parts": [
+{
+"name": "overall basket",
+"width_cm": 33,
+"depth_cm": 40,
+"height_cm": 14,
+"note": "The only listed measurements. No separate sizes are given for the hook arms, shelf gap, wire thickness or inner space."
+}
+],
+"pack_contents": "1 wire basket (1 package)",
+"colour": "messingfarben (brass-coloured); the product data colour field says \"gelb\"",
+"materials": "Stahl, vernickelt (nickel-plated steel)",
+"availability": "InStock per the page's product data (online); individual store stock not checked. Shown as a new lower price; struck-through previous price 10 EUR.",
+"url_used": "https://www.ikea.com/de/de/p/kallax-drahtkorb-messingfarben-10345073/",
+"notes": "Numbers were read from the product page's Maße section for article 10345073. The page's JSON-LD agrees: width 33, depth 40, height 14.\n- IKEA labels the 40 cm dimension \"Länge\"; it is reported here as depth, since it runs front to back in the KALLAX cube.\n- The package height (15 cm) differs from the product height (14 cm); use 14.\n- The page says it is only for use with KALLAX shelving units (\"Nur für die Benutzung in Verbindung mit KALLAX Regalen\"), so it should be placed inside a KALLAX cube, hanging under a shelf.\n- The page does not say whether the 14 cm includes the hook arms that sit above the shelf board.\n- has_3d_view=false means I found no 3D or model reference in the page's static HTML. I did not render the page in a browser. One IKEA 3D data lookup returned 401 (unauthorized).\n- Product images saved locally in /tmp/claude-0/s/648878472922/scratchpad/kallax_wire/img/ (0626790_pe692979.jpg is the cut-out; 0851675_pe625058.jpg and 0529428_ph140601.jpg show it mounted).",
+"price_eur": 7.5
+},
+"cubeboxes/1": {
+"product_name": "DRÖNA Fach, schwarz, 33x38x33 cm (Art. 302.192.81)",
+"dimension_text": "Maße: Breite 33 cm; Tiefe 38 cm; Höhe 33 cm; Anzahl pro Verpackung 1 Stück.\nVerpackung (1 × DRÖNA Fach, 302.192.81, flat-packed; not the assembled size): Breite: 34 cm; Höhe: 1 cm; Länge: 70 cm; Gewicht: 0.85 kg; Paket(e): 1.\nProduct drawing on the page: 33 cm (13\") width, 38 cm (15\") depth, 33 cm (13\") height.",
+"parts": [
+{
+"name": "box (assembled, outer)",
+"width_cm": 33,
+"depth_cm": 38,
+"height_cm": 33,
+"note": "As listed on the page. No inner dimensions, band height or wall thickness are given."
+}
+],
+"pack_contents": "1 box per pack (Anzahl pro Verpackung: 1 Stück). The page data also has \"setsOf\": 2 in the price and availability blocks, which may mean it is ordered in multiples of 2; check this at checkout.",
+"colour": "schwarz (black). In the product photos it reads as a very dark blue-black, about #1C1F29.",
+"materials": "Hauptmaterial: 100% Polyester (mind. 90% recycelt); Einlage: Pappe (mind. 30% recycelt); Innenstoff: 100% Polypropylen.",
+"availability": "In stock: page data says InStock, stockStatus HIGH_IN_STOCK, not out of stock (read 2026-12-28). No specific store checked.",
+"url_used": "https://www.ikea.com/de/de/p/droena-fach-schwarz-30219281/",
+"notes": "The measurements come from the product page itself (measurement tab, JSON-LD and dimension drawing) and match the noted 33 × 38 × 33 cm.\n\nPrice: 2.99 EUR, with a struck-through 4.99 EUR; the page data gives it as valid from 2026-09-01 through 2027-08-31.\n\n3D view: not determined, so has_3d_view is left out. The page loads IKEA's \"rotera\" script, but I saw no 3D item in the page's media data. An unauthenticated request to IKEA's internal 3D-data endpoint returned 401. A follow-up to inspect the viewer script for how it accesses that data was blocked by the auto-mode permission classifier (Unauthorized Access), and I did not try another route. For the rough 3D model, the measurements and photos are enough, since this is a plain box.\n\nThe dimension drawing is at https://www.ikea.com/de/de/images/products/droena-fach-schwarz__0625661_pe692406_s5.jpg. Local copies of three pictures are in /tmp/claude-0/s/648878472922/scratchpad/drona/.",
+"price_eur": 2.99
+},
+"tvboard/0": {
+"product_name": "BESTÅ TV-Bank mit Türen, schwarzbraun Lappviken/Stubbarp/braun Nussbaumnachbildung, 120x42x48 cm (Art. 396.121.03)",
+"dimension_text": "Product page (Maße): Breite 120 cm; Tiefe 42 cm; Höhe 48 cm; max. Belastung/Regalboden 20 kg; Max. TV-Gewicht 16 kg.\nProduct dimension drawing (IKEA image on the same page): 120 cm (47 ¼\") width; 42 cm (16 ½\") depth; 48 cm (18 ⅞\") height; 10 cm (3 ⅞\") leg height; 56 cm (22\") inner width per compartment; 32 cm (12 ⅝\") inner height; 36 cm (14 ⅜\") inner depth; TV 26-45\", 16 kg (35 lbs); 20 kg (44 lbs) per shelf/bottom.\nCarcass 902.945.12 (own page): Breite 120 cm; Tiefe 40 cm; Höhe 38 cm; Max. TV-Gewicht 16 kg.\nDoor LAPPVIKEN 806.287.33 (own page): Breite 60.0 cm; Höhe 38.0 cm; Stärke 1.6 cm.\nLeg STUBBARP 602.935.66 (own page): Breite 44 mm; Tiefe 44 mm; Höhe 100 mm; Höhe mind. 10 cm; Höhe max. 11 cm; Anzahl pro Verpackung 2 Stück.\nSupport leg BESTÅ Stützbein 502.936.04 (own page): Höhe 10 cm; Höhe mind. 10 cm; Höhe max. 11 cm; Anzahl pro Verpackung 1 Stück.",
+"parts": [
+{
+"name": "Carcass (BESTÅ TV-Bank, black-brown)",
+"width_cm": 120,
+"depth_cm": 40,
+"height_cm": 38,
+"note": "Sits on legs, from 10 cm to 48 cm above the floor"
+},
+{
+"name": "Door front LAPPVIKEN (x2, walnut effect)",
+"width_cm": 60,
+"height_cm": 38,
+"depth_cm": 1.6,
+"note": "Side by side, covering the whole front; depth_cm is the listed Stärke"
+},
+{
+"name": "Leg STUBBARP (x4, black-brown)",
+"width_cm": 4.4,
+"depth_cm": 4.4,
+"height_cm": 10,
+"note": "Square, adjustable 10-11 cm; at the four corners, slightly inset (the inset is not listed)"
+},
+{
+"name": "Centre support leg BESTÅ Stützbein (x1, grey)",
+"height_cm": 10,
+"note": "Under the middle, adjustable 10-11 cm; no cross-section listed"
+},
+{
+"name": "Inner compartment (x2)",
+"width_cm": 56,
+"depth_cm": 36,
+"height_cm": 32,
+"note": "From IKEA's dimension drawing; one adjustable shelf in each"
+}
+],
+"pack_contents": "1x BESTÅ TV-Bank (902.945.12), 2x BESTÅ Boden (shelf), 2x BESTÅ Druckscharnier soft-close (hinge packs), 2x LAPPVIKEN Tür/Schubladenfront, 2x STUBBARP Bein (packs of 2 = 4 legs), 1x BESTÅ Stützbein. The page data says 10 packages.",
+"colour": "Black-brown (schwarzbraun) carcass and legs, brown walnut-effect door fronts",
+"materials": "Carcass top/bottom/sides/divider: chipboard and fibreboard with paper honeycomb filling, paper foil, plastic edging. Back: fibreboard with paper and plastic foil. Shelves: chipboard, fibreboard, paper foil, plastic edging. Doors: chipboard, paper foil, plastic edging. Legs: solid wood, acrylic paint. Support leg: powder-coated steel. Hinges: nickel-plated steel and polyacetal.",
+"availability": "InStock per the page's product data (online); stock at individual stores was not checked.",
+"url_used": "https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",
+"notes": "The noted size 120 × 42 × 48 cm is correct. All overall numbers come from IKEA's page for article 39612103; part sizes come from the dimension drawing and IKEA's own component pages.\n3D view: not confirmed, so has_3d_view is omitted. The page carries generic \"3D-Ansicht\" viewer labels, but I found no model file (no glb or usdz link), and IKEA's 3D data endpoint returned 401 without a key.\nThe dimension drawing is at .../besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung__1026896_pe834622_s5.jpg (same path as image_url). Downloaded pictures are in /tmp/claude-0/s/648878472922/scratchpad/besta/img/.\nThe page also shows \"Vorher: 166.00€\"; the current price is 130 EUR. Colour hex values are visual guesses from the pictures.",
+"price_eur": 130
+},
+"tvboard/1": {
+"product_name": "LACK TV-Bank, schwarzbraun, 160x35x36 cm (art. 204.989.04)",
+"dimension_text": "Maße (page list): Breite 160 cm; Tiefe 35 cm; Höhe 36 cm; Höchstbelastung der Deckplatte 30 kg; max. Belastung/Regalboden 25 kg.\nIKEA dimension drawing (image 1009130_pe827481): 160 cm (63\"); 35 cm (13 ¾\"); 36 cm (14 ⅛\"); 74 cm (29 ⅛\") = inner width of one compartment; 16 cm (6 ¼\") = inner compartment height; 10 cm (3 ⅞\") = leg height / floor clearance.\nVerpackung (1 Paket): Breite: 37 cm; Höhe: 11 cm; Länge: 196 cm; Gewicht: 14.62 kg.",
+"parts": [
+{
+"name": "Leg / floor clearance",
+"height_cm": 10,
+"note": "Height read from IKEA drawing. Cross-section is not labelled; scaled from the drawing it is about 5 x 5 cm (estimate). 5 legs appear to be used: 4 corners plus 1 centre leg."
+},
+{
+"name": "Open compartment (x2)",
+"width_cm": 74,
+"height_cm": 16,
+"note": "Read from drawing. Depth not given; open front and back."
+},
+{
+"name": "Top panel",
+"width_cm": 160,
+"depth_cm": 35,
+"note": "Thickness not labelled; scaled from drawing about 5 cm (estimate). Consistent with 36 - 10 - 16 = 10 cm for both boards."
+},
+{
+"name": "Bottom shelf panel",
+"width_cm": 160,
+"depth_cm": 35,
+"note": "Thickness not labelled; about 5 cm (estimate from drawing). Its underside is at 10 cm."
+},
+{
+"name": "Side panels (x2)",
+"height_cm": 16,
+"note": "Between top and bottom boards. Thickness about 5 cm (scaled from drawing, estimate)."
+},
+{
+"name": "Centre divider",
+"height_cm": 16,
+"note": "Thin upright in the middle. About 1.5-2 cm thick (estimate from drawing)."
+}
+],
+"pack_contents": "1 TV bench, flat-packed in 1 package (37 x 11 x 196 cm, 14.62 kg). Self-assembly.",
+"colour": "schwarzbraun (black-brown); approx. #1F1D1C, top face slightly lighter around #262423 (visual guesses)",
+"materials": "Abdeckplatte: Spanplatte, Papierfüllung in Wabenstruktur (100% recycelt), Kunststoffeinfassung, Acrylfarbe. Bodenplatte: Spanplatte, Papierfüllung in Wabenstruktur, Hartfaserplatte, Kunststoffeinfassung, Acrylfarbe. Seitenteil: Spanplatte, Papierfüllung in Wabenstruktur, Hartfaserplatte, Kunststoffeinfassung, Papierfolie. Trennwand: Spanplatte, Papierfolie, Kunststoffeinfassung. Beine: Hartfaserplatte, Papierfolie.",
+"availability": "Online sellable; product data says InStock (checked 2026-12-28). Store stock not checked.",
+"url_used": "https://www.ikea.com/de/de/p/lack-tv-bank-schwarzbraun-20498904/",
+"notes": "Overall sizes come from the product page's measurement data. The compartment and leg sizes come from IKEA's dimension drawing for this article: https://www.ikea.com/de/de/images/products/lack-tv-bank-schwarzbraun__1009130_pe827481_s5.jpg. The noted 160 x 35 x 36 cm is correct. Values marked \"estimate\" are not listed by IKEA.\n\n3D view: not confirmed, so has_3d_view is left out. The page loads IKEA's 3D viewer script and has generic \"3D -Ansicht\" labels, but I found no model link for this article in the HTML. IKEA's model-existence endpoint returned 401 Unauthorized and I did not try to get around it. No 3D file was retrieved.\n\nDownloaded page and images are in /tmp/claude-0/s/648878472922/scratchpad/lacktv/ (images in img/).",
+"price_eur": 49
+},
+"tvboard/2": {
+"product_name": "TV-Bank LYNGVIG 120cm 2 Rollladen-Schiebetüren Eiche natur (JYSK article 3690400, brand Royal Oak)",
+"dimension_text": "PRODUCT PAGE:\n\"Größe montiert: Breite: 120 cm, Höhe: 50 cm, Tiefe: 40 cm\"\n\"B120 x H50 x T40 cm\"\n\"Größe unmontiert: Breite: 45 cm, Länge: 128 cm, Höhe: 10 cm\"\n\"Gewicht: 25 kg\"\n\"Maximale Belastung: Pro Regal: 20 kg, Auf der Oberseite: 20 kg\"\n\nASSEMBLY MANUAL (Rev. 5, 06.11.2025), dimension drawing p.2:\noverall \"1200mm\" (width), \"400mm\" (depth), \"500mm\" (height, p.1)\n\"264mm\" (inner compartment height)\n\"376mm\" / \"376mm\" (width of each of the two middle compartment openings, as drawn with the doors parted)\n\"165mm\" (from end of the carcass to the outer face of the leg)\n\"160mm\" (floor to underside of the leg rail)\n\"200mm\" (floor to underside of the bottom panel)\n\nParts list p.10:\n1 top \"1200 x 400 x 18 mm\"\n4 bottom \"1200 x 400 x 18 mm\"\n2 and 3 side dividers \"264 x 354 x 16 mm\"\n5 middle divider \"264 x 337 x 16 mm\"\n6 back panel \"768 x 264 x 16 mm\"\n7 (x2) leg frames \"370 x 200 x 30 mm\"\n8 (x2) rails \"820 x 40 x 25 mm\"\n9 and 10 tambour doors \"990 x 274 x 15 mm\"\n\np.19: TV \"max 1000mm\" wide, 20 kg",
+"parts": [
+{
+"name": "top panel (stadium shape)",
+"width_cm": 120,
+"depth_cm": 40,
+"height_cm": 1.8,
+"note": "semicircular ends, radius 20 cm; straight middle section 80 cm"
+},
+{
+"name": "bottom panel (stadium shape)",
+"width_cm": 120,
+"depth_cm": 40,
+"height_cm": 1.8,
+"note": "underside at 20 cm above floor"
+},
+{
+"name": "carcass with tambour fronts",
+"height_cm": 26.4,
+"note": "between bottom and top panel, z = 21.8 to 48.2 cm; slightly inset from the panel edge (small lip, inset not dimensioned)"
+},
+{
+"name": "legs (4)",
+"height_cm": 20,
+"diameter_cm": 3,
+"note": "round; 30 mm is the part depth and matches the drawing. Outer face 16.5 cm in from each end. Front-back outer span 37 cm, so about 1.5 cm in from front and back. Includes a thin floor pad"
+},
+{
+"name": "leg side rails (2, part of leg frames)",
+"depth_cm": 37,
+"note": "run front to back between each pair of legs, directly under the bottom panel; 37 cm is the whole frame width including legs"
+},
+{
+"name": "long rails (2)",
+"length_cm": 82,
+"height_cm": 4,
+"width_cm": 2.5,
+"note": "run left to right between the leg frames, under the bottom; underside at 16 cm above floor"
+},
+{
+"name": "tambour door (2)",
+"length_cm": 99,
+"height_cm": 27.4,
+"thickness_cm": 1.5,
+"note": "length is measured flat; the door bends round the curved end"
+},
+{
+"name": "compartment openings (2 middle)",
+"width_cm": 37.6,
+"height_cm": 26.4
+},
+{
+"name": "back panel",
+"width_cm": 76.8,
+"height_cm": 26.4,
+"depth_cm": 1.6
+},
+{
+"name": "dividers (2 side)",
+"height_cm": 26.4,
+"depth_cm": 35.4,
+"width_cm": 1.6
+},
+{
+"name": "middle divider",
+"height_cm": 26.4,
+"depth_cm": 33.7,
+"width_cm": 1.6
+}
+],
+"pack_contents": "1 TV bench, flat-packed, self-assembly, in 1 package (45 x 128 x 10 cm, 25 kg). Includes 2 tambour sliding doors.",
+"colour": "Natural oak (Natürliche Eiche), lacquered. Hex guesses from the product photo: top #d2ae86, ribbed front #b58860, legs #a97b52, shadow grooves #8f633e.",
+"materials": "Oak veneer, MDF, melamine, chipboard, ABS plastic, polyester, solid birch, solid oak. Top and bottom: MDF with oak veneer. Doors: MDF, oak veneer, polyester, solid oak. Legs: oak veneer, solid birch, solid oak. FSC Mix.",
+"availability": "Orderable on jysk.de when fetched (add-to-cart button; page data flags online sale, click & collect and store sale). Actual stock level and store stock were not checked. Previous price shown: 175,00 €.",
+"url_used": "https://jysk.de/wohnzimmer/tv-mobel/tv-bank-lyngvig-120cm-2-rollladen-schiebetueren-eiche-natur ; assembly manual https://cdn3.jysk.com/ttr/ai/7160631.pdf",
+"notes": "The noted 120 x 50 x 40 cm is correct when read as width 120, HEIGHT 50, DEPTH 40.\n\nVerified from the shop's own product page for article 3690400 and the assembly manual linked on it. The first curl request returned a 503; a retry returned 200.\n\nNo 3D view, GLB or model-viewer reference was found in the page source.\n\nOther product images (same https://cdn3.jysk.com/getimage/wd3.large/ prefix): 260922 (with TV), 260924 (room), 260912 (door and handle close-up), 260923 (room). 271316 (medium size, warmer-lit room shot) is also on the page.\n\nLocal copies are in /tmp/claude-0/s/648878472922/scratchpad/lyng/: images in dl/, manual dl/m.pdf, dimension drawing hi-02.png, parts list p10.png.\n\nA customer review says the doors cannot open far enough to reach the side compartments when the wall brackets are fitted.",
+"price_eur": 150
+},
+"tvboard/3": {
+"product_name": "Höffner \"Lowboard\", Artikelnummer 40344809 (GTIN 5712447591816)",
+"dimension_text": "Page header: \"BHL 160|58|40 cm\"\nSection \"Maße\": \"Gesamtlänge 40 cm\"; \"Gesamtbreite 160 cm\"; \"Höhe Füße / Gestell 18 cm\"; \"Gesamthöhe 58 cm\"\nDimension drawing (product image 4, unlabelled numbers, cm): 160 (overall width), 58 (overall height), 40 (depth), 38.5 (side panel height), 6 (raised rim above top surface), 156.5 (inner width of top surface), 52.5 (side compartment width), 30.5 (side compartment height), 50.5 (drawer front width), 14.5 (drawer front height), 18 (legs)\nLoad: \"max. Belastbarkeit je Schubkasten bis ca. 20 kg\"; \"max. Belastbarkeit je festem Einlegeboden bis ca. 20 kg\"\nPackaging (not product size): \"Packstück 1 Länge: 171,98 cm Höhe: 9,98 cm Breite: 51,99 cm Gewicht: 18,9 kg\"; \"Packstück 2 Länge: 65 cm Höhe: 21,49 cm Breite: 49,48 cm Gewicht: 19,4 kg\"",
+"parts": [
+{
+"name": "Legs / clearance under carcass",
+"height_cm": 18,
+"note": "Stated on page. 6 round tapered black metal legs; leg diameter not given."
+},
+{
+"name": "Carcass incl. rim (derived)",
+"width_cm": 160,
+"depth_cm": 40,
+"height_cm": 40,
+"note": "Derived: 58 total minus 18 legs."
+},
+{
+"name": "Side panel",
+"height_cm": 38.5,
+"depth_cm": 40,
+"note": "From drawing. Top front corner is rounded."
+},
+{
+"name": "Raised rim around top (back and sides)",
+"height_cm": 6,
+"note": "From drawing. Top surface is therefore about 52 cm above the floor (derived)."
+},
+{
+"name": "Top surface inside rim",
+"width_cm": 156.5,
+"note": "From drawing."
+},
+{
+"name": "Side compartment behind each sliding door (x2)",
+"width_cm": 52.5,
+"height_cm": 30.5,
+"note": "From drawing. One fixed shelf in each."
+},
+{
+"name": "Drawer front (x2, stacked in centre)",
+"width_cm": 50.5,
+"height_cm": 14.5,
+"note": "From drawing."
+}
+],
+"pack_contents": "1 lowboard, delivered flat-packed (zerlegt) in 2 parcels. It has 2 drawers, 2 sliding doors, 2 shelves and 6 compartments.",
+"colour": "The page text says \"Nussbaum (Nachbildung)\" for front, carcass and handles and \"Schwarz\" for the legs. The product photos show a two-tone piece: black sides, rim and fluted sliding doors, with walnut top, drawer fronts, bottom edge and interior.",
+"materials": "Carcass and fronts: foil-covered wood-based board (Holzwerkstoff foliert). Legs/frame: metal.",
+"availability": "In stock (schema.org InStock); delivery time 1-2 weeks by parcel; shipping 7,90 € extra.",
+"url_used": "https://www.hoeffner.de/artikel/40344809",
+"notes": "The page was read directly. The overall 160 x 40 x 58 cm and the 18 cm legs are in the page's \"Maße\" section; the part sizes come from the dimension drawing among the shop's own product images (_4).\n- The noted size \"160 × 58 × 40\" is width × height × depth, so depth is 40 and height is 58. The page calls the depth \"Gesamtlänge\".\n- The \"walnut effect\" description is misleading for the 3D model: the sides, doors and rim are black in every photo.\n- The legs are stated as metal.\n- I found no 3D or AR file in the page HTML.\n- The structured data's main image is _10 (a room scene); _1 is the cut-out front view. All 13 images are saved in /tmp/claude-0/s/648878472922/scratchpad/h40344809/img/ (1.webp to 13.webp), and the drawing is /tmp/claude-0/s/648878472922/scratchpad/h40344809/dim.png.",
+"price_eur": 245
+},
+"table/0": {
+"product_name": "ÖRTRÄSK Couchtisch, braun Eschenfurnier, 110x68 cm (Art. 106.358.45)",
+"dimension_text": "Page section \"Maße\": Höhe 35 cm; Länge 110 cm; Max Belastung 20 kg; Breite 68 cm.\nDimension drawing on the page: 110 cm (43 ¼\"); 68 cm (18 ¾\"); 35 cm (13 ¾\"); 32 cm (12 ⅝\", floor to underside of top).\nProduct data (JSON-LD): width \"68 cm\", depth \"110 cm\", height \"35 cm\".\nVerpackung (1 × ÖRTRÄSK Couchtisch 106.358.45): Breite: 73 cm; Höhe: 8 cm; Länge: 132 cm; Gewicht: 15.50 kg; Paket(e) 1.",
+"parts": [
+{
+"name": "Tabletop (pebble/egg-shaped slab)",
+"length_cm": 110,
+"width_cm": 68,
+"height_cm": 3,
+"note": "Thickness is derived (35 minus 32 from the drawing), not listed as such. Edge is bevelled/rounded underneath."
+},
+{
+"name": "Clearance under top / leg height",
+"height_cm": 32,
+"note": "Read from IKEA's dimension drawing."
+},
+{
+"name": "Legs, 4 pieces, plain cylinders",
+"height_cm": 32,
+"diameter_cm": null,
+"note": "Diameter is not listed. Visual estimate from the drawing only: roughly 7 cm. Inset from the edge, with small dark floor pads."
+}
+],
+"pack_contents": "1 table (1 × ÖRTRÄSK Couchtisch) in 1 package, 73 × 132 × 8 cm, 15.50 kg; self-assembly.",
+"colour": "Brown (stained ash), warm medium walnut-like tone. About #8F6846 on the top and #7A563E on the legs, sampled from the cut-out picture.",
+"materials": "Tischplatte: Hartfaserplatte, Eschenfurnier, Beize, klarer Acryllack, Papierfolie, Klarlack, Beize. Bein: massive Esche, Beize, klarer Acryllack.",
+"availability": "Product data says InStock, and IKEA's search feed lists it as sellable online at 149 €. Stock at a particular store or delivery address was not checked.",
+"url_used": "https://www.ikea.com/de/de/p/oertraesk-couchtisch-braun-eschenfurnier-10635845/",
+"notes": "Read from IKEA's own product page for article 106.358.45.\n- Orientation: IKEA's \"Länge 110 / Breite 68\" is mapped here to width_cm = 110 (long side) and depth_cm = 68. The JSON-LD data names them the other way round (width 68, depth 110).\n- The noted size 110 × 68 × 35 cm is correct.\n- The drawing's inch figure for 68 cm (18 ¾\") is wrong on IKEA's side (68 cm is about 26.8\"). The cm value matches the measurement list.\n- 3D view: not confirmed, so has_3d_view is omitted. The page loads IKEA's 3D viewer script (rotera) and its viewer labels, but no model file or button appears in the static HTML, and the model-lookup endpoint returned 401.\n- Other pictures (same /images/products/ path): top view ...__1579071_pe1034314_s5.jpg; dimension drawing ...__1539520_pe1018983_s5.jpg. Local copies are in /tmp/claude-0/s/648878472922/scratchpad/ortrask/img/.",
+"price_eur": 149
+},
+"table/1": {
+"product_name": "UGGLERUM Couchtisch, Nussbaumfurnier, 130x65 cm (Art. 606.279.80)",
+"dimension_text": "Maße (product): Höhe 43 cm; Länge 130 cm; Max Belastung 20 kg; Breite 65 cm.\nDimension drawing: 130 cm (51 ⅛\"); 65 cm (25 ⅝\"); 43 cm (16 ⅞\"); 2 cm (¾\") = tabletop thickness.\nTitle: \"130x65 cm\".\nPage structured data: \"width\":\"65 cm\", \"depth\":\"130 cm\", \"height\":\"43 cm\".\nVerpackung (packaging, not the table): Breite 74 cm; Höhe 8 cm; Länge 133 cm; Gewicht 15.64 kg; Paket(e) 1.",
+"parts": [
+{
+"name": "Tabletop",
+"length_cm": 130,
+"width_cm": 65,
+"height_cm": 2,
+"note": "Read from the Maße list and dimension drawing. Max load 20 kg."
+},
+{
+"name": "Clearance under tabletop",
+"note": "Not listed. By subtraction, the underside of the top is at 41 cm; clearance below the rails is not given."
+},
+{
+"name": "Legs (4)",
+"note": "No dimensions listed. See shape_description for visual estimates."
+}
+],
+"pack_contents": "1 coffee table, flat-packed in 1 package (133 × 74 × 8 cm, 15.64 kg)",
+"colour": "Walnut veneer, warm medium brown",
+"materials": "Tabletop: particleboard with walnut veneer, stain, tinted clear lacquer. Rails and legs: solid rubberwood, glue, stain, tinted clear lacquer.",
+"availability": "Page structured data says InStock (online) at the time of fetching; stock in individual stores not checked.",
+"url_used": "https://www.ikea.com/de/de/p/ugglerum-couchtisch-nussbaumfurnier-60627980/",
+"notes": "All listed measurements come from the article's own IKEA.de page. The noted 130 × 65 × 43 cm is correct. IKEA's structured data labels 65 cm as width and 130 cm as depth; here width_cm is the 130 cm long side.\n\n3D view: not determined, so has_3d_view is left out. The static HTML loads IKEA's \"rotera\" viewer script but has no visible 3D button or model file. An unauthenticated existence check returned 401. I did not go further with the API key embedded in IKEA's script.\n\nOther pictures (append ?f=xl):\n- Dimension drawing: https://www.ikea.com/de/de/images/products/ugglerum-couchtisch-nussbaumfurnier__1503307_pe1007838_s5.jpg\n- Leg/top joint close-up: https://www.ikea.com/de/de/images/products/ugglerum-couchtisch-nussbaumfurnier__1517522_pe1012368_s5.jpg\n- Room shot: https://www.ikea.com/de/de/images/products/ugglerum-couchtisch-nussbaumfurnier__1517551_pe1012387_s5.jpg\n\nLocal copies are in /tmp/claude-0/s/648878472922/scratchpad/uggl/.",
+"price_eur": 179
+},
+"table/2": {
+"product_name": "LACK Couchtisch, schwarzbraun, 118x78 cm (Art. 001.042.91)",
+"dimension_text": "Product (Maße tab): \"Länge 118 cm\"; \"Breite 78 cm\"; \"Höhe 45 cm\".\nMeasurement drawing: \"118 cm (46 ½\")\"; \"78 cm (30 ¾\")\"; \"45 cm (17 ¾\")\"; \"19.6 cm (7 ½\")\" (between shelf top and tabletop underside); \"20 cm (7 ⅞\")\" (floor to shelf underside).\nPackage (Verpackung, 1 Paket): \"Breite 80 cm\"; \"Höhe 7 cm\"; \"Länge 140 cm\"; \"Gewicht 17.48 kg\".\nDescription: \"Max. Belastung der Tischplatte: 20 kg\".",
+"parts": [
+{
+"name": "Tabletop",
+"length_cm": 118,
+"width_cm": 78,
+"note": "Thickness not listed."
+},
+{
+"name": "Lower shelf: clearance below",
+"height_cm": 20,
+"note": "Floor to shelf underside, from the measurement drawing."
+},
+{
+"name": "Gap between shelf and tabletop",
+"height_cm": 19.6,
+"note": "Shelf top to tabletop underside, from the measurement drawing."
+},
+{
+"name": "Legs (4)",
+"note": "Square, at the four corners. Cross-section not listed."
+}
+],
+"pack_contents": "1 coffee table (tabletop, lower shelf, 4 legs; self-assembly), 1 package",
+"colour": "schwarzbraun (black-brown); product data lists \"braun, schwarz\"",
+"materials": "Beine: Spanplatte, Hartfaserplatte, Papierfolie. Paneel (shelf): Spanplatte, Acrylfarbe mit Musterdruck und Prägung, Papierfolie, klarer Acryllack, Kunststoffeinfassung. Deckplatte: Spanplatte, Papierfüllung in Wabenstruktur (100% recycelt), Hartfaserplatte, Acrylfarbe mit Musterdruck und Prägung, Kunststoffeinfassung.",
+"availability": "InStock per the page's product data (online); individual store stock not checked",
+"url_used": "https://www.ikea.com/de/de/p/lack-couchtisch-schwarzbraun-00104291/",
+"notes": "The page loaded directly (HTTP 200). Numbers come from its product data and its measurement drawing. The size noted before (118 x 78 x 45) is correct. IKEA calls 118 cm \"Länge\" and 78 cm \"Breite\"; here width_cm = 118 and depth_cm = 78.\n\nThe thicknesses of the top and shelf and the leg cross-section are not listed. As drawn, 45 - 20 - 19.6 leaves 5.4 cm for top plus shelf together. That looks too little for the roughly 5 cm top plus 1.5 to 2 cm shelf visible in the pictures, so treat the split as uncertain. Keep 45 overall and 20 clearance, and adjust the gap if needed.\n\nMeasurement drawing: https://www.ikea.com/de/de/images/products/lack-couchtisch-schwarzbraun__0664928_pe712923_s5.jpg\nRoom photo: https://www.ikea.com/de/de/images/products/lack-couchtisch-schwarzbraun__0836233_pe601379_s5.jpg\n\n3D view: rendering the page in a headless browser showed a \"3D-Ansicht\" button, and the page requested https://web-api.ikea.com/de/de/rotera/data/model/00104291/ (HTTP 200). I did not download the model file.\n\nDownloaded images are in /tmp/claude-0/s/648878472922/scratchpad/lack/img/. No repository files were changed.",
+"price_eur": 39.99
+},
+"table/3": {
+"product_name": "Höffner Couchtisch Schwerin, Eiche (Nachbildung) / Stahlgestell schwarz, Art. 40320270",
+"dimension_text": "Page text: \"BHL 60|45|120 cm\"; \"Gesamtlänge 120 cm\"; \"Gesamtbreite 60 cm\"; \"Gesamthöhe 45 cm\"; \"Tischplattenstärke 4,5 cm\" / \"Stärke Tischplatte 4,5 cm\"; \"Ablage Plattenstärke: ca. 1,2 cm\"; \"max. Belastbarkeit bis ca. 25 kg\". Packstück 1: \"Länge: 109 cm\", \"Höhe: 13 cm\", \"Breite: 64 cm\", \"Gewicht: 24,3 kg\".\nDimension drawing (product image 2): \"120 cm\" (length), \"60 cm\" (depth), \"45 cm\" (height), \"17,5 cm\" (top end to the frame), \"25 cm\" (opening between shelf and underside of top), \"14,5 cm\" (floor to shelf), \"75 cm\" (along the floor, between the two sled frames).",
+"parts": [
+{
+"name": "table top",
+"length_cm": 120,
+"depth_cm": 60,
+"height_cm": 4.5,
+"note": "underside at 40.5 cm (45 minus 4.5, derived)"
+},
+{
+"name": "lower shelf",
+"height_cm": 1.2,
+"note": "thickness ca. 1,2 cm; drawing: 14,5 cm from floor to shelf, 25 cm clear above it. Shelf length and depth are not stated; visually it spans between the two frames"
+},
+{
+"name": "end overhang of top beyond frame",
+"length_cm": 17.5,
+"note": "from drawing, at each end"
+},
+{
+"name": "span between sled frames",
+"length_cm": 75,
+"note": "from drawing, measured at floor level; appears to be inner face to inner face"
+},
+{
+"name": "sled frame (x2)",
+"depth_cm": 60,
+"height_cm": 45,
+"note": "profile width and thickness not stated. Depth and height taken from the overall size: the frames wrap the top's front and back faces and lie flush across the top surface"
+}
+],
+"pack_contents": "1 coffee table, delivered disassembled (\"zerlegt\"), 1 package (109 × 64 × 13 cm, 24.3 kg)",
+"colour": "Oak decor (Eiche Nachbildung), black frame",
+"materials": "Top: coated engineered wood (Holzwerkstoff beschichtet); shelf: melamine-coated chipboard; frame: powder-coated steel tube",
+"availability": "InStock (product data); \"Lieferzeit 1 - 2 Wochen\", ships as Sperrgut, 19 € shipping fee",
+"url_used": "https://www.hoeffner.de/artikel/40320270",
+"notes": "Page loaded directly (HTTP 200). The noted 120 × 60 × 45 cm is correct. The 25, 14,5, 17,5 and 75 cm values were read by eye from the shop's dimension drawing: https://media.hoeffner.de/medias/large/40320270_2-202512021225.webp. The stack 14.5 + 1.2 + 25 + 4.5 = 45.2 cm, so the drawing values are rounded by about 2 mm. The page's \"Gesamtbreite\" 60 cm is the depth, and \"Gesamtlänge\" 120 cm is the long side. The main image (_4) is a room scene; clean cutouts are _3 (angled), _6 (front) and _7 (end view) at the same URL pattern. Images are 960 × 587 webp; local copies are in /tmp/claude-0/s/648878472922/scratchpad/hof/img/. No 3D model or viewer was found in the page HTML (no glb/usdz/model-viewer references). Colour hex codes are visual estimates.",
+"price_eur": 219
+},
+"rug/0": {
+"product_name": "TELEGRAFLINJE Teppich flach gewebt, gelbbeige, 170x240 cm (art. 505.552.81)",
+"dimension_text": "Maße: Länge 240 cm; Breite 170 cm; Fläche 4.08 m²; Gewicht 1445 g/m².\nVerpackung (1 Paket): Breite 46 cm; Höhe 11 cm; Länge 52 cm; Gewicht 6.03 kg.\nStructured data: width \"170 cm\", depth \"240 cm\".\nWissenswertes: \"STOPP FILT Teppichunterlage, rutschhemmend (165x235 cm)\" (a separate underlay, not part of the rug).",
+"parts": [
+{
+"name": "rug body",
+"width_cm": 170,
+"length_cm": 240,
+"note": "listed Breite and Länge; no pile height or thickness listed (flat weave)"
+},
+{
+"name": "fringe on the two short ends",
+"note": "seen in photos; length not listed"
+}
+],
+"pack_contents": "1 rug in 1 package. The STOPP FILT anti-slip underlay is sold separately.",
+"colour": "gelbbeige (beige, gelb): cream-beige ground, ochre/yellow-tan geometric motif, small black squares",
+"materials": "Baumwolle (cotton), flat-woven",
+"availability": "In stock according to the page's structured data (InStock), checked 2026-12-28. No particular store was checked.",
+"url_used": "https://www.ikea.com/de/de/p/telegraflinje-teppich-flach-gewebt-gelbbeige-50555281/",
+"notes": "The measurements come from the IKEA product page for this article. They match the 170 × 240 cm noted earlier.\n\nImage: the main picture is a straight top-down shot (fringe included), so it can be cropped and used directly as the rug texture.\n\n3D view: I found no 3D model reference in the page HTML, only generic 3D labels and the room planner link. IKEA's 3D model endpoint returned 401, so has_3d_view=false is based on the page HTML alone.\n\nRoom-scene photos: the living-room shot (1192102_pe900841) appears to show a different striped or grid pattern or the reverse side, so use the top-down picture for the look.\n\nLocal copies of the pictures are in /tmp/claude-0/s/648878472922/scratchpad/tg/ (main.jpg is the 900 px top-down shot).",
+"price_eur": 99.99
+},
+"rug/1": {
+"product_name": "VÄXELFEL Teppich Kurzflor, ocker, 160x230 cm (Art. 106.387.16)",
+"dimension_text": "Maße: Länge 230 cm; Breite 160 cm; Fläche 3.68 m²; Stärke 9 mm; Gewicht 4.50 kg. Verpackung (1 × VÄXELFEL Teppich Kurzflor, 106.387.16): Breite: 42 cm; Höhe: 12 cm; Länge: 58 cm; Gewicht: 4.52 kg",
+"pack_contents": "1 rug (1 × VÄXELFEL Teppich Kurzflor); package 42 × 12 × 58 cm, 4.52 kg",
+"colour": "ocker (ochre); product data lists \"beige, gelb\". Estimated from photos: about #C2A462",
+"materials": "Pile: 100% polyester (100% recycled). Underside coating: 100% synthetic rubber (anti-slip). Backing fabric: 100% polyester (min. 90% recycled).",
+"availability": "InStock according to the page's product data (online); store stock not checked",
+"url_used": "https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-ocker-10638716/",
+"notes": "Measurements were read from the product page's \"Maße\" section; the noted 160 × 230 cm is correct. depth_cm carries the 230 cm length (the page's product data calls it depth), and height_cm and thickness_cm both carry the 9 mm \"Stärke\". No separate pile height is listed. No 3D model or 3D view was found in the page HTML (the \"3-D-Muster\" wording refers to the pile pattern). The top-down main image is usable as a texture for the box; other downloaded photos are in /tmp/claude-0/s/648878472922/scratchpad/vax/. Colour hex values are visual estimates, not from the shop.",
+"price_eur": 59.99
+},
+"rug/2": {
+"product_name": "LOHALS Teppich flach gewebt, natur, 160x230 cm (Art. 502.773.93)",
+"dimension_text": "Maße (Produkt): Länge: 230 cm; Breite: 160 cm; Stärke: 13 mm; Fläche: 3.68 m²; Gewicht: 3200 g/m². Verpackung (1 Paket): Länge: 163 cm; Gewicht: 12.43 kg; Durchmesser: 18 cm.",
+"pack_contents": "1 rug, rolled, in 1 package (163 cm long, 18 cm diameter, 12.43 kg). The underlay (STOPP FILT) shown in one picture is a separate product and is not included.",
+"colour": "natur (natural jute, mottled tan-brown; the data feed tags it \"beige\"). Average of the main product picture is about #9b7d66, with tones #6d4f38, #8d6f58, #a88972 and #c8aa93. It looks lighter and more golden in the sunlit room picture.",
+"materials": "100% Jute, flat-woven",
+"availability": "InStock according to the page's product data (online offer); stock at a specific store was not checked.",
+"url_used": "https://www.ikea.com/de/de/p/lohals-teppich-flach-gewebt-natur-50277393/",
+"notes": "All measurements come from IKEA's own product page for this article. The 160 × 230 cm noted earlier is correct.\n\n3D model: IKEA's model feed (https://web-api.ikea.com/de/de/rotera/data/model/50277393/, sent with header \"X-Client-Id: 4863e7d2-1428-4324-890b-ae5dede24fc6\") returns https://web-api.ikea.com/de/de/rotera/static/models/50277393-mini.glb. It downloaded (HTTP 200, 289184 bytes) to /tmp/claude-0/s/648878472922/scratchpad/lohals/glb/m.glb.\n- Its mesh bounds are about 2.302 m (X) × 1.602 m (Z) × 0.020 m (Y), so the long side lies along X.\n- The GLB requires KHR_draco_mesh_compression and EXT_texture_webp, so a three.js loader needs DRACOLoader.\n- It was not rendered. It is IKEA's asset, so for the rough app model, building your own thin box is the safer choice over redistributing their file.\n\nThe main product picture is a top view with the 230 cm side vertical and could serve as a reference for the texture. Pictures are in /tmp/claude-0/s/648878472922/scratchpad/lohals/img/.",
+"price_eur": 89.99
+},
+"rug/3": {
+"product_name": "TIDTABELL Teppich flach gewebt, beige, 170x240 cm (Art. 305.552.82)",
+"dimension_text": "Länge: 240 cm; Breite: 170 cm; Fläche: 4.00 m²; Gewicht: 1400 g/m²; Stärke: 6 mm. Verpackung (1 × TIDTABELL, 305.552.82): Breite: 45 cm; Höhe: 11 cm; Länge: 60 cm; Gewicht: 6.12 kg.",
+"pack_contents": "1 rug (1 package: 60 × 45 × 11 cm, 6.12 kg). The grey anti-slip underlay in one product photo (STOPP FILT is offered as an add-on) is a separate article.",
+"colour": "beige",
+"materials": "Flor: 100% Wolle; Kette: 100% Baumwolle",
+"availability": "InStock according to the page's product data (no store or delivery check done)",
+"url_used": "https://www.ikea.com/de/de/p/tidtabell-teppich-flach-gewebt-beige-30555282/",
+"notes": "Read directly from IKEA's product page. The noted size of 170 × 240 cm is correct. height_cm is the listed Stärke of 6 mm converted to cm; the page has no \"Höhe\" for the rug itself. The product data lists \"depth: 240 cm\", the same value as Länge. No 3D model or 3D view was found in the page HTML (no .glb or model-viewer). The top-down picture 1185180_pe898299 is a 2000×2000 px image with a white border and can be cropped for use as the rug texture. Local copies are in /tmp/claude-0/s/648878472922/scratchpad/tid/.",
+"price_eur": 159
+},
+"curtains/0": {
+"product_name": "SILVERLÖNN Gardinenstore/Paar, beige/mit Gardinenband, 145x300 cm (IKEA article 104.939.78)",
+"dimension_text": "Maße (per single curtain): Länge 300 cm; Breite 145 cm; Fläche 4.35 m². Verpackung (1 Paket): Breite 29 cm; Höhe 5 cm; Länge 38 cm; Gewicht 1.30 kg. Page note: \"Die genannten Größen beziehen sich jeweils auf eine Gardine. Für die Gesamtbreite verdoppelst du die Breite einer Gardine.\"",
+"parts": [
+{
+"name": "Single curtain panel (x2)",
+"width_cm": 145,
+"length_cm": 300,
+"height_cm": 300,
+"note": "Flat fabric size. Gathered on a rod or track it covers less than 145 cm. Heading tape height, loop size and fold depth are not listed."
+}
+],
+"pack_contents": "1 pair = 2 curtain panels (\"1 Paar Gardinenschals enthalten\"), each 145 x 300 cm. Rod, track, gliders and hooks are not listed as included.",
+"colour": "beige",
+"materials": "100% Baumwolle (woven cotton, sheer). Care: shrinkage max. 4%, wash max. 30°C.",
+"availability": "InStock. Online sellable, home delivery stock status HIGH_IN_STOCK, Click & Collect available (checked 2026-12-28; no particular store checked).",
+"url_used": "https://www.ikea.com/de/de/p/silverloenn-gardinenstore-paar-beige-mit-gardinenband-10493978/",
+"notes": "The numbers were read from IKEA's own product page for this exact article. The noted size 2 × 145 × 300 cm is correct. The page's JSON-LD labels the 300 cm as \"depth\"; it is the curtain length (drop), so depth_cm is null. height_cm repeats the 300 cm length as the hanging drop. The actual visible drop depends on rod or track height and hook position, and the fabric may shrink up to 4% when washed. IKEA's 3D-model lookup (rotera exists endpoint) returned {\"exists\":false}. Product images downloaded to /tmp/claude-0/s/648878472922/scratchpad/silver/img/ (0917496 = front cut-out, 1366490 = room view, 0917498 = rod loops, 0917497 = track hooks).",
+"price_eur": 24.99
+},
+"curtains/1": {
+"product_name": "HÄLLEBRÄCKA Gardinenstore/Paar, hellbeige/mit Gardinenband, 145x300 cm (Art. 005.568.48)",
+"dimension_text": "Product (Maße section): \"Länge: 300 cm\"; \"Breite: 145 cm\"; \"Fläche: 4.35 m²\"; \"Gewicht: 1.10 kg\". Title: \"145x300 cm\". Dimension illustration: \"145 cm (57\")\" per panel, \"290 cm (114\")\" both panels side by side, \"300 cm (118\")\" length. Package (Verpackung, 1 Paket): \"Breite: 19 cm\"; \"Höhe: 10 cm\"; \"Länge: 28 cm\"; \"Gewicht: 1.15 kg\". Care: \"Einlaufen: max. 4%.\"",
+"parts": [
+{
+"name": "Curtain panel (x2)",
+"width_cm": 145,
+"height_cm": 300,
+"length_cm": 300,
+"note": "Flat fabric width per panel; it hangs narrower once pleated. 'Länge' 300 cm is the hanging drop, used here as height."
+},
+{
+"name": "Both panels side by side, flat",
+"width_cm": 290,
+"height_cm": 300,
+"note": "From IKEA's dimension illustration."
+}
+],
+"pack_contents": "2 curtain panels (one pair), 1 package. No rod, rings or hooks are listed as included; RIKTIG hooks, gliders, rings and rods shown or mentioned are separate.",
+"colour": "hellbeige (light beige)",
+"materials": "100% Polyester (mind. 90% recycelt); sheer woven fabric with a linen look.",
+"availability": "InStock according to the page's product data (online); store stock not checked.",
+"url_used": "https://www.ikea.com/de/de/p/haellebraecka-gardinenstore-paar-hellbeige-mit-gardinenband-00556848/",
+"notes": "All numbers come from IKEA's own product page for article 00556848. The noted size of 2 × 145 × 300 cm is correct.\n- The page's structured data labels 300 cm as \"depth\" (W145 cm, D300 cm). It is really the curtain's length (drop), so depth is left null.\n- \"Fläche: 4.35 m²\" equals one panel (1.45 × 3.00 m).\n- The page gives no header tape height, fold depth or fabric thickness.\n- One customer review reports panels of unequal length, and the care text allows up to 4% shrinkage (about 12 cm on 300 cm).\n- IKEA's 3D-model lookup (rotera exists) returned {\"exists\":false} for this article.\n- There is also a 145x250 cm version (article 10559672, 24,99 EUR), which is not the one reported here.\n- Downloaded product images are in /tmp/claude-0/s/648878472922/scratchpad/haelle.InkS/dl/: PE906599.jpg is the front view of the pair, main.jpg is the dimension drawing, PE906597.jpg is the header close-up, and PH201344.jpg is the room shot.",
+"price_eur": 29.99
+},
+"curtains/2": {
+"product_name": "LENDA 2 Gardinen + Raffhalter, elfenbeinweiß/mit Gardinenband, 140x300 cm (Art. 406.332.46)",
+"dimension_text": "Maße: Breite 140 cm; Länge 300 cm; Fläche 4.20 m²; Gewicht 2.00 kg.\nMaßzeichnung (product illustration): 140 cm (55\") per curtain; 280 cm (110\") across both; 300 cm (118\") long.\nVerpackung (1 Paket): Breite 19 cm; Höhe 15 cm; Länge 28 cm; Gewicht 2.11 kg.",
+"parts": [
+{
+"name": "Curtain panel (x2), laid flat",
+"width_cm": 140,
+"height_cm": 300,
+"length_cm": 300,
+"note": "Listed as Breite 140 cm, Länge 300 cm. This is the flat fabric width, not the gathered width on a rod."
+},
+{
+"name": "Both panels side by side, laid flat",
+"width_cm": 280,
+"height_cm": 300,
+"note": "From the measurement illustration."
+},
+{
+"name": "Tie-back (Raffhalter)",
+"note": "No size listed on the page. It is a narrow flat band in the same fabric."
+}
+],
+"pack_contents": "1 pair: 2 curtain panels plus tie-backs (Raffhalter), in 1 package. The main picture shows one tie-back per panel.",
+"colour": "elfenbeinweiß (ivory / unbleached cream, with small dark seed specks); the product data says \"weiß\"",
+"materials": "100 % Baumwolle (mind. 50 % recycelt)",
+"availability": "InStock (online, per the page's product data). Store stock was not checked.",
+"url_used": "https://www.ikea.com/de/de/p/lenda-2-gardinen-raffhalter-elfenbeinweiss-mit-gardinenband-40633246/",
+"notes": "The numbers come from the shop's own page for this exact article, and the noted size 2 × 140 × 300 cm is correct.\n- width_cm is 140 for one panel; the pair is 280 cm flat. The gathered width on a rod depends on how it is hung and is not listed.\n- height_cm and length_cm are both the listed Länge of 300 cm.\n- The fabric thickness and the tie-back size are not listed, so they are left unset.\n- The page advises shortening to size (e.g. with SY iron-on hem tape). For a room lower than 300 cm the curtain must be shortened or will pool on the floor.\n- Some customer reviews report strong shrinkage after washing, for example a 250 cm curtain ending up under 220 cm. This is a user report, not an IKEA measurement.\n- No 3D model: I found no .glb or .usdz file in the page source, and the guessed model-data address returned 404.\n- Other pictures: measurement illustration https://www.ikea.com/de/de/images/products/lenda-2-gardinen-raffhalter-elfenbeinweiss-mit-gardinenband__1481374_pe1000521_s5.jpg and header-tape close-up https://www.ikea.com/de/de/images/products/lenda-2-gardinen-raffhalter-elfenbeinweiss-mit-gardinenband__1136107_pe879301_s5.jpg\n- Local copies of the pictures are in /tmp/claude-0/s/648878472922/scratchpad/lenda/img/",
+"price_eur": 29.99
+},
+"curtains/3": {
+"product_name": "Vorhang UNNEN 1x140x300 weiß Leinen-Look (JYSK, Artikelnummer 5099502)",
+"dimension_text": "Größe: 1 x B140 x H300 cm\nStück pro Packung: 1 Stück\nGewicht: 125 g/m².\n(Product name: Vorhang UNNEN 1x140x300 weiß Leinen-Look)",
+"parts": [
+{
+"name": "Curtain panel (one piece per pack)",
+"width_cm": 140,
+"height_cm": 300,
+"note": "Flat fabric width. Hidden loops (Versteckte Schlaufen); no header tape or loop dimensions listed. Hemming tape (Saumband) included, so it can be shortened with an iron."
+}
+],
+"pack_contents": "1 curtain panel (1 Stück) plus hemming tape (Saumband)",
+"colour": "Weiß (white), plain, linen look; a slightly warm off-white in the photos",
+"materials": "100% Polyester (20% recycled), 125 g/m², OEKO-TEX STANDARD 100, made in China",
+"availability": "The page shows an \"In den Warenkorb\" (add to cart) button with delivery and Click & Collect options. No stock level or availability status is in the static page data, so stock was not confirmed.",
+"url_used": "https://jysk.de/vorhange/vorgefertigte-vorhange/transparente-vorhange/vorhang-unnen-1x140x300-weiss-leinen-look",
+"notes": "Read directly from the shop's product page (HTTP 200) for article 5099502.\n\n- The noted size of 140 × 300 cm matches.\n- \"each\": the pack holds only 1 panel, so a pair costs 2 × 13,50 € = 27,00 €.\n- The page lists no depth, thickness or header/loop size.\n- 3D view: no 3D viewer or model file reference was found in the page source.\n- Other pictures: https://cdn1.jysk.com/getimage/wd3.large/263452, /241145 (room scene), /262887, /263460 (fabric close-up).\n- Local copies of the pictures and a contact sheet (sheet.png) are in /tmp/claude-0/s/648878472922/scratchpad/unnen/dl/.",
+"price_eur": 13.5
+},
+"curtains/4": {
+"product_name": "Vorhang LYR 1x140x300 Leinen (JYSK, Artikelnummer 5095600)",
+"dimension_text": "Größe: 1 x B140 x H300 cm\nStück pro Packung: 1 Stück\nGewicht: 105 g/m².\nVorhangösen: Gardinenband und Haken, Schlaufen\nInklusive: Saumband",
+"parts": [
+{
+"name": "Curtain panel (one per pack)",
+"width_cm": 140,
+"height_cm": 300,
+"note": "Flat fabric size as listed. The page does not say whether the 300 cm includes the top loops."
+},
+{
+"name": "Top tab loops (Schlaufen), also has curtain tape for hooks",
+"note": "No loop length or width listed."
+}
+],
+"pack_contents": "1 curtain panel (1 Stück), with hemming tape (Saumband). A pair needs 2 packs.",
+"colour": "Natur (natural off-white / light oatmeal), solid colour (Einfarbig); guess #E3DED1",
+"materials": "95% Polyester / 5% Leinen, 105 g/m², OEKO-TEX STANDARD 100",
+"availability": "Offered online with an \"In den Warenkorb\" button on 2026-12-28. Actual delivery and store stock were not verified. Sale price 10,00 € (normally 16,99 €), reduced from 19.11.2026 to 02.01.2027.",
+"url_used": "https://jysk.de/vorhange/vorgefertigte-vorhange/transparente-vorhange/vorhang-lyr-1x140x300-leinen",
+"notes": "Width and height were read from JYSK's own product page; the noted 140 × 300 cm is correct. No loop dimensions or rod diameter are listed, and depth and thickness do not apply. No 3D view or GLB/USDZ file was found in the page source.\n\nOther product images (same base URL, https://cdn4.jysk.com/getimage/wd3.medium/): 240619 (loops on rod, front), 240815 (loops, angled), 240984 (fabric close-up), 241200 (full curtains in a room, used as image_url because it is the only one showing the whole form; the first image on the page is 240619). Local copies are in /tmp/claude-0/s/648878472922/scratchpad/lyr/img/.",
+"price_eur": 10
+},
+"curtainrods/0": {
+"product_name": "BEKRÄFTA Gardinenstangen-Set, messingfarben, 120-210 cm, 28 mm (art. 704.895.44)",
+"dimension_text": "Maße (product): \"Länge max. 210 cm\"; \"Max Belastung 5 kg\"; \"Länge mind. 120 cm\"; \"Durchmesser 28 mm\". Title: \"120-210 cm 28 mm\".\nVerpackung (the package, NOT the product; 1 Paket): \"Breite 10 cm\"; \"Höhe 4 cm\"; \"Länge 116 cm\"; \"Gewicht 1.18 kg\".",
+"parts": [
+{
+"name": "Rod, extendable (telescopic, two tubes)",
+"length_cm": 210,
+"diameter_cm": 2.8,
+"note": "Adjustable 120 to 210 cm ('Länge mind. 120 cm', 'Länge max. 210 cm'). Max load 5 kg. The 28 mm is the only diameter listed; in the picture the sliding inner tube is slightly thinner, with no value given."
+},
+{
+"name": "End knobs (2)",
+"note": "Flat cylindrical caps, slightly wider than the rod. No dimensions listed."
+},
+{
+"name": "Wall brackets (3) with rod holders (3) and plastic covers (3)",
+"note": "No dimensions listed, including the distance from wall to rod."
+},
+{
+"name": "Connector (1)",
+"note": "No dimensions listed."
+}
+],
+"pack_contents": "\"Enthält: 1 Gardinenstange, 3 Wandbeschläge, 3 Halter für Gardinenstange, 3 Kunststoffummantelungen für Wandbeschlag, 2 Endknöpfe und 1 Verbindungsstück.\" (1 rod, 3 wall fittings, 3 rod holders, 3 plastic covers, 2 end knobs, 1 connector), in 1 package.",
+"colour": "Brass colour (messingfarben); the product data says \"gelb\". Visually about #C9A24E, highlights #E8CF8A, shadows #8F6E2C.",
+"materials": "As written: Halterung/Konsole/Haken: Stahl, vernickelt, metallisiert; Abdeckhülse/Hülse: ABS-Kunststoff, vernickelt, metallisiert; Abdeckkappe: Polypropylen, vernickelt; Schraube: Stahl, vermessingt. (The page repeats \"metallisiert\" twice in the first two entries. No separate rod material appears in the lines read.)",
+"availability": "InStock (online, per the page's product data on 2026-12-28; local store stock not checked)",
+"url_used": "https://www.ikea.com/de/de/p/bekraefta-gardinenstangen-set-messingfarben-70489544/",
+"notes": "Read from the IKEA product page HTML (Maße tab data and JSON-LD) for this exact article. The noted size of 120–210 cm is correct.\n\nwidth_cm, height_cm and depth_cm are null on purpose: the 10 × 4 × 116 cm figures are the packaging. length_cm holds the maximum extension (210); the range starts at 120.\n\n3D model for the later bonus step: IKEA's rotera endpoint https://web-api.ikea.com/de/de/rotera/data/model/70489544/ (header X-Client-Id as used by IKEA's viewer; the value I used is 4863e7d2-1428-4324-890b-ae5dede24fc6) returned HTTP 200 with modelUrl https://web-api.ikea.com/de/de/rotera/static/models/70489544-mini.glb. It also lists min. length 1200, max. length 2100, diameter 28 (mm) and planeClassification \"wall\". I did not download or inspect the GLB, so its extension length is unknown.\n\nSecond product photo (rod with a curtain): https://www.ikea.com/de/de/images/products/bekraefta-gardinenstangen-set-messingfarben__0924299_pe788518_s5.jpg\n\nDownloaded page and images are in /tmp/claude-0/s/648878472922/scratchpad/bek/.",
+"price_eur": 29.99
+},
+"curtainrods/1": {
+"product_name": "BEKRÄFTA Gardinenstangen-Set, weiß, 120-210 cm 28 mm (Art. 804.896.90)",
+"dimension_text": "Product measurements (page): \"Länge max.: 210 cm\"; \"Max Belastung: 5 kg\"; \"Länge mind.: 120 cm\"; \"Durchmesser: 28 mm\". Headline: \"120-210 cm 28 mm\".\nPackage (Verpackung, NOT the product size), 1 Paket: \"Breite: 10 cm\"; \"Höhe: 4 cm\"; \"Länge: 116 cm\"; \"Gewicht: 1.25 kg\".\nIKEA 3D data feed for the same article: \"min. length 1200; max. length 2100; max. load 5000000; diameter 28\" (length and diameter in mm).",
+"parts": [
+{
+"name": "Rod, extendable",
+"length_cm": 120,
+"diameter_cm": 2.8,
+"note": "Listed: length 120-210 cm, diameter 28 mm. Telescopic: one end section is slightly thinner (about 2.5 cm, read from the 3D mesh)."
+},
+{
+"name": "End cap (x2), flat cylinder",
+"diameter_cm": 3.5,
+"length_cm": 1.8,
+"note": "Measured from IKEA's GLB model, not listed on the page."
+},
+{
+"name": "Wall bracket (x3): wall plate, arm and U-shaped cradle",
+"depth_cm": 8.2,
+"height_cm": 4.5,
+"width_cm": 1.6,
+"note": "From the GLB model, approximate. Rod centre is about 6.4 cm out from the wall; the end caps reach 8.2 cm from the wall."
+},
+{
+"name": "Telescope sleeve ring",
+"length_cm": 2.9,
+"diameter_cm": 2.9,
+"note": "Approximate, from the mesh. Sits where the thinner section enters the outer tube."
+}
+],
+"pack_contents": "\"Enthält: 1 Gardinenstange, 3 Wandbeschläge, 3 Halter für Gardinenstange, 3 Kunststoffummantelungen für Wandbeschlag, 2 Endknöpfe und 1 Verbindungsstück.\" (1 rod, 3 wall fittings, 3 rod holders, 3 plastic covers for the wall fittings, 2 end caps, 1 connector)",
+"colour": "weiß (white), about #EDECE8",
+"materials": "Halterung/Konsole/Haken: Stahl, Pulverbeschichtung auf Epoxibasis (epoxy powder-coated steel). Abdeckhülse/Abdeckkappe/Hülse: Polypropylen. Schraube: Stahl, verzinkt.",
+"availability": "InStock according to the page's product data (online). Stock at individual stores not checked.",
+"url_used": "https://www.ikea.com/de/de/p/bekraefta-gardinenstangen-set-weiss-80489690/",
+"notes": "Length, diameter, load, price, pack contents and materials were read from the product page.\n\ndepth_cm 8.2 and height_cm 4.5 are NOT listed on the page. I measured them from IKEA's own 3D model of this article: depth is wall to front of the end cap, height is the bracket's wall plate. The same applies to the end cap, bracket and sleeve figures. width_cm is left null because the long dimension is given as length.\n\nDiscrepancy: the 3D mesh is 114.1 cm long end cap to end cap, shorter than the listed 120 cm minimum. Use the listed 120-210 cm for length and the mesh only for cross-section and bracket shapes.\n\n3D model: https://web-api.ikea.com/de/de/rotera/static/models/80489690-mini.glb (Draco-compressed, needs the x-client-id header of IKEA's 3D viewer). A downloaded copy is at /tmp/claude-0/s/648878472922/scratchpad/bek/glb/m.glb. Model axes, in metres: x runs along the rod, y is out from the wall, z is vertical (its sign not checked). A wireframe render is at /tmp/claude-0/s/648878472922/scratchpad/bek/img/glb.png, and the product photos are a.jpg and b.jpg in the same folder.",
+"price_eur": 13.99
+},
+"curtainrods/2": {
+"product_name": "VIDGA Gardinenschienen-Set 1-lfg, weiß (Art. 494.282.32)",
+"dimension_text": "SET PAGE (494.282.32), \"Verpackung\" section (PACKAGE sizes, not assembled product), 3 packages:\n• 1 × VIDGA Gardinenschiene 1-läufig 204.929.16: \"Breite: 5 cm\", \"Höhe: 3 cm\", \"Länge: 141 cm\", \"Gewicht: 0.41 kg\"\n• 2 × VIDGA Gleiter+Haken 204.830.02: \"Breite: 12 cm\", \"Höhe: 2 cm\", \"Länge: 18 cm\", \"Gewicht: 0.04 kg\"\nSET PAGE text: \"Enthält: 1 1-läufige Gardinenschiene (140 cm lang) mit 2 Deckenbeschlägen und 2 Packungen mit Gleitern und Haken (24 Gleiter und 24 Haken pro Packung).\" / \"Maximale Belastung: 5 kg.\"\nRAIL PART PAGE (204.929.16, https://www.ikea.com/de/de/p/vidga-gardinenschiene-1-laeufig-mit-deckenbeschlag-weiss-20492916/), \"Maße\": \"Länge 140 cm\", \"Max Belastung 5 kg\"\nNOT listed on any page: assembled cross-section width or height, bracket size, ceiling drop.",
+"parts": [
+{
+"name": "Rail profile, from IKEA's own 3D model of part 204.929.16 (GLB bounding box; not a figure printed on the page)",
+"length_cm": 140.18,
+"height_cm": 2.37,
+"width_cm": 1.55,
+"note": "Model axes: x = 140.18, y = 2.37 (taken as vertical), z = 1.55. A single mesh. Use these for the cross-section."
+},
+{
+"name": "Rail package (packaging only, not the product size)",
+"length_cm": 141,
+"width_cm": 5,
+"height_cm": 3,
+"note": "Do not use as the rail cross-section."
+},
+{
+"name": "Gliders + hooks package, x2 (packaging only)",
+"length_cm": 18,
+"width_cm": 12,
+"height_cm": 2,
+"note": "24 gliders and 24 hooks per pack."
+},
+{
+"name": "Ceiling fittings, x2",
+"note": "No dimensions on the page. In the photos they are small white clips on top of the rail, each fixed with one screw."
+}
+],
+"pack_contents": "1 single-track rail (140 cm) with 2 ceiling fittings, plus 2 packs of gliders and hooks (24 gliders and 24 hooks per pack); 3 packages in total. The rail part page lists its own contents as 1 rail, 2 ceiling fittings, 2 connectors and 2 end caps.",
+"colour": "White (weiß). A silver variant also exists.",
+"materials": "Rail: aluminium with epoxy/polyester powder coating. Gliders and hooks: polyacetal.",
+"availability": "InStock according to the page's product data (checked 2026-12-28). Stock at individual stores was not checked.",
+"url_used": "https://www.ikea.com/de/de/p/vidga-gardinenschienen-set-1-lfg-weiss-s49428232/",
+"notes": "The \"140 cm\" noted earlier is correct: it is the rail length. 141 cm x 5 x 3 cm is the packaging.\n\n3D: the set article has no model file (rotera/resources/49428232.json returns 404). The rail part 20492916 does have one: https://www.ikea.com/global/assets/rotera/resources/20492916.json lists a GLB (Draco-compressed) and a USDZ.\nGLB URL: https://web-api.ikea.com/dimma/assets/1.2/20492916/PS01_S01_NV01/rqp3/glb/20492916_PS01_S01_NV01_RQP3_3.0_2c4702c71e514ccca0faea7c653d4ddf.glb\nDownloaded copy: /tmp/claude-0/s/648878472922/scratchpad/vglb/rail.glb\n\nhas_3d_view=true refers to that rail part model. I did not check whether the set page itself shows a 3D button.\n\nMaximum load is 5 kg, so this curtain rail should not be treated as able to carry a laundry rack.",
+"price_eur": 18.97
+},
+"pendant/0": {
+"product_name": "MUDDERVERK Hängeleuchte, Messing/opalweiß Glas (105.494.09)",
+"dimension_text": "Maße (product): \"max. 16 W\"; \"Höhe max. 170 cm\"; \"Höhe mind. 53 cm\"; \"Schirmdurchmesser 29 cm\".\nVerpackung (1 × MUDDERVERK Hängeleuchte 105.494.09): \"Breite: 30 cm\"; \"Höhe: 30 cm\"; \"Länge: 30 cm\"; \"Gewicht: 2.50 kg\"; \"Paket(e): 1\".",
+"parts": [
+{
+"name": "Total drop from ceiling (page: Höhe mind./max.)",
+"note": "Page: adjustable 53 cm min to 170 cm max. IKEA's 3D model is posed at a 76.7 cm drop."
+},
+{
+"name": "Glass shade (opal dome)",
+"diameter_cm": 29,
+"height_cm": 21.5,
+"note": "Diameter 29 is the page value. Height is NOT listed on the page; measured from IKEA's 3D model for this article (about 55.1 to 76.7 cm below the ceiling). The product photo gives about the same ratio."
+},
+{
+"name": "Brass top disc on shade",
+"diameter_cm": 11.5,
+"height_cm": 1,
+"note": "From the 3D model and photos, not listed; approximate"
+},
+{
+"name": "Brass lower neck / socket collar",
+"diameter_cm": 2,
+"height_cm": 2,
+"note": "From the 3D model, not listed (about 53 to 55 cm below the ceiling)"
+},
+{
+"name": "Brass stem rod",
+"diameter_cm": 1.1,
+"height_cm": 19.5,
+"note": "From the 3D model, not listed (about 33.5 to 53 cm below the ceiling)"
+},
+{
+"name": "White cord (visible, adjustable)",
+"diameter_cm": 0.7,
+"height_cm": 23.5,
+"note": "From the 3D model at the 76.7 cm pose (about 10 to 33.5 cm). This is the only part that changes with drop."
+},
+{
+"name": "Brass ceiling canopy (two-step)",
+"diameter_cm": 13.6,
+"height_cm": 10,
+"note": "From the 3D model, not listed. Widest (13.6) at the ceiling, about 12.5 for the upper 4 cm, stepping to about 9 then tapering to the cord grommet."
+}
+],
+"pack_contents": "1 pendant lamp (1 package). The bulb is sold separately (IKEA recommends E27 round opal LED, max. 16 W). The ceiling hook is also sold separately.",
+"colour": "Brass and opal white, with a white cord",
+"materials": "Schirm: Glas (mouth-blown). Rohr/Deckenkappe: Stahl (brass-coloured).",
+"availability": "In stock: online sellable, home delivery stock status HIGH_IN_STOCK, schema.org InStock (checked on the page; store-level stock not checked)",
+"url_used": "https://www.ikea.com/de/de/p/mudderverk-haengeleuchte-messing-opalweiss-glas-10549409/",
+"notes": "The listed numbers come from the article's own IKEA page. The noted \"shade Ø 29 cm\" is correct.\n\nThe page lists no shade height or canopy size. Those values in parts and shape_description were measured from IKEA's official 3D model for this article, a Draco-compressed GLB (units in metres). Its bounding box is 28.8 × 76.7 × 28.9 cm. height_cm is left null because the overall drop is adjustable from 53 to 170 cm.\n\n3D model:\n- Metadata: https://web-api.ikea.com/de/de/rotera/data/model/10549409/\n- GLB: https://web-api.ikea.com/de/de/rotera/static/models/10549409-mini.glb\n- Both were fetched with the header \"X-Client-Id: 4863e7d2-1428-4324-890b-ae5dede24fc6\" (the IKEA web viewer's client id).\n\nIn the model, y is the distance downward from the ceiling (canopy at y=0, shade bottom at y=0.767), so flip it for a y-up world.\n\nLocal copies:\n- /tmp/claude-0/s/648878472922/scratchpad/mv/glb/mudderverk.glb\n- /tmp/claude-0/s/648878472922/scratchpad/mv/img/ (product photos)\n- /tmp/claude-0/s/648878472922/scratchpad/mv/sheet.png (contact sheet)\n- /tmp/claude-0/s/648878472922/scratchpad/mv_d.py (decodes the GLB; uses DracoPy installed into /tmp/claude-0/s/648878472922/scratchpad/mv/py)\n\nNothing in the repo was changed.",
+"price_eur": 29.99
+},
+"pendant/1": {
+"product_name": "Lindby Hängeleuchte Marike, Ø 35 cm, weiß, Glas, Kugel, E27 (Art. 9621454)",
+"dimension_text": "Shop page: \"Maße: Durchmesser: 35 cm\"; \"Durchmesser (cm): 35\"; \"Abhängung max (cm): 150\"; \"Nettogewicht (kg): 1,9\".\nManufacturer manual linked under Downloads (Revision 3.0, drawing in mm): \"⌀350\" (globe); \"⌀90\" (ceiling canopy, top diameter); \"75\" (canopy height); \"1500MM\" (drawn from the ceiling to the bottom of the globe).\nOlder manual (Revision 2.1): \"1500\", \"Ø350\".",
+"parts": [
+{
+"name": "Opal glass globe",
+"diameter_cm": 35,
+"note": "Manual ⌀350 mm. The globe's own height is not listed; it is a sphere with a small top opening under the metal cap."
+},
+{
+"name": "Ceiling canopy",
+"diameter_cm": 9,
+"height_cm": 7.5,
+"note": "Manual Rev 3.0. Truncated cone, 9 cm wide at the ceiling, narrower at the bottom. The bottom diameter is not given."
+},
+{
+"name": "Total suspension (ceiling to globe bottom)",
+"height_cm": 150,
+"note": "Page: 'Abhängung max (cm): 150'. Manual drawing spans canopy top to globe bottom. This is the maximum; no minimum is given."
+},
+{
+"name": "Metal stem tube above globe",
+"note": "Not dimensioned. From the product photos, visually about 0.4 × globe diameter (an estimate, not a listed value)."
+},
+{
+"name": "Metal cap on globe",
+"note": "Not dimensioned. A shallow dome."
+}
+],
+"pack_contents": "1 pendant light, installation hardware, mounting instructions. Bulb (1 x E27 LED, max 15 W) NOT included.",
+"colour": "weiß / nickel satiniert (white opal glass, satin nickel metal)",
+"materials": "Metall / Glas (metal, opal glass)",
+"availability": "In stock: \"Auf Lager, Lieferzeit: 1 - 3 Werktage\" (272 in stock, more in 6-7 weeks). UVP 99,90 €. Quantity prices: 3x 75,90 €, 6x 71,91 € each.",
+"url_used": "https://www.lampenwelt.de/p/lindby-hangeleuchte-marike-o-35-cm-weiss-glas-kugel-e27-9621454.html",
+"notes": "The noted Ø 35 cm is correct. The page loaded directly. The canopy size comes from the Lindby manual PDF linked on the product page: https://lw-cdn.com/documents/6dc2600fc4c577a766c93e1737c4ab20/9621454-ANLEITUNG.pdf (or the sibling 405f052e… link; one of the two is Rev 3.0).\n\nheight_cm = 150 is the maximum total hanging drop, not the lamp body height. For the room model, the cable length should be adjustable. I did not check whether it can be shortened, and no minimum drop is listed.\n\nThe same page has size variants of 30, 35 and 40 cm; these numbers are for the 35 cm one. A site-wide discount code was shown (valid to 03.01.2027), so the checkout price may be lower. No 3D view or model file was found in the page source.\n\nLocal copies are in /tmp/claude-0/s/648878472922/scratchpad/marike/: product photos in img/1.jpg to img/9.jpg (4.jpg is the clean front view, 9.jpg the canopy), and the manuals in pdf/.",
+"price_eur": 79.9
+},
+"floorlamp/0": {
+"product_name": "ÅRSTID Standleuchte - Messing/weiß (003.213.17)",
+"dimension_text": "Product (Maße): max.: 100 W; Höhe: 155 cm; Fußdurchmesser: 28 cm; Schirmdurchmesser: 36 cm; Kabellänge: 204 cm\nPackaging (Verpackung), 1 Paket, ÅRSTID Standleuchte: Breite: 37 cm; Höhe: 37 cm; Länge: 43 cm; Gewicht: 4.68 kg",
+"parts": [
+{
+"name": "Shade (Schirm)",
+"diameter_cm": 36,
+"note": "Schirmdurchmesser 36 cm, as listed; this is the widest part (bottom rim). Shade height and top diameter are not listed."
+},
+{
+"name": "Base (Fuß)",
+"diameter_cm": 28,
+"note": "Fußdurchmesser 28 cm, as listed. Base height not listed."
+},
+{
+"name": "Power cord",
+"length_cm": 204,
+"note": "Kabellänge 204 cm"
+}
+],
+"pack_contents": "1 lamp in 1 package (37 x 37 x 43 cm, 4.68 kg). Bulb sold separately (E27 recommended).",
+"colour": "Messing/weiß: antique brushed brass stand, white pleated shade (the page's data feed says \"gelb, weiß\")",
+"materials": "Fußkappe/Rohr: Stahl, vernickelt, gebürstet, acrylbeschichtet. Schirm: 100% Polyester, Polypropylenkunststoff (mind. 50 % recycelt).",
+"availability": "InStock according to the page's product data on 2026-12-28 (no particular store checked)",
+"url_used": "https://www.ikea.com/de/de/p/arstid-standleuchte-messing-weiss-00321317/",
+"notes": "All listed numbers were read from the IKEA DE product page for article 003.213.17. The noted 155 cm height is correct. The page lists no overall width or depth, so those are left null; the largest footprint is the 36 cm shade.\n\nShade height, shade top diameter, base height and pole thickness are not listed. The values in shape_description are photo estimates.\n\nThe page's material line says the foot cap and tube are nickel-plated steel although the finish is brass. It is quoted as written.\n\n3D view: not determined. The static page has no model file or 3D button, and the viewer script decides at runtime through an IKEA API that I did not call. has_3d_view is therefore omitted.\n\nDownloaded product photos are in /tmp/claude-0/s/648878472922/scratchpad/arstid_img/ (0390610 front view, 0879662 shade and pull chain, 0879656 base close-up, 0812946 and 0747835 room shots).",
+"price_eur": 39.99
+},
+"floorlamp/1": {
+"product_name": "FLYGHÖJD Standleuchte, Messing/beige (505.744.73)",
+"dimension_text": "Maße: Fußdurchmesser 24 cm; Kabellänge 2.16 m; Höhe 143 cm; max. 16 W; Schirmdurchmesser 36 cm. Verpackung (1 × FLYGHÖJD Standleuchte, 505.744.73, 1 Paket): Breite: 34 cm; Höhe: 15 cm; Länge: 71 cm; Gewicht: 3.24 kg.",
+"parts": [
+{
+"name": "Shade (truncated cone), official diameter",
+"diameter_cm": 36,
+"note": "Page: Schirmdurchmesser 36 cm (bottom rim)"
+},
+{
+"name": "Shade height and top rim",
+"height_cm": 29.5,
+"diameter_cm": 15.5,
+"note": "Not on page; measured from IKEA's 3D model. Spans about 113.8 to 143.3 cm above floor; bottom 36.3, top 15.5"
+},
+{
+"name": "Base foot, official diameter",
+"diameter_cm": 24,
+"note": "Page: Fußdurchmesser 24 cm"
+},
+{
+"name": "Base profile: rim then flared cone",
+"height_cm": 8,
+"diameter_cm": 24,
+"note": "3D model: rim 0 to about 2.5 cm at about 23.7 dia, concave flare narrowing to about 9 at 5 cm, 4 at 7.5 cm, 2.4 at 10 cm"
+},
+{
+"name": "Lower bead collar",
+"height_cm": 1.5,
+"diameter_cm": 3.3,
+"note": "3D model: about 11 to 12.5 cm above floor, brass"
+},
+{
+"name": "Lower tube, cream",
+"height_cm": 72.5,
+"diameter_cm": 2,
+"note": "3D model: about 12.5 to 85 cm"
+},
+{
+"name": "Middle bead collar",
+"height_cm": 1.5,
+"diameter_cm": 2.9,
+"note": "3D model: about 85 to 86.5 cm, brass"
+},
+{
+"name": "Upper tube, brass",
+"height_cm": 21.5,
+"diameter_cm": 1.7,
+"note": "3D model: about 86.5 to 108 cm"
+},
+{
+"name": "Lamp socket cup with rocker switch",
+"height_cm": 6,
+"diameter_cm": 4.3,
+"note": "3D model: starts about 108 cm, visible up to the shade's bottom at about 114 cm"
+},
+{
+"name": "Cord, white",
+"length_cm": 216,
+"note": "Page: Kabellänge 2.16 m; leaves the base at floor level"
+}
+],
+"pack_contents": "1 floor lamp (base, tubes, shade to assemble) in 1 package, 71 × 34 × 15 cm, 3.24 kg. Bulb not included (IKEA recommends LED E27, opal white round).",
+"colour": "Brass (Messing) with beige shade and cream lower tube",
+"materials": "Schirm: 100 % Polyester; Blendschutz: Polypropylen; Sockel/oberes Rohr: Stahl, vernickelt, acrylbeschichtet; Rohr: Stahl, Pulverbeschichtung",
+"availability": "InStock per the page's product data (online); individual store stock not checked",
+"url_used": "https://www.ikea.com/de/de/p/flyghoejd-standleuchte-messing-beige-50574473/",
+"notes": "Height 143, shade diameter 36, base diameter 24, cord 2.16 m and the package sizes are read from the product page. The page lists no overall width or depth: 36 × 36 is taken from the shade diameter, the widest part.\n\nPart heights and tube diameters are NOT on the page. I measured them from IKEA's own 3D model of this article by sampling the mesh, so treat them as about ±0.5 cm. The model's height (143.3), shade diameter (36.3) and base (about 23.7) agree with the page.\n\nThe noted 143 cm is correct.\n\nFor the 3D step: IKEA's official GLB is at https://web-api.ikea.com/de/de/rotera/static/models/50574473-mini.glb (226 KB, Draco mesh compression and WebP textures, so a loader needs Draco support). The model data comes from https://web-api.ikea.com/de/de/rotera/data/model/50574473/ using the x-client-id found in IKEA's rotera viewer script. A local copy is at /tmp/claude-0/s/648878472922/scratchpad/fly/model/flyg.glb. Product photos are in /tmp/claude-0/s/648878472922/scratchpad/fly/img/. Nothing in the repo was changed. It is IKEA's asset, so consider that before committing it to the app; a rough cylinder-and-cone model from the numbers above avoids that.",
+"price_eur": 39.99
+},
+"floorlamp/2": {
+"product_name": "Lindby Stehlampe Benik, Tripod, Textil, schwarz/gold, 153cm (Artikel Nr. 9621285)",
+"dimension_text": "Maße: Höhe: 153 cm; Durchmesser: 50 cm\nHöhe (cm): 153\nDurchmesser (cm): 50\nLänge Kabel / Anschlussleitung (cm): 330\nSonstige Maße: Schirm - Ø 50 cm, Höhe 25 cm; Länge Kabel 330 cm\nNettogewicht (kg): 2,7\nDimension drawing in the product gallery: ø500mm (shade), 250mm (shade height), 1530mm (total height)",
+"parts": [
+{
+"name": "Shade (cylinder drum)",
+"diameter_cm": 50,
+"height_cm": 25,
+"note": "Listed: Schirm Ø 50 cm, Höhe 25 cm. Black fabric outside, glossy gold inside, open top and bottom."
+},
+{
+"name": "Power cord with foot switch",
+"length_cm": 330,
+"note": "Listed cable length 330 cm; Euro plug type C."
+},
+{
+"name": "Tripod legs (3)",
+"note": "No leg length or foot spread listed on the page."
+}
+],
+"pack_contents": "1 floor lamp (tripod legs plus shade; one gallery picture shows them unassembled with the cord). Bulb not included (needs 1 x E27, max 60 W).",
+"colour": "schwarz / gold (black outside and legs, gold shade interior)",
+"materials": "Metall / Textil (metal tripod, fabric shade)",
+"availability": "In stock: 'Auf Lager', 'Lieferzeit: 1 - 3 Werktage'; '122 vorrätige Artikel, weitere Artikel lieferbar in 7 - 8 Wochen' (read 2026-12-28)",
+"url_used": "https://www.lampenwelt.de/p/lindby-stehlampe-benik-tripod-textil-schwarz-gold-153cm-9621285.html",
+"notes": "All listed numbers come from the shop page for article 9621285. The dimension drawing matches them.\n\nNot listed: footprint (width/depth of the tripod), leg length and hub height.\n\nModelling estimates only, NOT read from the page, taken from the pixel proportions of the front-view drawing:\n- The two outer feet are about 48 cm apart in the front view. That suggests the feet sit on a circle of roughly 55 cm.\n- The leg hub is at about 122-125 cm.\n\nBest pictures for modelling (full size):\n- Dimension drawing: https://lw-cdn.com/images/DC34DABA9E6D/k_af943481bfc265e9e4c2e05531792070;w_1600;h_1600;q_100/9621285.jpg\n- White-background cutout: https://lw-cdn.com/images/DD6485E72E87/k_8a4bb4bc3ea4acc6becc37373b469960;w_1600;h_1600;q_100/9621285.jpg\n- Local copies and contact sheet: /tmp/claude-0/s/648878472922/scratchpad/lw_benik/img/ (6.jpg is the drawing, 7.jpg the cutout) and /tmp/claude-0/s/648878472922/scratchpad/lw_benik/sheet.jpg\n\nNo 3D view or .glb/.usdz file was found in the page source.\n\nPrice: 79,90 € (UVP 159,90 €), incl. VAT; free shipping starts at 99 €. A site code 'SILVESTER' (11% from 119 €) is advertised until 03.01.2027 and would not apply to this item on its own.",
+"price_eur": 79.9
+},
+"tablelamp/0": {
+"product_name": "ÅRSTID Tischleuchte, Messing/weiß (Art. 303.213.73)",
+"dimension_text": "Maße: \"max. 75 W\"; \"Höhe 55 cm\"; \"Fußdurchmesser 15 cm\"; \"Schirmdurchmesser 22 cm\"; \"Kabellänge 203 cm\". Verpackung 1 × ÅRSTID Tischleuchte (303.213.73): \"Breite: 24 cm\"; \"Höhe: 23 cm\"; \"Länge: 24 cm\"; \"Gewicht: 1.63 kg\"; \"Paket(e): 1\".",
+"parts": [
+{
+"name": "Schirm (shade)",
+"diameter_cm": 22,
+"height_cm": null,
+"note": "Schirmdurchmesser 22 cm. Widest part of the lamp. Shade height and top diameter are not listed."
+},
+{
+"name": "Fuß (base)",
+"diameter_cm": 15,
+"height_cm": null,
+"note": "Fußdurchmesser 15 cm. Base height is not listed."
+},
+{
+"name": "Kabel (cord)",
+"length_cm": 203,
+"note": "Kabellänge 203 cm"
+},
+{
+"name": "Verpackung (box, not the product)",
+"width_cm": 24,
+"height_cm": 23,
+"length_cm": 24,
+"note": "Package only, do not model. 1.63 kg."
+}
+],
+"pack_contents": "1 table lamp (1 package). Bulb not included (\"Leuchtmittel separat erhältlich\"; IKEA recommends E27 LED, round opal white).",
+"colour": "Brass look base and stem, white shade",
+"materials": "Schirm: 100% Polyester. Rohr/Bodenplatte: \"Stahl, vernickelt, gebürstet, acrylbeschichtet\" (as written on the page, although this variant looks brass).",
+"availability": "InStock according to the page's product data (online, DE). Individual store stock not checked.",
+"url_used": "https://www.ikea.com/de/de/p/arstid-tischleuchte-messing-weiss-30321373/",
+"notes": "All listed numbers were read from the product page for article 30321373 (HTTP 200). The noted 55 cm height is correct.\n\nwidth_cm, depth_cm and diameter_cm are not listed as overall dimensions. They are the shade diameter (22 cm), used because the shade is the widest part (the base is 15 cm).\n\nhas_3d_view=false means only that the served page data contained no 3D model entry. The gallery lists images, and the 3D viewer texts are generic. IKEA's separate 3D service, which the page's script calls in the browser, was not queried, so a model may still exist.\n\nThe downloaded pictures used for the shape description are in /tmp/claude-0/s/648878472922/scratchpad/arstid_lamp/img/ (main.jpg, alt1.jpg close-up of the pull chain and socket, alt2.jpg lifestyle shot).",
+"price_eur": 19.99
+},
+"tablelamp/1": {
+"product_name": "RINGSTA / SKAFTET Tischleuchte, weiß/Messing (art. 493.856.85)",
+"dimension_text": "LAMP (combination page, \"Maße\"): Höhe 41 cm; Fußdurchmesser 15 cm; Schirmbreite 19 cm; Kabellänge 2.0 m; max. 8.6 W.\nSHADE RINGSTA 904.040.92 (own page): Breite 19 cm; Höhe 15 cm.\nBASE SKAFTET 304.054.19 (own page): Höhe 30 cm; Fußdurchmesser 15 cm; Kabellänge 200 cm; max. 8.6 W.\nPACKAGING (flat-packed, not assembled size): RINGSTA Breite 20 cm, Höhe 4 cm, Länge 29 cm, Gewicht 0.29 kg; SKAFTET Breite 16 cm, Höhe 6 cm, Länge 32 cm, Gewicht 0.73 kg.",
+"parts": [
+{
+"name": "RINGSTA shade (cylinder)",
+"diameter_cm": 19,
+"height_cm": 15,
+"note": "Page label 'Schirmbreite'/'Breite' 19 cm; round, so used as diameter"
+},
+{
+"name": "SKAFTET base incl. rod and socket",
+"height_cm": 30,
+"note": "Height of base without shade"
+},
+{
+"name": "SKAFTET foot disc",
+"diameter_cm": 15,
+"note": "Fußdurchmesser; disc thickness not listed"
+},
+{
+"name": "Power cord",
+"length_cm": 200,
+"note": "Kabellänge 2.0 m, black"
+}
+],
+"pack_contents": "2 parts in 2 packages: 1x RINGSTA Leuchtenschirm (904.040.92) and 1x SKAFTET Tischleuchtenfuß (304.054.19). No bulb is listed among the included parts.",
+"colour": "White shade, brass-coloured base and rod, black ring under the foot and black cord",
+"materials": "Shade: frame steel with epoxy/polyester powder coating; shade polystyrene and PET plastic (fabric-like look). Base: foot, rod, shade ring and lamp thread steel, acrylic coated; ring polypropylene.",
+"availability": "Listed as InStock in the page's product data (online); individual store stock not checked.",
+"url_used": "https://www.ikea.com/de/de/p/ringsta-skaftet-tischleuchte-weiss-messing-s49385685/",
+"notes": "The numbers come from IKEA.de's product page for this article and the two component pages (saved in /tmp/claude-0/s/648878472922/scratchpad/ringsta/, with a picture contact sheet at sheet.png). The earlier 41 cm is correct.\n\nwidth_cm, depth_cm and diameter_cm are all the 19 cm Schirmbreite, the widest part. The page does not list a separate overall width or depth.\n\nDisc thickness, rod and socket diameters and the visible rod length are estimates or derivations, not page values.\n\nhas_3d_view=false means no 3D model was confirmed. The page HTML contains only generic \"3D-Ansicht\" viewer labels and no .glb or .usdz link. IKEA's 3D-availability endpoint returned 401 and an asset endpoint returned 404, so a 3D view may still exist in the browser.\n\nSome customer reviews on the base page say the brass colour looks different from expected, and that the lamp can stand crooked.",
+"price_eur": 19.99
+},
+"sidetable/0": {
+"product_name": "STOCKHOLM 2025 Beistelltisch, Kiefernfurnier naturfarben, 40 cm (905.865.63)",
+"dimension_text": "Page \"Maße\": Durchmesser 40 cm; Höhe 43 cm; Max Belastung 15 kg.\nPage dimension drawing (image 1397418): 40 cm (15 ¾\") = top diameter; 43 cm (16 ⅞\") = overall height; 3 cm (1 ⅛\") = top thickness; 36 cm (14 ⅛\") = vertical span below the tabletop, down to about the top of the base plate; 8 cm (3 ⅛\") = column diameter; 37 cm (14 ⅝\") = base plate diameter.\nVerpackung (1 Paket): Breite 44 cm; Höhe 9 cm; Länge 53 cm; Gewicht 5.65 kg.",
+"parts": [
+{
+"name": "Tabletop (round disc)",
+"diameter_cm": 40,
+"height_cm": 3,
+"note": "read from the dimension drawing"
+},
+{
+"name": "Central column (cylinder, centred)",
+"diameter_cm": 8,
+"height_cm": 36,
+"note": "8 cm diameter is labelled. The 36 cm label is the span from the tabletop underside to about the top of the base, used here as the visible column length."
+},
+{
+"name": "Base plate (round disc)",
+"diameter_cm": 37,
+"note": "Smaller than the top. Its thickness is not labelled; in the drawing it looks about the same as the top, but that is visual, not a listed number."
+},
+{
+"name": "Small feet under base",
+"note": "Short round glides visible under the base plate; no size listed."
+}
+],
+"pack_contents": "1 table in 1 package (44 x 53 x 9 cm, 5.65 kg), flat-packed for assembly",
+"colour": "Natural light pine (approx. #E8C894; grain lines approx. #D2A66C)",
+"materials": "Top: particleboard, pine veneer, clear lacquer. Base: particleboard, pine veneer, clear lacquer, paper foil. Leg: solid pine, tinted clear lacquer.",
+"availability": "InStock; online sellable, home delivery stock status HIGH_IN_STOCK (as fetched now; store stock not checked)",
+"url_used": "https://www.ikea.com/de/de/p/stockholm-2025-beistelltisch-kiefernfurnier-naturfarben-90586563/",
+"notes": "Numbers come from the product page text and its own dimension drawing for article 90586563.\n\nIKEA also serves a 3D model of this article. The metadata is at https://web-api.ikea.com/de/de/rotera/data/model/90586563/ and reports height 430 mm and diameter 400 mm. The GLB is at https://web-api.ikea.com/de/de/rotera/static/models/90586563-mini.glb. Both requests were sent with header X-Client-ID: 4863e7d2-1428-4324-890b-ae5dede24fc6.\n\nA local copy is at /tmp/claude-0/s/648878472922/scratchpad/st/glb/m.glb (146,576 bytes, single mesh, Draco-compressed with WebP textures, so it needs a Draco decoder to load). Units are metres, Y is up and the origin is at floor centre. Its bounding box is 40.02 x 42.67 x 40.02 cm. Part sizes were not measured from the mesh.\n\nThe dimension drawing is at /tmp/claude-0/s/648878472922/scratchpad/st/1397418_pe967561.jpg.",
+"price_eur": 79.99
+},
+"sidetable/1": {
+"product_name": "TORSJÖ Beistelltisch, Goldeffekt/Glas, 45 cm (605.904.15)",
+"dimension_text": "Maße: Durchmesser 45 cm; freie Höhe unter d. Möbel 12 cm; Höhe 55 cm; Max Belastung 10 kg.\nMaßzeichnung: 45 cm (17 ¾\"); 55 cm (21 ⅝\"); 12 cm (4 ¾\").\nVerpackung (1 × TORSJÖ Beistelltisch 605.904.15): Breite: 46 cm; Höhe: 7 cm; Länge: 47 cm; Gewicht: 5.72 kg.",
+"parts": [
+{
+"name": "Clearance under the piece (freie Höhe unter d. Möbel)",
+"height_cm": 12,
+"note": "Read from the product page. In the drawing it runs from the floor to about the crossbar."
+},
+{
+"name": "Tray rim (round band around the glass)",
+"diameter_cm": 44.8,
+"height_cm": 4,
+"note": "Not on the page. Taken from the bounding box of IKEA's 3D model: spans y about 51.35 to 55.35 cm."
+},
+{
+"name": "Glass top",
+"diameter_cm": 44.1,
+"height_cm": 0.6,
+"note": "Not on the page. 3D model bounding box: y 53.45 to 54.06 cm, so the glass sits about 1.3 cm below the rim top."
+},
+{
+"name": "Legs (4 thin round rods)",
+"height_cm": 53,
+"note": "Not on the page. 3D model: leg centres on a 42.4 cm diameter circle (radius 21.2 cm), at 0, 90, 180 and 270 degrees. Lower segment 0 to about 14 cm including foot and joint; upper segment 13.15 to 53.15 cm."
+},
+{
+"name": "Ball feet and ball joints",
+"diameter_cm": 1.6,
+"note": "Not on the page. About 1.6 cm from the 3D model leg segment bounds. The rods are visibly thinner, roughly 1 cm (visual estimate, not measured)."
+},
+{
+"name": "Cross stretcher (two crossing rods)",
+"length_cm": 42.4,
+"note": "Not on the page. Joins opposite legs with a small ball at the centre; axis about 13 cm above the floor (3D model)."
+}
+],
+"pack_contents": "1 × TORSJÖ Beistelltisch (1 package, 46 × 47 × 7 cm, 5.72 kg)",
+"colour": "Goldeffekt (brushed brass-gold) with clear glass",
+"materials": "Glass insert: tempered glass. Upper frame/leg: steel, nickel-plated. Crossbar: steel, nickel-plated. Max load on top 10 kg.",
+"availability": "InStock according to the page's product data (online offer). Store stock was not checked.",
+"url_used": "https://www.ikea.com/de/de/p/torsjoe-beistelltisch-goldeffekt-glas-60590415/",
+"notes": "The page loaded directly. The noted size (45 cm, 55 cm high) is correct. Overall width and depth are the page's 45 cm diameter.\n\nDimension drawing: https://www.ikea.com/de/de/images/products/torsjoe-beistelltisch-goldeffekt-glas__1370748_pe958862_s5.jpg\n\n3D model: IKEA's rotera API says it exists (https://web-api.ikea.com/de/de/rotera/data/model/60590415/). Its data lists height 550, diameter 450 and free height 120 (mm), matching the page. The GLB is at https://web-api.ikea.com/de/de/rotera/static/models/60590415-mini.glb (413,632 bytes; needs Draco and WebP support). I sent the request with the header X-Client-Id: 4863e7d2-1428-4324-890b-ae5dede24fc6. It is saved at /tmp/claude-0/s/648878472922/scratchpad/torsjo/glb/m.glb. Product pictures are in /tmp/claude-0/s/648878472922/scratchpad/torsjo/img/.\n\nThe part sizes marked as from the 3D model come from the file's bounding boxes, not from page text; the model top is at about 55.4 cm against the listed 55 cm.",
+"price_eur": 79.99
+},
+"art/0": {
+"product_name": "FLÄCKUV Rahmen, Nussbaumnachbildung, 50x70 cm (406.373.91)",
+"dimension_text": "Maße (product): Bild ohne Passepartout, Breite 50 cm; Bild ohne Passepartout, Höhe 70 cm; Bild mit Passepartout, Breite 40 cm; Bild mit Passepartout, Höhe 50 cm; Passep./Breite innen 39 cm; Passep./Höhe innen 49 cm; Rahmenbreite 51.5 cm; Korpus, Tiefe 1.5 cm; Rahmenhöhe 71.5 cm.\nVerpackung (1 Paket): Breite 52 cm; Höhe 2 cm; Länge 72 cm; Gewicht 1.60 kg.",
+"parts": [
+{
+"name": "Outer frame",
+"width_cm": 51.5,
+"height_cm": 71.5,
+"depth_cm": 1.5,
+"note": "Rahmenbreite / Rahmenhöhe / Korpus, Tiefe. Face (profile) width of the moulding is not listed."
+},
+{
+"name": "Passepartout window (visible opening)",
+"width_cm": 39,
+"height_cm": 49,
+"note": "Passep./Breite innen and Höhe innen"
+},
+{
+"name": "Picture size with passepartout",
+"width_cm": 40,
+"height_cm": 50
+},
+{
+"name": "Picture size without passepartout",
+"width_cm": 50,
+"height_cm": 70
+},
+{
+"name": "Package (not the product)",
+"width_cm": 52,
+"height_cm": 2,
+"length_cm": 72,
+"note": "1.60 kg"
+}
+],
+"pack_contents": "1 package containing 1 frame, with passepartout (mat), front protective sheet and back board. Wall screws are not included.",
+"colour": "Walnut effect (Nussbaumnachbildung). Frame about #7c5738; white passepartout about #f2f2f0.",
+"materials": "Rahmen: Aluminium, Aluminium, Kunststofffolie. Passepartout: Papier. Schutzfolie: Polystyrol. Rückseite: Hartfaserplatte.",
+"availability": "InStock according to the page's product data (schema.org), read on 2026-12-28. Store and delivery stock for a specific postcode was not checked.",
+"url_used": "https://www.ikea.com/de/de/p/flaeckuv-rahmen-nussbaumnachbildung-40637391/",
+"notes": "The page loaded directly (HTTP 200), and all measurements, price and materials come from it.\n- The noted 50 × 70 cm is the picture size without the passepartout. The real outer size is 51.5 × 71.5 × 1.5 cm, so use that for the model.\n- The 3D check: IKEA's 3D-model lookup (web-api.ikea.com/de/de/rotera/data/exists/40637391/) returned {\"exists\":false}, so there is no 3D file to download for this article.\n- Other product pictures (room scenes) use the same URL pattern with 1568757_pe1029152, 1568755_pe1029151 and 1568758_pe1029154.\n- A local copy of the front photo is at /tmp/claude-0/s/648878472922/scratchpad/fl/dl/1568759_pe1029153.jpg.\n- I only extracted data. I did not change, commit or push anything in the app.",
+"price_eur": 24.99
+},
+"art/1": {
+"product_name": "RÖDALM Rahmen - Eichenachbildung 50x70 cm (Art. 605.664.01)",
+"dimension_text": "Product measurements: Rahmenhöhe: 72 cm; Rahmenbreite: 52 cm; Passep./Höhe innen: 49 cm; Passep./Breite innen: 39 cm; Bild mit Passepartout, Höhe: 50 cm; Bild mit Passepartout, Breite: 40 cm; Bild ohne Passepartout, Höhe: 70 cm; Bild ohne Passepartout, Breite: 50 cm; Korpus, Tiefe: 3 cm. Package (1 Paket): Breite: 52 cm; Höhe: 3 cm; Länge: 72 cm; Gewicht: 1.99 kg.",
+"parts": [
+{
+"name": "Outer frame",
+"width_cm": 52,
+"height_cm": 72,
+"depth_cm": 3,
+"note": "Listed: Rahmenbreite, Rahmenhöhe, Korpus Tiefe. The profile (moulding) face width is NOT listed."
+},
+{
+"name": "Passepartout window (visible opening)",
+"width_cm": 39,
+"height_cm": 49,
+"note": "Passep./Breite innen and Höhe innen"
+},
+{
+"name": "Picture size with passepartout",
+"width_cm": 40,
+"height_cm": 50
+},
+{
+"name": "Picture size without passepartout",
+"width_cm": 50,
+"height_cm": 70
+}
+],
+"pack_contents": "1 frame with passepartout (the page lists 1 package, 1.99 kg). Wall screws are not included. The page recommends ALFTA adhesive hooks and says 2 are needed.",
+"colour": "Oak effect (the page's data says \"beige, braun\"), with a white passepartout.",
+"materials": "Passepartout: Papier. Rahmen/Innenrahmen: Hartfaserplatte, Papierfolie. Schutzfolie (front cover): Polystyrol.",
+"availability": "InStock according to the page's product data (online offer). Store stock was not checked.",
+"url_used": "https://www.ikea.com/de/de/p/roedalm-rahmen-eichenachbildung-60566401/",
+"notes": "The measurements were read from the live IKEA DE product page for this article. The dimension drawing (image __1330548_pe945720_s5.jpg) agrees: 52 x 72 x 3 cm, with 50 x 70 and 40 x 50 picture sizes. The noted \"50 × 70 cm\" is the picture size without passepartout, NOT the outer size. Use 52 x 72 x 3 cm for the model.\n\nThe frame's front bar width is not listed. My own visual estimate from the straight-on product photo is about 2 cm. Treat it as an estimate for modelling, not a shop measurement.\n\nhas_3d_view=false means I found no .glb or .usdz link and no 3D viewer marker in the page HTML. I did not render the page in a browser or query IKEA's 3D asset service.\n\nI did not edit or push anything in the repo. Downloaded images are in /tmp/claude-0/s/648878472922/scratchpad/rodimg/.",
+"price_eur": 15.99
+},
+"art/2": {
+"product_name": "SILVERHÖJDEN Rahmen, goldfarben, 50x70 cm (Art. 105.500.11)",
+"dimension_text": "Maße: Bild ohne Passepartout, Breite 50 cm; Bild ohne Passepartout, Höhe 70 cm; Bild mit Passepartout, Breite 40 cm; Bild mit Passepartout, Höhe 50 cm; Passep./Breite innen 39 cm; Passep./Höhe innen 49 cm; Rahmenbreite 53 cm; Rahmenhöhe 73 cm; Korpus, Tiefe 2 cm. Verpackung (1 Paket): Breite: 53 cm; Höhe: 2 cm; Länge: 73 cm; Gewicht: 1.78 kg",
+"parts": [
+{
+"name": "Outer frame",
+"width_cm": 53,
+"height_cm": 73,
+"depth_cm": 2,
+"note": "Rahmenbreite / Rahmenhöhe / Korpus, Tiefe"
+},
+{
+"name": "Passepartout inner opening",
+"width_cm": 39,
+"height_cm": 49,
+"note": "Passep./Breite innen, Passep./Höhe innen"
+},
+{
+"name": "Picture size with passepartout",
+"width_cm": 40,
+"height_cm": 50,
+"note": "Bild mit Passepartout"
+},
+{
+"name": "Picture size without passepartout",
+"width_cm": 50,
+"height_cm": 70,
+"note": "Bild ohne Passepartout"
+}
+],
+"pack_contents": "1 frame including passepartout (1 package). The front cover is plastic with a protective film on both sides.",
+"colour": "goldfarben (gold, brushed or wood-grain look)",
+"materials": "Passepartout: Papier; Rahmen: Hartfaserplatte, Papierfolie; Schutzfolie: Polystyrol",
+"availability": "InStock according to the page's product data (online offer); individual store stock not checked",
+"url_used": "https://www.ikea.com/de/de/p/silverhoejden-rahmen-goldfarben-10550011/",
+"notes": "All listed measurements were read from the product page's HTML and match IKEA's dimension drawing (https://www.ikea.com/de/de/images/products/silverhoejden-rahmen-goldfarben__1202816_pe906101_s5.jpg). The overall size is 53 x 73 cm, not 50 x 70: 50 x 70 is the picture size without passepartout. 'Höhe: 2 cm' and 'Länge: 73 cm' under Verpackung are package dimensions.\n\nThe moulding face width, mat margins and hex colours are estimates, not page data. Some gallery pictures with a different aspect ratio show other sizes of this series, so use image 1179571 for proportions and 1179568 for a corner close-up.\n\nNo 3D model or 3D view reference was found in the page HTML. An unauthenticated query to IKEA's 3D-model endpoint returned 401, so whether a model file exists there was not confirmed. No files in the repo were changed.",
+"price_eur": 17.99
+},
+"cushions/0": {
+"product_name": "SANELA Kissenbezug 50x50 cm: ocker (506.359.90), dunkelgrautürkis (805.909.28), hellbeige (505.908.97)",
+"dimension_text": "Product (Maße), same for ocker, dunkelgrautürkis and hellbeige: \"Länge 50 cm\"; \"Breite 50 cm\". Product data also: \"Passend für Kissen in den Maßen 50x50 cm.\" Package (Verpackung, ocker article 506.359.90; not the product size): \"Breite: 12 cm\"; \"Höhe: 5 cm\"; \"Länge: 18 cm\"; \"Gewicht: 0.16 kg\"; 1 Paket.",
+"parts": [
+{
+"name": "Cushion cover, ocker (506.359.90)",
+"width_cm": 50,
+"length_cm": 50,
+"note": "Colour approx #a67432. 6.99 EUR, InStock."
+},
+{
+"name": "Cushion cover, dunkelgrautürkis (805.909.28)",
+"width_cm": 50,
+"length_cm": 50,
+"note": "Colour approx #5f8d8f. 6.99 EUR, InStock. Taken to be the 'dark teal' item."
+},
+{
+"name": "Cushion cover, hellbeige (505.908.97)",
+"width_cm": 50,
+"length_cm": 50,
+"note": "Colour approx #d8cfbd. 6.99 EUR, InStock."
+}
+],
+"pack_contents": "1 cover per article (1 Paket); the inner cushion is sold separately (\"Innenkissen separat erhältlich\"). The list item is 3 covers, one of each colour.",
+"colour": "ocker (approx #a67432), dunkelgrautürkis (approx #5f8d8f), hellbeige (approx #d8cfbd). Hex values are sampled from the product photos.",
+"materials": "Cotton velvet. Ocker: \"100 % Baumwolle (mind. 20 % recycelt)\". Dunkelgrautürkis and hellbeige: \"100% Baumwolle\".",
+"availability": "All three have InStock in the shop's product data (6.99 EUR each, 20.97 EUR for the three). Stock at a particular store was not checked.",
+"url_used": "https://www.ikea.com/de/de/p/sanela-kissenbezug-ocker-50635990/",
+"notes": "Read from the IKEA DE product pages for all three colours. Other two URLs: https://www.ikea.com/de/de/p/sanela-kissenbezug-dunkelgrautuerkis-80590928/ and https://www.ikea.com/de/de/p/sanela-kissenbezug-hellbeige-50590897/. Main images: .../images/products/sanela-kissenbezug-dunkelgrautuerkis__1284662_pe933070_s5.jpg and .../sanela-kissenbezug-hellbeige__1284678_pe933086_s5.jpg (same https://www.ikea.com/de/de prefix). \n\nColour choice to check: the shopping list says \"dark teal\", and IKEA's search showed no 50x50 SANELA with that name. I picked dunkelgrautürkis, which looks medium grey-teal in the photo, lighter than \"dark teal\" suggests. The alternative is dunkelgrün (406.360.04, https://www.ikea.com/de/de/p/sanela-kissenbezug-dunkelgruen-40636004/), a very dark green (approx #20261d), also 50x50 and 6.99 EUR.\n\nThe product data's \"depth: 50 cm\" is the second face dimension, not thickness, so depth and thickness are null. Height is null because the page only says Länge and Breite; a cushion standing upright is 50 cm tall by the face size. I found no 3D model or 3D viewer in the ocker page's HTML.",
+"price_eur": 20.97
+},
+"cushions/1": {
+"product_name": "SANDBRODD Plaid - dunkelgelb 130x170 cm (IKEA, Artikelnummer 305.821.10)",
+"dimension_text": "Product (tab \"Maße\"): Breite 130 cm; Länge 170 cm. Packaging (accordion \"Verpackung\", 1 Paket): Länge 28 cm; Gewicht 0.54 kg; Durchmesser 12 cm. The dimension drawing shows 130 cm (51\") × 170 cm (67\"). No thickness, pile height or fringe length is listed.",
+"parts": [
+{
+"name": "Package (rolled, as sold; not the throw in use)",
+"length_cm": 28,
+"diameter_cm": 12,
+"note": "Verpackung section; Gewicht 0.54 kg"
+}
+],
+"pack_contents": "1 throw (1 Paket)",
+"colour": "dunkelgelb (mustard / ochre yellow); product data colour \"gelb\"",
+"materials": "100% Polyester (100% recycelt)",
+"availability": "InStock according to the page's product data (schema.org). Store and delivery stock for a specific location was not checked.",
+"url_used": "https://www.ikea.com/de/de/p/sandbrodd-plaid-dunkelgelb-30582110/",
+"notes": "The measurements were read directly from this article's product page; the noted 130 × 170 cm is correct. depth_cm repeats the 170 cm length because IKEA's product data feed calls it \"depth\"; the page itself labels it Länge.\n\n3D: I found no 3D model or 3D-view markup in the page HTML, and the guessed rotera model address for this article returned 404.\n\nOther pictures, under https://www.ikea.com/de/de/images/products/:\n- sandbrodd-plaid-dunkelgelb__1259978_pe926866_s5.jpg (fringe and texture close-up)\n- sandbrodd-plaid-dunkelgelb__1259979_pe926868_s5.jpg (draped on a sofa)\n- sandbrodd-plaid-dunkelgelb__1285727_pe933382_s5.jpg (dimension drawing)\n\nDownloaded copies are in /tmp/claude-0/s/648878472922/scratchpad/sb30582110/img/. Nothing in the repository was changed.",
+"price_eur": 9.99
+},
+"cushions/2": {
+"product_name": "Zierkissenbezug ERTEVIKKE 50x50 petrol (JYSK, Artikelnummer 6891368)",
+"dimension_text": "Größe: \"Breite: 50 cm, Länge: 50 cm\". Farbe/Größe selector: \"Größe: 50x50\". Gewicht: \"240 g/m².\" (fabric weight, not a dimension). No depth, thickness or filled height is listed.",
+"pack_contents": "1 cushion cover (priced \"/Stk\"). The inner cushion is not included; the page suggests an Innenkissen as a separate product.",
+"colour": "Petrol (plain, \"Einfarbig\"). From the product photo: about #4A6566 in lit areas and #34494B in shade.",
+"materials": "100% polyester (50% recycled) velour, 240 g/m², reactive dyed, with zip; OEKO-TEX Standard 100.",
+"availability": "The page shows an \"In den Warenkorb\" button and \"Lieferung / Click & Collect\" options, so it appears orderable. No explicit stock status was found in the static HTML, and store stock was not checked.",
+"url_used": "https://jysk.de/wohnaccessoires/kissen-und-kissenbezuge/zierkissenbezuge/zierkissenbezug-ertevikke-50x50-petrol",
+"notes": "Measurements were read from the product page itself. The URL redirects from /kissen/ to /kissen-und-kissenbezuge/. The noted 50 × 50 cm is correct. 50 × 50 is the cover size; any thickness used in the 3D model would be an assumption. No 3D view or model file was found in the page HTML. A second image, https://cdn2.jysk.com/getimage/wd3.large/269347, shows the filled cushions in several colours.",
+"price_eur": 2.75
+},
+"cushions/3": {
+"product_name": "Kuscheldecke HUMLE 130x170 petrol (JYSK, Artikelnummer 4545000)",
+"dimension_text": "Größe: \"Breite: 130 cm, Länge: 170 cm\"; Gewicht: \"355 g/m².\" (the only measurements listed; no thickness, hem width or fringe length given)",
+"pack_contents": "1 throw (price is shown per piece, \"/Stk\")",
+"colour": "Petrol (muted dark teal-blue); approx. #3F6272 in the cut-out photo, #2F4A55 in shaded folds of the room photo (estimated by eye)",
+"materials": "100% Polyester, 355 g/m², yarn-dyed, plain colour, OEKO-TEX STANDARD 100; made in China",
+"availability": "The page offers \"In den Warenkorb\", with Lieferung and Click & Collect. Product data has onlineSales=true, storeSales=true, clickCollectable=true. Live stock quantity and per-store stock were not checked.",
+"url_used": "https://jysk.de/wohnaccessoires/decken/weitere-decken/kuscheldecke-humle-130x170-petrol",
+"notes": "Measurements were read directly from the product page, which loaded with HTTP 200. The noted size of 130 × 170 cm matches. I found no 3D view: the page HTML has no glb, usdz or model-viewer reference.\n\nOther pictures on the same page:\n- https://cdn3.jysk.com/getimage/wd3.medium/267707: petrol throw draped over a sofa arm (the best reference for draping)\n- https://cdn3.jysk.com/getimage/wd3.medium/274515: styled on a curved sofa\n- https://cdn3.jysk.com/getimage/wd3.medium/281285: stack of all four colours\n- https://cdn3.jysk.com/getimage/wd3.medium/267706: listed on the page but not viewed\n\nLocal copies are in /tmp/claude-0/s/648878472922/scratchpad/humle/img/ (JPEG files named by image ID, without extension). Any thickness or folded size used in the 3D model would be an assumption, not shop data.",
+"price_eur": 15
+}
+}

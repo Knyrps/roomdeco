@@ -2,32 +2,54 @@
  "rack": {
   "title": "Ceiling drying rack",
   "status": "new",
-  "text": "Replaces the winged floor rack. It hoists up under the ceiling over the clear floor between the TV wall and the coffee table, so nothing stands beneath it: you lower it to hip height to hang and take down laundry, then pull it back up. The 150 cm length takes a normal wash load; the 100 cm one only a small load.",
+  "text": "Replaces the winged floor rack. It hoists up under the ceiling over the clear floor between the TV wall and the coffee table, so nothing stands beneath it: you lower it to hip height to hang and take down laundry, then pull it back up. The 150 cm length has 13.5 m of line for a normal wash load; the 100 cm one has 9 m, a small load.",
   "size": "71 × 157 cm frame, 12 cm below the 279 cm ceiling",
   "options": [
    {
     "name": "Hangbird komplett 70 × 150, natural oiled",
     "shop": "hangbird.net",
-    "price": 230,
+    "price": 210,
     "size": "71 × 157 cm, max 20 kg",
-    "note": "listed at 210–230 € depending on options; shipping shown in the cart; about 13.5 m of line if it has the 9 lines of the shorter model (not confirmed)",
-    "url": "https://hangbird.net/shop/"
+    "note": "natural oiled, with the 2-fold pulley (4-fold +10 €); 9 lines of 1.5 m = 13.5 m; shipping extra",
+    "url": "https://hangbird.net/produkt/hangbird-70-150/",
+    "exact": "frame 71 × 157 cm, 3.3 cm thick",
+    "dims": {
+     "w": 71,
+     "h": 3.3,
+     "l": 157,
+     "t": 3.3
+    }
    },
    {
     "name": "Hangbird komplett 80 × 150, natural oiled",
     "shop": "hangbird.net",
-    "price": 240,
+    "price": 220,
     "size": "84 × 157 cm, max 20 kg",
-    "note": "listed at 220–240 €; widest version, reaches 13 cm further into the room",
-    "url": "https://hangbird.net/shop/"
+    "note": "natural oiled, 2-fold pulley; 11 lines of 1.5 m = 16.5 m; shipping extra",
+    "url": "https://hangbird.net/produkt/hangbird-80-150/",
+    "exact": "frame 84 × 157 cm, 3.3 cm thick",
+    "dims": {
+     "w": 84,
+     "h": 3.3,
+     "l": 157,
+     "t": 3.3
+    }
    },
    {
     "name": "Hangbird komplett 70 × 100, natural oiled",
     "shop": "hangbird.net",
-    "price": 210,
+    "price": 190,
     "size": "71 × 107 cm, 9 lines of 1 m, max 20 kg",
-    "note": "listed at 190–210 €; 9 m of line, which the maker calls enough for a small machine load",
-    "url": "https://hangbird.net/produkt/hangbird-70-100/"
+    "note": "natural oiled, 2-fold pulley; 9 lines of 1 m = 9 m, a small machine load; shipping extra",
+    "url": "https://hangbird.net/produkt/hangbird-70-100/",
+    "exact": "frame 71 × 107 cm, 3.3 cm thick",
+    "dims": {
+     "w": 71,
+     "d": 107,
+     "h": 3.3,
+     "l": 107,
+     "t": 3.3
+    }
    }
   ]
  },
@@ -119,7 +141,13 @@
     "price": 375,
     "url": "https://www.ikea.com/de/de/p/pax-forsand-schrankkombination-weiss-weiss-s69502768/",
     "size": "150 × 60 × 236 cm",
-    "note": "2 frames, 3 doors, soft-close hinges, 1 rail, 5 shelves"
+    "note": "2 frames, 3 doors, soft-close hinges, 1 rail, 5 shelves",
+    "exact": "150 wide × 60 deep × 236.4 high (cm)",
+    "dims": {
+     "w": 150,
+     "d": 60,
+     "h": 236.4
+    }
    },
    {
     "name": "PAX / FORSAND wardrobe, white",
@@ -127,7 +155,13 @@
     "price": 385,
     "url": "https://www.ikea.com/de/de/p/pax-forsand-kleiderschrank-weiss-weiss-s09503172/",
     "size": "150 × 60 × 236 cm",
-    "note": "2 rails, 4 shelves"
+    "note": "2 rails, 4 shelves",
+    "exact": "150 wide × 60 deep × 236.4 high (cm)",
+    "dims": {
+     "w": 150,
+     "d": 60,
+     "h": 236.4
+    }
    },
    {
     "name": "PAX / TONSTAD, white / ivory",
@@ -135,7 +169,13 @@
     "price": 565,
     "url": "https://www.ikea.com/de/de/p/pax-tonstad-schrankkombination-weiss-elfenbeinweiss-s19549023/",
     "size": "150 × 60 × 236 cm",
-    "note": "cream doors, the best colour match"
+    "note": "cream doors, the best colour match",
+    "exact": "150 wide × 60 deep × 236.4 high (cm)",
+    "dims": {
+     "w": 150,
+     "d": 60,
+     "h": 236.4
+    }
    },
    {
     "name": "RABERG wardrobe with sliding doors, white",
@@ -143,7 +183,13 @@
     "price": 300,
     "url": "https://jysk.de/aufbewahrung/kleiderschranke/kleiderschrank-raberg-150x200-weiss",
     "size": "150 × 64 × 200 cm",
-    "note": "sliding doors need no room to open; lower and 6 cm deeper than PAX"
+    "note": "sliding doors need no room to open; lower and 6 cm deeper than PAX",
+    "exact": "150 wide × 64 deep × 200 high (cm)",
+    "dims": {
+     "w": 150,
+     "d": 64,
+     "h": 200
+    }
    }
   ]
  },
@@ -160,7 +206,13 @@
     "url": "https://www.ikea.com/de/de/p/kallax-regal-braun-nussbaumnachbildung-20653320/",
     "size": "76.5 × 39 × 76.5 cm",
     "note": "the walnut tone of the plan",
-    "qty": 2
+    "qty": 2,
+    "exact": "76.5 wide × 39 deep × 76.5 high (cm)",
+    "dims": {
+     "w": 76.5,
+     "d": 39,
+     "h": 76.5
+    }
    },
    {
     "name": "KALLAX 77 × 77, black-brown",
@@ -168,7 +220,13 @@
     "price": 29.99,
     "url": "https://www.ikea.com/de/de/p/kallax-regal-schwarzbraun-60275812/",
     "size": "76.5 × 39 × 76.5 cm",
-    "qty": 2
+    "qty": 2,
+    "exact": "76.5 wide × 39 deep × 76.5 high (cm)",
+    "dims": {
+     "w": 76.5,
+     "d": 39,
+     "h": 76.5
+    }
    }
   ]
  },
@@ -183,7 +241,14 @@
     "price": 7.5,
     "url": "https://www.ikea.com/de/de/p/kallax-drahtkorb-messingfarben-10345073/",
     "note": "price from IKEA's search listing, page not opened",
-    "qty": 2
+    "qty": 2,
+    "exact": "33 wide × 40 deep × 14 high (cm)",
+    "dims": {
+     "w": 33,
+     "d": 40,
+     "h": 14,
+     "l": 40
+    }
    },
    {
     "name": "DRÖNA box, black",
@@ -191,7 +256,13 @@
     "price": 2.99,
     "url": "https://www.ikea.com/de/de/p/droena-fach-schwarz-30219281/",
     "size": "33 × 38 × 33 cm",
-    "qty": 2
+    "qty": 2,
+    "exact": "33 wide × 38 deep × 33 high (cm)",
+    "dims": {
+     "w": 33,
+     "d": 38,
+     "h": 33
+    }
    }
   ]
  },
@@ -207,7 +278,13 @@
     "price": 130,
     "url": "https://www.ikea.com/de/de/p/besta-tv-bank-mit-tueren-schwarzbraun-lappviken-stubbarp-braun-nussbaumnachbildung-s39612103/",
     "size": "120 × 42 × 48 cm",
-    "note": "matches the walnut KALLAX; 20 cm narrower than in the model"
+    "note": "matches the walnut KALLAX; 20 cm narrower than in the model",
+    "exact": "120 wide × 42 deep × 48 high (cm)",
+    "dims": {
+     "w": 120,
+     "d": 42,
+     "h": 48
+    }
    },
    {
     "name": "LACK TV bench, black-brown",
@@ -215,7 +292,13 @@
     "price": 49,
     "url": "https://www.ikea.com/de/de/p/lack-tv-bank-schwarzbraun-20498904/",
     "size": "160 × 35 × 36 cm",
-    "note": "budget option: no legs, lower, and 20 cm wider than in the model"
+    "note": "budget option: no legs, lower, and 20 cm wider than in the model",
+    "exact": "160 wide × 35 deep × 36 high (cm)",
+    "dims": {
+     "w": 160,
+     "d": 35,
+     "h": 36
+    }
    },
    {
     "name": "LYNGVIG TV bench with tambour doors, natural oak",
@@ -223,7 +306,13 @@
     "price": 150,
     "url": "https://jysk.de/wohnzimmer/tv-mobel/tv-bank-lyngvig-120cm-2-rollladen-schiebetueren-eiche-natur",
     "size": "120 × 50 × 40 cm",
-    "note": "slatted sliding doors on wooden legs; oak, not walnut"
+    "note": "slatted sliding doors on wooden legs; oak, not walnut",
+    "exact": "120 wide × 40 deep × 50 high (cm)",
+    "dims": {
+     "w": 120,
+     "d": 40,
+     "h": 50
+    }
    },
    {
     "name": "Lowboard, walnut effect, on metal legs",
@@ -231,7 +320,13 @@
     "price": 245,
     "url": "https://www.hoeffner.de/artikel/40344809",
     "size": "160 × 58 × 40 cm",
-    "note": "plus 7.90 € shipping; 58 cm is higher than ideal for the TV"
+    "note": "plus 7.90 € shipping; at 58 cm it is higher than ideal for the TV",
+    "exact": "160 wide × 40 deep × 58 high (cm)",
+    "dims": {
+     "w": 160,
+     "d": 40,
+     "h": 58
+    }
    }
   ]
  },
@@ -247,7 +342,15 @@
     "price": 149,
     "url": "https://www.ikea.com/de/de/p/oertraesk-couchtisch-braun-eschenfurnier-10635845/",
     "size": "110 × 68 × 35 cm",
-    "note": "closest to the look in the model"
+    "note": "closest to the look in the model",
+    "exact": "110 wide × 68 deep × 35 high (cm)",
+    "dims": {
+     "w": 110,
+     "d": 68,
+     "h": 35,
+     "l": 110,
+     "t": 3
+    }
    },
    {
     "name": "UGGLERUM, walnut veneer",
@@ -255,7 +358,15 @@
     "price": 179,
     "url": "https://www.ikea.com/de/de/p/ugglerum-couchtisch-nussbaumfurnier-60627980/",
     "size": "130 × 65 × 43 cm",
-    "note": "real walnut veneer, a little longer"
+    "note": "real walnut veneer, a little longer",
+    "exact": "130 wide × 65 deep × 43 high (cm)",
+    "dims": {
+     "w": 130,
+     "d": 65,
+     "h": 43,
+     "l": 130,
+     "t": 2
+    }
    },
    {
     "name": "LACK, black-brown",
@@ -263,7 +374,14 @@
     "price": 39.99,
     "url": "https://www.ikea.com/de/de/p/lack-couchtisch-schwarzbraun-00104291/",
     "size": "118 × 78 × 45 cm",
-    "note": "budget option, deeper than in the model"
+    "note": "budget option, deeper than in the model",
+    "exact": "118 wide × 78 deep × 45 high (cm)",
+    "dims": {
+     "w": 118,
+     "d": 78,
+     "h": 45,
+     "l": 118
+    }
    },
    {
     "name": "Schwerin coffee table, oak decor, black sled frame",
@@ -271,7 +389,15 @@
     "price": 219,
     "url": "https://www.hoeffner.de/artikel/40320270",
     "size": "120 × 60 × 45 cm",
-    "note": "plus 19 € shipping; the size and frame shape of the table in the model"
+    "note": "plus 19 € shipping; the size and frame shape of the table in the model",
+    "exact": "120 wide × 60 deep × 45 high (cm)",
+    "dims": {
+     "w": 120,
+     "d": 60,
+     "h": 45,
+     "l": 120,
+     "t": 4.5
+    }
    }
   ]
  },
@@ -287,7 +413,13 @@
     "price": 99.99,
     "url": "https://www.ikea.com/de/de/p/telegraflinje-teppich-flach-gewebt-gelbbeige-50555281/",
     "size": "170 × 240 cm",
-    "note": "cotton; the size in the model"
+    "note": "cotton; the size in the model",
+    "exact": "170 × 240 cm",
+    "dims": {
+     "w": 170,
+     "d": 240,
+     "l": 240
+    }
    },
    {
     "name": "VÄXELFEL low pile, ochre",
@@ -295,7 +427,15 @@
     "price": 59.99,
     "url": "https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-ocker-10638716/",
     "size": "160 × 230 cm",
-    "note": "synthetic; strongest colour"
+    "note": "synthetic; strongest colour",
+    "exact": "160 × 230 cm, 0.9 cm thick",
+    "dims": {
+     "w": 160,
+     "d": 230,
+     "h": 0.9,
+     "l": 230,
+     "t": 0.9
+    }
    },
    {
     "name": "LOHALS flat-woven, natural",
@@ -303,7 +443,15 @@
     "price": 89.99,
     "url": "https://www.ikea.com/de/de/p/lohals-teppich-flach-gewebt-natur-50277393/",
     "size": "160 × 230 cm",
-    "note": "natural fibre"
+    "note": "natural fibre",
+    "exact": "160 × 230 cm, 1.3 cm thick",
+    "dims": {
+     "w": 160,
+     "d": 230,
+     "h": 1.3,
+     "l": 230,
+     "t": 1.3
+    }
    },
    {
     "name": "TIDTABELL flat-woven, beige",
@@ -311,7 +459,14 @@
     "price": 159,
     "url": "https://www.ikea.com/de/de/p/tidtabell-teppich-flach-gewebt-beige-30555282/",
     "size": "170 × 240 cm",
-    "note": "wool"
+    "note": "wool",
+    "exact": "170 × 240 cm, 0.6 cm thick",
+    "dims": {
+     "w": 170,
+     "h": 0.6,
+     "l": 240,
+     "t": 0.6
+    }
    }
   ]
  },
@@ -328,7 +483,13 @@
     "url": "https://www.ikea.com/de/de/p/silverloenn-gardinenstore-paar-beige-mit-gardinenband-10493978/",
     "size": "2 × 145 × 300 cm",
     "note": "cotton with a linen-like texture",
-    "qty": 3
+    "qty": 3,
+    "exact": "145 × 300 cm per panel",
+    "dims": {
+     "w": 145,
+     "h": 300,
+     "l": 300
+    }
    },
    {
     "name": "HÄLLEBRÄCKA sheer pair, light beige",
@@ -337,7 +498,13 @@
     "url": "https://www.ikea.com/de/de/p/haellebraecka-gardinenstore-paar-hellbeige-mit-gardinenband-00556848/",
     "size": "2 × 145 × 300 cm",
     "note": "polyester, linen look",
-    "qty": 3
+    "qty": 3,
+    "exact": "145 × 300 cm per panel",
+    "dims": {
+     "w": 145,
+     "h": 300,
+     "l": 300
+    }
    },
    {
     "name": "LENDA pair with tie-backs, ivory",
@@ -346,7 +513,13 @@
     "url": "https://www.ikea.com/de/de/p/lenda-2-gardinen-raffhalter-elfenbeinweiss-mit-gardinenband-40633246/",
     "size": "2 × 140 × 300 cm",
     "note": "cotton, more opaque",
-    "qty": 3
+    "qty": 3,
+    "exact": "140 × 300 cm per panel",
+    "dims": {
+     "w": 140,
+     "h": 300,
+     "l": 300
+    }
    },
    {
     "name": "UNNEN curtain, white, linen look",
@@ -355,7 +528,12 @@
     "url": "https://jysk.de/vorhange/vorgefertigte-vorhange/transparente-vorhange/vorhang-unnen-1x140x300-weiss-leinen-look",
     "size": "140 × 300 cm each",
     "note": "sold singly; two per window",
-    "qty": 6
+    "qty": 6,
+    "exact": "140 × 300 cm per panel",
+    "dims": {
+     "w": 140,
+     "h": 300
+    }
    },
    {
     "name": "LYR curtain, natural, 5 % linen",
@@ -364,7 +542,12 @@
     "url": "https://jysk.de/vorhange/vorgefertigte-vorhange/transparente-vorhange/vorhang-lyr-1x140x300-leinen",
     "size": "140 × 300 cm each",
     "note": "offer price until 2 Jan 2027, normally 16.99 €; two per window",
-    "qty": 6
+    "qty": 6,
+    "exact": "140 × 300 cm per panel",
+    "dims": {
+     "w": 140,
+     "h": 300
+    }
    }
   ]
  },
@@ -380,7 +563,11 @@
     "url": "https://www.ikea.com/de/de/p/bekraefta-gardinenstangen-set-messingfarben-70489544/",
     "size": "120–210 cm",
     "note": "rod, brackets and finials included",
-    "qty": 3
+    "qty": 3,
+    "dims": {
+     "l": 210,
+     "dia": 2.8
+    }
    },
    {
     "name": "BEKRÄFTA rod set, white",
@@ -388,7 +575,13 @@
     "price": 13.99,
     "url": "https://www.ikea.com/de/de/p/bekraefta-gardinenstangen-set-weiss-80489690/",
     "size": "120–210 cm",
-    "qty": 3
+    "qty": 3,
+    "dims": {
+     "d": 8.2,
+     "h": 4.5,
+     "l": 120,
+     "dia": 2.8
+    }
    },
    {
     "name": "VIDGA ceiling rail set, white",
@@ -397,7 +590,10 @@
     "url": "https://www.ikea.com/de/de/p/vidga-gardinenschienen-set-1-lfg-weiss-s49428232/",
     "size": "140 cm",
     "note": "mounts on the ceiling; screws not included",
-    "qty": 3
+    "qty": 3,
+    "dims": {
+     "l": 140
+    }
    }
   ]
  },
@@ -412,7 +608,13 @@
     "price": 29.99,
     "url": "https://www.ikea.com/de/de/p/mudderverk-haengeleuchte-messing-opalweiss-glas-10549409/",
     "size": "shade Ø 29 cm",
-    "note": "bulb and ceiling hook sold separately"
+    "note": "bulb and ceiling hook sold separately",
+    "exact": "Ø 29 cm",
+    "dims": {
+     "w": 29,
+     "d": 29,
+     "dia": 29
+    }
    },
    {
     "name": "Lindby Marike pendant, opal glass globe",
@@ -420,7 +622,14 @@
     "price": 79.9,
     "url": "https://www.lampenwelt.de/p/lindby-hangeleuchte-marike-o-35-cm-weiss-glas-kugel-e27-9621454.html",
     "size": "Ø 35 cm",
-    "note": "larger globe; the fitting is satin nickel, not brass"
+    "note": "larger globe; the fitting is satin nickel, not brass",
+    "exact": "Ø 35 cm · 150 cm high",
+    "dims": {
+     "w": 35,
+     "d": 35,
+     "h": 150,
+     "dia": 35
+    }
    }
   ]
  },
@@ -435,7 +644,12 @@
     "price": 39.99,
     "url": "https://www.ikea.com/de/de/p/arstid-standleuchte-messing-weiss-00321317/",
     "size": "155 cm high",
-    "note": "fabric shade, pull switch"
+    "note": "fabric shade, pull switch",
+    "exact": "Ø 36 cm · 155 cm high",
+    "dims": {
+     "h": 155,
+     "dia": 36
+    }
    },
    {
     "name": "FLYGHÖJD floor lamp, brass / beige",
@@ -443,7 +657,14 @@
     "price": 39.99,
     "url": "https://www.ikea.com/de/de/p/flyghoejd-standleuchte-messing-beige-50574473/",
     "size": "143 cm high",
-    "note": "fabric shade"
+    "note": "fabric shade",
+    "exact": "Ø 36 cm · 143 cm high",
+    "dims": {
+     "w": 36,
+     "d": 36,
+     "h": 143,
+     "dia": 36
+    }
    },
    {
     "name": "Lindby Benik tripod floor lamp, black / gold",
@@ -451,7 +672,12 @@
     "price": 79.9,
     "url": "https://www.lampenwelt.de/p/lindby-stehlampe-benik-tripod-textil-schwarz-gold-153cm-9621285.html",
     "size": "153 cm high",
-    "note": "textile shade with gold lining"
+    "note": "textile shade with gold lining",
+    "exact": "Ø 50 cm · 153 cm high",
+    "dims": {
+     "h": 153,
+     "dia": 50
+    }
    }
   ]
  },
@@ -467,7 +693,14 @@
     "url": "https://www.ikea.com/de/de/p/arstid-tischleuchte-messing-weiss-30321373/",
     "size": "55 cm high",
     "note": "fabric shade",
-    "qty": 2
+    "qty": 2,
+    "exact": "Ø 22 cm · 55 cm high",
+    "dims": {
+     "w": 22,
+     "d": 22,
+     "h": 55,
+     "dia": 22
+    }
    },
    {
     "name": "RINGSTA / SKAFTET table lamp, white / brass",
@@ -475,7 +708,14 @@
     "price": 19.99,
     "url": "https://www.ikea.com/de/de/p/ringsta-skaftet-tischleuchte-weiss-messing-s49385685/",
     "size": "41 cm high",
-    "qty": 2
+    "qty": 2,
+    "exact": "Ø 19 cm · 41 cm high",
+    "dims": {
+     "w": 19,
+     "d": 19,
+     "h": 41,
+     "dia": 19
+    }
    }
   ]
  },
@@ -490,7 +730,15 @@
     "shop": "IKEA",
     "price": 79.99,
     "url": "https://www.ikea.com/de/de/p/stockholm-2025-beistelltisch-kiefernfurnier-naturfarben-90586563/",
-    "size": "Ø 40 cm, 43 cm high"
+    "size": "Ø 40 cm, 43 cm high",
+    "exact": "Ø 40 cm · 43 cm high",
+    "dims": {
+     "w": 40,
+     "d": 40,
+     "h": 43,
+     "dia": 40,
+     "t": 3
+    }
    },
    {
     "name": "TORSJÖ side table, gold effect / glass",
@@ -498,7 +746,14 @@
     "price": 79.99,
     "url": "https://www.ikea.com/de/de/p/torsjoe-beistelltisch-goldeffekt-glas-60590415/",
     "size": "45 cm, 55 cm high",
-    "note": "the brass-tone option"
+    "note": "the brass-tone option",
+    "exact": "Ø 45 cm · 55 cm high",
+    "dims": {
+     "w": 45,
+     "d": 45,
+     "h": 55,
+     "dia": 45
+    }
    }
   ]
  },
@@ -514,7 +769,13 @@
     "price": 24.99,
     "url": "https://www.ikea.com/de/de/p/flaeckuv-rahmen-nussbaumnachbildung-40637391/",
     "size": "50 × 70 cm",
-    "qty": 4
+    "qty": 4,
+    "exact": "outer size 51.5 × 71.5 cm, 1.5 cm deep",
+    "dims": {
+     "w": 51.5,
+     "d": 1.5,
+     "h": 71.5
+    }
    },
    {
     "name": "RÖDALM frame, oak effect",
@@ -522,7 +783,13 @@
     "price": 15.99,
     "url": "https://www.ikea.com/de/de/p/roedalm-rahmen-eichenachbildung-60566401/",
     "size": "50 × 70 cm",
-    "qty": 4
+    "qty": 4,
+    "exact": "outer size 52 × 72 cm, 3 cm deep",
+    "dims": {
+     "w": 52,
+     "d": 3,
+     "h": 72
+    }
    },
    {
     "name": "SILVERHÖJDEN frame, gold colour",
@@ -530,7 +797,13 @@
     "price": 17.99,
     "url": "https://www.ikea.com/de/de/p/silverhoejden-rahmen-goldfarben-10550011/",
     "size": "50 × 70 cm",
-    "qty": 4
+    "qty": 4,
+    "exact": "outer size 53 × 73 cm, 2 cm deep",
+    "dims": {
+     "w": 53,
+     "d": 2,
+     "h": 73
+    }
    }
   ]
  },
@@ -546,14 +819,25 @@
     "url": "https://www.ikea.com/de/de/p/sanela-kissenbezug-ocker-50635990/",
     "size": "50 × 50 cm each",
     "note": "link opens the ochre one; teal and beige are the same model",
-    "qty": 3
+    "qty": 3,
+    "exact": "50 × 50 cm",
+    "dims": {
+     "w": 50,
+     "l": 50
+    }
    },
    {
     "name": "SANDBRODD throw, dark yellow",
     "shop": "IKEA",
     "price": 9.99,
     "url": "https://www.ikea.com/de/de/p/sandbrodd-plaid-dunkelgelb-30582110/",
-    "size": "130 × 170 cm"
+    "size": "130 × 170 cm",
+    "exact": "130 × 170 cm",
+    "dims": {
+     "w": 130,
+     "d": 170,
+     "l": 170
+    }
    },
    {
     "name": "ERTEVIKKE cushion cover, petrol",
@@ -561,14 +845,24 @@
     "price": 2.75,
     "url": "https://jysk.de/wohnaccessoires/kissen/zierkissenbezuge/zierkissenbezug-ertevikke-50x50-petrol",
     "size": "50 × 50 cm",
-    "qty": 2
+    "qty": 2,
+    "exact": "50 × 50 cm",
+    "dims": {
+     "w": 50,
+     "l": 50
+    }
    },
    {
     "name": "HUMLE throw, petrol",
     "shop": "JYSK",
     "price": 15,
     "url": "https://jysk.de/wohnaccessoires/decken/weitere-decken/kuscheldecke-humle-130x170-petrol",
-    "size": "130 × 170 cm"
+    "size": "130 × 170 cm",
+    "exact": "130 × 170 cm",
+    "dims": {
+     "w": 130,
+     "l": 170
+    }
    }
   ]
  },
@@ -577,5 +871,5 @@
   "status": "optional",
   "text": "Two large plants soften the corners. Any plant that likes your light will do, so nothing specific is listed."
  },
- "_checked": "27 December 2026"
+ "_checked": "27–28 December 2026"
 }
