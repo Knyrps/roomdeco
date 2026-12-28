@@ -589,7 +589,7 @@ const extraGroups = Object.fromEntries(Object.keys(EXTRA).map((id) => { const g 
 const nookLamps = new THREE.Group();
 world.add(nookLamps);
 const light = { time: 'day', on: { sign: true, ceiling: true, floor: true, bedside: true, dresser: true, desk: true, nook: true } };
-const LAMPS = { sign: ['Neon sign', 1.4], ceiling: ['Ceiling', 10], floor: ['Floor lamp', 5], bedside: ['Bedside', 1.6], dresser: ['Dresser', 1.6], desk: ['Desk', 2.5], nook: ['Bed wall', 3] };
+const LAMPS = { sign: ['Neon sign', 2.2], ceiling: ['Ceiling', 10], floor: ['Floor lamp', 5], bedside: ['Bedside', 1.6], dresser: ['Dresser', 1.6], desk: ['Desk', 2.5], nook: ['Bed wall', 3] };
 const lampLights = [];
 function updateLights() {
   const night = light.time === 'evening';
@@ -614,13 +614,25 @@ function updateLights() {
     });
     if (light.on.nook && nookLamps.userData.kind === 'strip') spots.push(['nook', [(NOOK_X[0] + NOOK_X[1]) / 2, 1.05, NOOK_Z + 0.06]]);
     else if (light.on.nook && nookLamps.userData.kind) for (const x of NOOK_X) spots.push(['nook', [x, NOOK_Y, NOOK_Z + 0.16]]);
-    if (light.on.sign && extraGroups.neonsign.children.length) spots.push(['sign', [0.22, 1.78, EXTRA.neonsign()[1]]]);
+    if (light.on.sign && extraGroups.neonsign.children.length) { spots.push(['sign', [0.10, 1.80, EXTRA.neonsign()[1]]]); spots.push(['sign', [0.45, 1.80, EXTRA.neonsign()[1]]]); }
     for (const [key, t] of spots) {
-      const l = new THREE.PointLight(key === 'sign' ? '#5f8dff' : '#ffd9a6', LAMPS[key][1], key === 'sign' ? 4 : 8, 1.9);
+      const l = new THREE.PointLight(key === 'sign' ? '#2f55ff' : '#ffd9a6', LAMPS[key][1], key === 'sign' ? 5 : 8, 1.9);
       l.position.set(...t);
       scene.add(l); lampLights.push(l);
     }
   }
+  // the sign: off, pale letters on a blue board; on, the letters glow blue and the wall behind it gets a royal-blue halo
+  const signOn = night && light.on.sign;
+  extraGroups.neonsign.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = o.material;
+    if (m.userData.glow0 === undefined) { m.userData.glow0 = m.emissiveIntensity; m.userData.color0 = m.color.clone(); }
+    if (!m.userData.glow0) return;
+    const back = m.userData.glow0 >= 0.8;                 // the plate behind the board
+    m.emissive.set(back ? '#1238ff' : '#3d6dff');
+    m.emissiveIntensity = signOn ? (back ? 3.2 : 1.7) : 0;
+    m.color.copy(signOn ? new THREE.Color(back ? '#1238ff' : '#7f9dff') : m.userData.color0);
+  });
   for (const b of document.querySelectorAll('#areas button[data-lamp]')) { b.setAttribute('aria-pressed', String(light.on[b.dataset.lamp])); b.disabled = !night; }
   for (const b of document.querySelectorAll('#areas button[data-time]')) b.setAttribute('aria-pressed', String(light.time === b.dataset.time));
 }
@@ -760,6 +772,7 @@ function applyModel(id, idx) {
       const pr = buildProxy(def);
       g.position.set(x, 0, z); g.rotation.y = ry; g.add(pr);
     }
+    if (id === 'neonsign') updateLights();
     return;
   }
   if (id === 'pendant') {

@@ -2069,14 +2069,14 @@
  "neonsign": {
   "title": "Blue LED sign",
   "status": "keep",
-  "text": "Your back-lit beer sign. Suggested place: on the TV wall above the turntable, where it reads as part of the music corner. It glows cold blue, so it is a mood light for music evenings, not for everyday lighting. Switch to Evening under Arrange to see it lit, and turn it on or off there.",
-  "size": "about 60 × 42 cm (assumed; tell me the real size), centre 1.80 m above the floor",
+  "text": "Your back-lit beer sign, traced from your photo. Suggested place: on the TV wall above the turntable, where it reads as part of the music corner. Switched on, the letters glow blue and the wall behind gets a royal-blue halo, so it is a mood light for music evenings. Switch to Evening under Arrange to see it lit, and turn it on or off there with the Neon sign button.",
+  "size": "about 60 × 48 cm (width assumed; tell me the real size), centre 1.80 m above the floor",
   "options": [
    {
     "name": "Keep it, above the turntable",
     "shop": "",
     "price": 0,
-    "exact": "about 60 cm wide, 3 cm deep board with raised letters",
+    "exact": "about 60 × 48 cm, 3 cm deep board with raised letters",
     "note": "yours already; needs a socket: the cable runs down behind the record tower"
    }
   ]
