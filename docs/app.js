@@ -443,6 +443,7 @@ function applyArrangement() {
     const [x, z] = toWorld(place, s.lx, s.ly), [fx, fz] = toWorld(place, s.lx, s.ly - 1);
     return { name: s.name, x, z, eye: s.eye, yaw: Math.atan2(-(fx - x), -(fz - z)) };
   }).filter(Boolean);
+  applyAllModels();
   if (!inside(state.pos.x, state.pos.z)) state.pos.set(1.1, EYE, 1.55);     // do not end up inside a piece
 }
 
@@ -521,7 +522,7 @@ function standUp() {
 let items = {}, selected = null, selectedId = null;
 const choices = (() => { try { return JSON.parse(localStorage.getItem('roomplan.choices')) || {}; } catch { return {}; } })();
 const saveChoices = () => { try { localStorage.setItem('roomplan.choices', JSON.stringify(choices)); } catch { /* private mode */ } };
-fetch('./scenes/items.json').then((r) => r.json()).then((d) => { items = d; renderList(); }).catch(() => {});
+fetch('./scenes/items.json').then((r) => r.json()).then((d) => { items = d; renderList(); applyAllModels(); }).catch(() => {});
 
 const GROUP_ITEM = { g_malm: 'dresser', g_wardrobe3: 'wardrobe', g_wardrobe4: 'wardrobe', g_plant1: 'plant', g_plant2: 'plant', g_tvA: 'tvboard',
   g_tvB: 'hifi', g_tvC: 'hifi', g_tvD: 'dresser', g_music: 'musicstand', g_nookside: 'art', g_art_long: 'art' };
@@ -534,6 +535,88 @@ function itemOf(object) {
     if (o.name.startsWith('g_')) return [GROUP_ITEM[o.name] || o.name.slice(2), o];
   }
   return [null, null];
+}
+
+// ---- product stand-ins -----------------------------------------------------------
+// models.json gives, per product option ("item/index"), a rough model built from boxes, cylinders
+// and spheres at the product's real measurements (cm; origin = centre of the footprint on the floor,
+// x = width, y = up, z = depth with the front at +z), or just a colour for things like curtains.
+// The option chosen for an item replaces the generic piece in the room.
+let models = {};
+fetch('./scenes/models.json').then((r) => r.json()).then((d) => { models = d; applyAllModels(); }).catch(() => {});
+const SOLO_GROUPS = new Set(['g_wardrobe3', 'g_wardrobe4', 'g_table', 'g_rug']);     // groups that are one product
+const RECOLOUR = { art: /^artframe/, curtains: /^curtain/, curtainrods: /^rod/ };
+const pendantProxy = new THREE.Group();
+world.add(pendantProxy);
+
+function nodesOf(id) {
+  const scene3d = loaded[current], out = [];
+  if (!scene3d) return out;
+  scene3d.traverse((o) => {
+    if (o.name.startsWith('i_') && o.name.slice(2).replace(/[._]?\d+$/, '') === id) out.push(o);
+    else if (SOLO_GROUPS.has(o.name) && (GROUP_ITEM[o.name] || o.name.slice(2)) === id) out.push(o);
+  });
+  return out;
+}
+
+function buildProxy(def) {
+  const g = new THREE.Group();
+  for (const p of def.parts) {
+    let geo;
+    if (p.shape === 'box') geo = new THREE.BoxGeometry(p.size[0] * M, p.size[1] * M, p.size[2] * M);
+    else if (p.shape === 'cyl') geo = new THREE.CylinderGeometry((p.r2 ?? p.r) * M, p.r * M, p.h * M, 40, 1, !!p.open);
+    else geo = new THREE.SphereGeometry(p.r * M, 28, 18);
+    const see = p.opacity != null && p.opacity < 1;
+    const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+      color: p.color || '#cccccc', roughness: p.rough ?? 0.7, metalness: p.metal ?? 0, transparent: see, opacity: p.opacity ?? 1,
+      emissive: p.glow ? p.color : '#000000', emissiveIntensity: p.glow || 0, side: p.open ? THREE.DoubleSide : THREE.FrontSide }));
+    mesh.position.set(p.pos[0] * M, p.pos[1] * M, p.pos[2] * M);
+    if (p.rot) mesh.rotation.set(p.rot[0] * Math.PI / 180, p.rot[1] * Math.PI / 180, p.rot[2] * Math.PI / 180);
+    mesh.castShadow = mesh.receiveShadow = !see && !p.glow;
+    g.add(mesh);
+  }
+  return g;
+}
+
+// Show option `idx` of an item in the room (-1 = left out, undefined model = the generic piece).
+function applyModel(id, idx) {
+  const def = idx >= 0 ? models[`${id}/${idx}`] : null;
+  const it = items[id];
+  if (!it?.options?.length) return;
+  if (id === 'pendant') {
+    pendantProxy.clear();
+    const show = def?.parts;
+    if (show) { const g = buildProxy(def); g.position.set(lamp.position.x, H, lamp.position.z); pendantProxy.add(g); }
+    emptyLamp.forEach((o) => { o.visible = !show && idx >= 0; });
+    return;
+  }
+  if (RECOLOUR[id]) {
+    const scene3d = loaded[current];
+    if (!scene3d) return;
+    scene3d.traverse((o) => {
+      if (!o.isMesh || !RECOLOUR[id].test(o.name)) return;
+      if (!o.userData.own) { o.userData.own = true; o.userData.base = o.material.color.clone(); o.material = o.material.clone(); }
+      o.material.color.copy(def?.color ? new THREE.Color(def.color) : o.userData.base);
+      o.visible = idx >= 0;
+    });
+    return;
+  }
+  for (const node of nodesOf(id)) {
+    if (node.userData.proxy) { node.remove(node.userData.proxy); node.userData.proxy = null; }
+    const proxy = def?.parts ? buildProxy(def) : null;
+    for (const c of node.children) c.visible = !proxy && idx >= 0;
+    if (proxy) { node.add(proxy); node.userData.proxy = proxy; }
+    if (id === 'tvboard') {                 // the TV stands on whatever board is shown
+      const tvNode = node.parent.children.find((c) => c.name.startsWith('i_tv') && !c.name.startsWith('i_tvboard'));
+      if (tvNode) { tvNode.userData.y0 ??= tvNode.position.y; tvNode.position.y = proxy && def.dims ? def.dims[2] * M : tvNode.userData.y0; }
+    }
+  }
+  if (selected && selectedId === id) marker.setFromObject(selected);
+}
+
+const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : 0);
+function applyAllModels() {
+  for (const id of Object.keys(items)) if (items[id]?.options?.length) applyModel(id, chosenIndex(id));
 }
 
 const raycaster = new THREE.Raycaster();
@@ -567,13 +650,15 @@ const STATUS = { keep: 'You already own this', new: 'To buy', optional: 'Nice to
 function optionRows(id, it) {
   const wrap = document.createElement('div');
   wrap.className = 'options';
-  const chosen = choices[id] ?? (it.status === 'optional' ? -1 : 0);
+  const chosen = chosenIndex(id);
   const row = (idx, label, sub, price, url) => {
     const l = document.createElement('label');
     l.className = 'opt';
     const input = document.createElement('input');
     input.type = 'radio'; input.name = 'opt-' + id; input.checked = chosen === idx;
-    input.onchange = () => { choices[id] = idx; saveChoices(); renderList(); };
+    input.onchange = () => { choices[id] = idx; saveChoices(); applyModel(id, idx); renderList(); };
+    l.onpointerenter = l.onfocusin = () => applyModel(id, idx);                 // look at it before choosing
+    l.onpointerleave = l.onfocusout = () => applyModel(id, chosenIndex(id));
     const text = document.createElement('span');
     text.className = 'opt-text';
     const b = document.createElement('b'); b.textContent = label;
@@ -584,7 +669,7 @@ function optionRows(id, it) {
     if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open'; l.append(a); }
     return l;
   };
-  it.options.forEach((o, idx) => wrap.append(row(idx, o.name, [o.shop, o.size, o.note].filter(Boolean).join(' · '), o.price * (o.qty || 1), o.url)));
+  it.options.forEach((o, idx) => wrap.append(row(idx, o.name, [o.shop, o.exact || o.size, o.note].filter(Boolean).join(' · '), o.price * (o.qty || 1), o.url)));
   wrap.append(row(-1, 'Leave out for now', 'Not counted in the total', null, null));
   return wrap;
 }
@@ -611,7 +696,7 @@ function shopping() {
   const rows = [];
   for (const [id, it] of Object.entries(items)) {
     if (!it?.options?.length) continue;
-    const idx = choices[id] ?? (it.status === 'optional' ? -1 : 0);
+    const idx = chosenIndex(id);
     rows.push({ id, it, option: idx >= 0 ? it.options[idx] : null });
   }
   return rows;
@@ -741,7 +826,7 @@ setMode('walk');
 setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'plan');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {

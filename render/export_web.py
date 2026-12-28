@@ -150,7 +150,7 @@ def meshes_under(o):
 # Names for the individual things inside a group, so the page can tell what was tapped.
 ITEMS = {"tv": "tv", "turntable": "turntable", "speaker": "speaker", "cubeunit": "cubes", "lowboard": "tvboard", "records": "records",
          "musicstand": "musicstand", "bench": "bench", "floorlamp": "floorlamp", "tablelamp": "tablelamp", "sidetable": "sidetable",
-         "malm": "dresser", "desk_lamp_arm_01": "desklamp", "ceramic_vase_01": "vase"}
+         "malm": "dresser", "desk_lamp_arm_01": "desklamp", "ceramic_vase_01": "vase", "rack": "rack"}
 
 for i, style in enumerate(rb.argv() or ["plan"]):
     G, fixed = build_parts(style)
