@@ -2067,5 +2067,41 @@
 "tv/own": {
 "product_name": "Samsung GQ55QN85FAUXZG, 55\" Neo QLED QN85F (2025)",
 "dimension_text": "Set 122.76 x 70.62 x 4.72 cm; with foot 122.76 x 76.12 x 24.74 cm; 16.4 kg, with foot 17.2 kg; one central foot; VESA 200 x 200"
+},
+"dresserwall/0": {
+"product_name": "MAG Pinboard Large Black + Small Black",
+"dimension_text": "2 × 51 × 70.5 × 4 cm; Large (51x70.5) + Small (26.5x45) side by side, about 82 x 70.5"
+},
+"dresserwall/1": {
+"product_name": "Nouveau Pin, Large, Brass / Oyster Grey",
+"dimension_text": "1 × 63 × 90 × 2.5 cm; 1, portrait as photographed (63 wide); turned to landscape 90 x 63 only if the fixing allows"
+},
+"dresserwall/2": {
+"product_name": "Retell pinboard Ø80 cm, Green-Brass",
+"dimension_text": "1 × 80 × 80 × 1.6 cm; 1 round, centred or off-centre over the dresser"
+},
+"dresserwall/3": {
+"product_name": "Pinnwand Linoleum Mauve (elastic cords)",
+"dimension_text": "3 × 40 × 58.5 × 2 cm; 3 portrait side by side, about 126 x 58.5 with 3 cm gaps"
+},
+"dresserwall/4": {
+"product_name": "Magnetische Kreidetafel 114x74 cm, Anthracite",
+"dimension_text": "1 × 114 × 74 × None cm; 1"
+},
+"dresserwall/5": {
+"product_name": "Rim Pinnwand 75x75 cm, Oak",
+"dimension_text": "1 × 75 × 75 × 11 cm; 1 (5 cm under the 80 cm target)"
+},
+"dresserwall/6": {
+"product_name": "Canyon Aeroad (owner's), stand-in",
+"dimension_text": "wheelbase 101 cm, wheels 68 cm, estimated"
+},
+"tallmirror/0": {
+"product_name": "IKEA HOVET mirror, aluminium, 78 × 196 cm",
+"dimension_text": "78x196 cm, depth 6 cm; article 500.382.13 (aluminium)"
+},
+"tallmirror/1": {
+"product_name": "IKEA HOVET mirror, black, 78 × 196 cm",
+"dimension_text": "78x196 cm, depth 6 cm; article 500.382.13 (aluminium)"
 }
 }

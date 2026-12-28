@@ -1904,6 +1904,146 @@
    }
   ]
  },
+ "dresserwall": {
+  "title": "Wall above the dresser",
+  "status": "optional",
+  "text": "The wall between the door and the corner, above the white dresser: a place for a pin wall for tickets and photos, or for your bike. Left empty unless you choose something.",
+  "options": [
+   {
+    "name": "Korridor Design MAG Pinboard Large Black + Small Black",
+    "shop": "korridordesign.com",
+    "price": 315.0,
+    "url": "https://korridordesign.com/product/mag-pinboard-large/",
+    "exact": "82 wide × 70.5 high (cm), 2 pieces",
+    "size": "82 × 70.5 cm",
+    "note": "Black steel plates with fine cross-shaped perforations, set as irregular blocks in a slim light-oak frame. Boards only; holds paper with magnets (ARCH magnets sold separately). Price = 1699 + 649 DKK converted at 7.46. Not confirmed on the page: EUR price (converted from DKK); shipping to Germany; mounting hardware; included magnets; hole pitch/diameter and frame width/colour (estimated from photo); Small Black stock and its own photo (pin/korridor_s.jpg shows a pale blue small board). Large: InStock per page data.",
+    "dims": {
+     "w": 82,
+     "d": 4,
+     "h": 70.5
+    }
+   },
+   {
+    "name": "Please Wait to be Seated Nouveau Pin, Large, Brass / Oyster Grey",
+    "shop": "royaldesign.de",
+    "price": 320.0,
+    "url": "https://royaldesign.de/nouveau-pin-pinnwand?p=410950",
+    "exact": "63 wide × 90 high (cm)",
+    "size": "63 × 90 cm",
+    "note": "Olive-grey upholstered fields of different sizes divided by thin brass bars, like an Art Nouveau window. Steel, foam and textile; holds paper with pins. Colour: Messing / Oyster Grey. Not confirmed on the page: landscape mounting; mounting hardware; pins included; frame width and hex (from photo). InStock per page data; delivery 2-3 weeks (some large variants 3-4).",
+    "dims": {
+     "w": 63,
+     "d": 2.5,
+     "h": 90
+    }
+   },
+   {
+    "name": "Gejst Retell pinboard Ø80 cm, Green-Brass",
+    "shop": "nordicnest.de",
+    "price": 137.9,
+    "url": "https://www.nordicnest.de/marken/gejst/retell-pinboard-pinnwand-o80cm/?variantId=573589-01",
+    "exact": "80 wide × 80 high (cm)",
+    "size": "80 × 80 cm",
+    "note": "Large dark petrol-green felt disc with a hair-thin brass rim. Powder-coated steel with hard felt surface; holds paper with pins. Also Black (133.99). 1.6 cm depth taken from the Black variant page. Not confirmed on the page: mounting hardware; pins included; rim width and hex (from photo). shop shows in stock; page data says limited availability.",
+    "dims": {
+     "w": 80,
+     "d": 1.6,
+     "h": 80
+    }
+   },
+   {
+    "name": "klotzaufklotz Pinnwand Linoleum Mauve (elastic cords)",
+    "shop": "klotzaufklotz.de",
+    "price": 297.0,
+    "url": "https://klotzaufklotz.de/pinnwand-mauve/pi-ma",
+    "exact": "126 wide × 58.5 high (cm), 3 pieces",
+    "size": "126 × 58.5 cm",
+    "note": "Frameless warm taupe-brown linoleum slab criss-crossed by taut cords holding postcards and photos. Linoleum on plywood; photos tuck under elastic cords (choose black), no pins. Screws and wall plugs free on request. Photo shows landscape with white cords. Not confirmed on the page: cord layout in portrait orientation. InStock; ships from 7 January (Christmas break).",
+    "dims": {
+     "w": 126,
+     "d": 2,
+     "h": 58.5
+    }
+   },
+   {
+    "name": "KalaMitica Magnetische Kreidetafel 114x74 cm, Anthracite",
+    "shop": "kalamitica.com",
+    "price": 217.42,
+    "url": "https://kalamitica.com/de/klassische-formen/423-102195-magnetische-kreidetafel-114x74-cm",
+    "exact": "114 wide × 74 high (cm)",
+    "size": "114 × 74 cm",
+    "note": "One seamless matte anthracite sheet with tiny screw caps in the corners. Powder-coated steel, writable with chalk; holds paper with magnets (sold separately). Screws, plugs and caps included. Magnetic shelves optional. Not confirmed on the page: mounted depth; corner radius (from photo); exact shipping total. InStock; shipping resumes 7 January.",
+    "dims": {
+     "w": 114,
+     "d": 1.2,
+     "h": 74
+    }
+   },
+   {
+    "name": "Form & Refine Rim Pinnwand 75x75 cm, Oak",
+    "shop": "nordicnest.de",
+    "price": 278.0,
+    "url": "https://www.nordicnest.de/marken/form-refine/rim-pinnwand-75x75-cm/?variantId=649949-01",
+    "exact": "75 wide × 75 high (cm)",
+    "size": "75 × 75 cm",
+    "note": "Oatmeal canvas between oak rails top and bottom, with a narrow oak ledge along the lower left. Oak, beech, recycled canvas; holds paper with pins, ledge for small items. Delivered unassembled. Not confirmed on the page: ledge width/position and rail width (estimated from photo); pins and wall fixings included. backorder; ships from 21 January 2027 at the earliest.",
+    "dims": {
+     "w": 75,
+     "d": 11,
+     "h": 75
+    }
+   },
+   {
+    "name": "Your Canyon Aeroad on a wall mount",
+    "shop": "yours",
+    "price": 0,
+    "url": "",
+    "exact": "about 169 long × 106 high, 47 cm out from the wall",
+    "size": "about 169 × 106 cm",
+    "note": "Your own bike, hung by the top tube with the tyres 1.20 m above the floor and the saddle at 2.28 m. The wall mount is not chosen yet and not priced. Drawn in matt black for a tall rider; the real colour and frame size are not known.",
+    "dims": {
+     "w": 169,
+     "d": 47,
+     "h": 108
+    }
+   }
+  ]
+ },
+ "tallmirror": {
+  "title": "Full-length mirror",
+  "status": "optional",
+  "text": "On the short wall round the corner from the dresser, where you pass on the way to the door. At 196 cm it shows a person of 1.95 m from head to toe.",
+  "options": [
+   {
+    "name": "IKEA HOVET mirror, aluminium, 78 × 196 cm",
+    "shop": "IKEA",
+    "price": 139.0,
+    "url": "https://www.ikea.com/de/de/p/hovet-spiegel-aluminium-50038213/",
+    "exact": "78 wide × 196 high × 6 deep (cm)",
+    "size": "78 × 196 cm",
+    "note": "Anodised aluminium frame, safety film on the glass. Hangs on the wall upright or on its side; wall fixings are not included. It is 78 cm wide on a free wall stretch of about 81 cm, so it sits close to the dresser on one side and the corner on the other.",
+    "dims": {
+     "w": 78,
+     "d": 6,
+     "h": 196
+    }
+   },
+   {
+    "name": "IKEA HOVET mirror, black, 78 × 196 cm",
+    "shop": "IKEA",
+    "price": 139.0,
+    "url": "https://www.ikea.com/de/de/p/hovet-spiegel-schwarz-70515915/",
+    "exact": "78 wide × 196 high (cm)",
+    "size": "78 × 196 cm",
+    "note": "The same mirror with a black frame, which picks up the black legs on the TV wall. The price was not read from its own page; 139 € is the aluminium version's price.",
+    "dims": {
+     "w": 78,
+     "d": 6,
+     "h": 196
+    }
+   }
+  ]
+ },
  "cushions": {
   "title": "Cushion covers and throw",
   "status": "optional",

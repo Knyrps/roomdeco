@@ -583,6 +583,8 @@ const NOOK_X = [4.94, 6.30], NOOK_Y = 1.25,          // clear of the two picture
 const EXTRA = {
   guitarcase: () => [0.30, 4.50, Math.PI / 2],
   neonsign: () => [0.005, 3.5, Math.PI / 2],                                     // on the TV wall, above the window-side record tower                                   // along the TV wall, in the practice corner
+  dresserwall: () => [2.67, 0.004, 0],                                             // on the door wall, centred over the dresser
+  tallmirror: () => [3.936, 0.89, -Math.PI / 2],                                   // on the short wall round the corner from the dresser
   deskstorage: () => (area.desk === 'window' ? [3.2, 4.88, Math.PI] : [3.42, 0.3, 0]),      // inside the desk's leg   // under one end of the desk
 };
 const extraGroups = Object.fromEntries(Object.keys(EXTRA).map((id) => { const g = new THREE.Group(); world.add(g); return [id, g]; }));
