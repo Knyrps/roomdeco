@@ -584,7 +584,6 @@ const EXTRA = {
   guitarcase: () => [0.30, 4.50, Math.PI / 2],
   neonsign: () => [0.005, 3.5, Math.PI / 2],                                     // on the TV wall, above the window-side record tower                                   // along the TV wall, in the practice corner
   boardtop: () => [0.25, 2.42, Math.PI / 2],                                       // on the lowboard's top, under the wall-mounted TV
-  dresserwall: () => [2.67, 0.004, 0],
   bike: () => [2.67, 0.004, 0],                                                    // the owner's road bike, hung above the dresser                                             // on the door wall, centred over the dresser
   tallmirror: () => [3.936, 0.89, -Math.PI / 2],                                   // on the short wall round the corner from the dresser
   deskstorage: () => (area.desk === 'window' ? [3.2, 4.88, Math.PI] : [3.42, 0.3, 0]),      // inside the desk's leg   // under one end of the desk
@@ -843,11 +842,7 @@ function applyModel(id, idx, slot) {
       }
     }
     if (id === 'neonsign') updateLights();
-    if (id === 'bike' || id === 'dresserwall') {             // the bike takes the pin wall's place
-      const hung = extraGroups.bike.children.length > 0;
-      extraGroups.dresserwall.visible = !hung && current !== 'empty';
-      if (id === 'bike') { rack.bike = hung ? 'hung' : 'off'; updateRack(); }
-    }
+    if (id === 'bike') { rack.bike = extraGroups.bike.children.length ? 'hung' : 'off'; updateRack(); }       // keeps the Arrange switch in step
     return;
   }
   if (id === 'pendant') {
@@ -1042,7 +1037,6 @@ const mixTarget = {};          // which of the pair the option list is choosing 
 function syncExtras() {
   const plan = current !== 'empty';
   for (const g of [...Object.values(extraGroups), nookLamps, pendantProxy]) g.visible = plan;
-  extraGroups.dresserwall.visible = plan && !extraGroups.bike.children.length;
   extraGroups.boardtop.visible = plan && rack.tv === 'wall';
   for (const g of Object.values(loaded)) g.traverse((o) => { if (o.userData.cord) o.userData.cord.visible = plan && shown.rack !== -1; });
   emptyLamp.forEach((o) => { o.visible = !plan || !(pendantProxy.children.length); });
