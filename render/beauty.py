@@ -110,7 +110,16 @@ if __name__ == "__main__":
                 continue
             c = centre(o); m = o.data.materials[0]
             if "tv" in ON and o.name.startswith("screen") and c.x < 0.6:           # the running TV: bright picture, cool light
-                glow(m, (0.42, 0.56, 1.0), 1.1)
+                glow(m, (0.42, 0.56, 1.0), 0.11)            # a picture, not a white panel: soft colours fading across the screen
+                nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+                tc = nt.nodes.new("ShaderNodeTexCoord"); gr = nt.nodes.new("ShaderNodeTexGradient"); gr.gradient_type = 'SPHERICAL'
+                mp = nt.nodes.new("ShaderNodeMapping"); mp.inputs["Location"].default_value = (-0.35, -0.5, -0.6)
+                ramp = nt.nodes.new("ShaderNodeValToRGB")
+                ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (0.05, 0.10, 0.32, 1)
+                ramp.color_ramp.elements[1].position = 1.0; ramp.color_ramp.elements[1].color = (1.0, 0.78, 0.55, 1)
+                mid = ramp.color_ramp.elements.new(0.45); mid.color = (0.30, 0.52, 0.95, 1)
+                nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], gr.inputs["Vector"])
+                nt.links.new(gr.outputs["Fac"], ramp.inputs["Fac"]); nt.links.new(ramp.outputs["Color"], b.inputs["Emission Color"])
                 area(c.x + 0.03, c.y, c.z, 1.15, 0.64, 7, (0.62, 0.74, 1.0))
             if "pc" in ON and under(o, "g_desk") and 2.35 < c.x < 3.35 and c.y < -4.85 and 0.95 < c.z < 1.32:       # the monitors' pictures
                 col = m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value
