@@ -619,12 +619,15 @@ function buildProxy(def) {
     let geo;
     if (p.shape === 'box') geo = new THREE.BoxGeometry(p.size[0] * M, p.size[1] * M, p.size[2] * M);
     else if (p.shape === 'cyl') geo = new THREE.CylinderGeometry((p.r2 ?? p.r) * M, p.r * M, p.h * M, 40, 1, !!p.open);
+    else if (p.shape === 'tube') geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.points.map((q) => new THREE.Vector3(q[0] * M, q[1] * M, q[2] * M))), Math.max(8, p.points.length * 10), p.r * M, 12, false);   // a bent rod through the points
     else geo = new THREE.SphereGeometry(p.r * M, 28, 18);
     const see = p.opacity != null && p.opacity < 1;
     const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
       color: p.color || '#cccccc', roughness: p.rough ?? 0.7, metalness: p.metal ?? 0, transparent: see, opacity: p.opacity ?? 1,
       emissive: p.glow ? p.color : '#000000', emissiveIntensity: p.glow || 0, side: p.open ? THREE.DoubleSide : THREE.FrontSide }));
-    mesh.position.set(p.pos[0] * M, p.pos[1] * M, p.pos[2] * M);
+    const at = p.pos || [0, 0, 0];
+    mesh.position.set(at[0] * M, at[1] * M, at[2] * M);
+    if (p.scale) mesh.scale.set(...p.scale);          // squash a sphere into an ellipsoid, a cylinder into an oval
     if (p.rot) mesh.rotation.set(p.rot[0] * Math.PI / 180, p.rot[1] * Math.PI / 180, p.rot[2] * Math.PI / 180);
     mesh.castShadow = mesh.receiveShadow = !see && !p.glow;
     g.add(mesh);
