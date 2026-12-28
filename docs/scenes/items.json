@@ -1541,6 +1541,90 @@
      "d": 40,
      "h": 59
     }
+   },
+   {
+    "name": "JYSK HEMDRUP bedside table, 1 drawer, warm oak / black",
+    "shop": "JYSK",
+    "price": 59.99,
+    "url": "https://jysk.de/schlafzimmer/nachttische/nachttisch-hemdrup-1-schublade-eiche-warm-schwarz",
+    "size": "40 wide × 38 deep × 55 high (cm)",
+    "exact": "40 wide × 38 deep × 55 high (cm)",
+    "note": "Drawer; MDF/melamine, solid birch, steel legs; self-assembly; 1 cm spare in the gap.",
+    "dims": {
+     "w": 40,
+     "d": 38,
+     "h": 55
+    }
+   },
+   {
+    "name": "Westwing Randolf bedside table, 1 drawer, oak look / black / glass",
+    "shop": "Westwing",
+    "price": 97.99,
+    "url": "https://www.westwing.de/glas-nachttisch-randolf-mit-schublade-145044.html",
+    "size": "40 wide × 35 deep × 60 high (cm)",
+    "exact": "40 wide × 35 deep × 60 high (cm)",
+    "note": "Drawer plus open frame; glass top, black metal, MDF front; a lamp stands on glass.",
+    "dims": {
+     "w": 40,
+     "d": 35,
+     "h": 60
+    }
+   },
+   {
+    "name": "Westwing / WOOOD Ozzy bedside table, black",
+    "shop": "Westwing",
+    "price": 99.99,
+    "url": "https://www.westwing.de/nachttisch-ozzy-162025.html",
+    "size": "36 wide × 30 deep × 53 high (cm)",
+    "exact": "36 wide × 30 deep × 53 high (cm)",
+    "note": "Mid-century splayed legs; open shelf plus drawer; black MDF; self-assembly.",
+    "dims": {
+     "w": 36,
+     "d": 30,
+     "h": 53
+    }
+   },
+   {
+    "name": "vidaXL slim bedside cabinet, 2 drawers, smoked oak look",
+    "shop": "vidaXL",
+    "price": 19.64,
+    "url": "https://www.vidaxl.de/e/vidaxl-nachttisch-rauchereiche-30x30x40-cm-holzwerkstoff/8720286975596.html",
+    "size": "30 wide × 30 deep × 40 high (cm)",
+    "exact": "30 wide × 30 deep × 40 high (cm)",
+    "note": "Very slim, 2 drawers; engineered wood; self-assembly; low (40 cm).",
+    "dims": {
+     "w": 30,
+     "d": 30,
+     "h": 40
+    }
+   },
+   {
+    "name": "vidaXL bedside table, solid oak, drawer and shelf",
+    "shop": "vidaXL",
+    "price": 100.99,
+    "url": "https://www.vidaxl.de/e/vidaxl-nachttisch-36x30x47-cm-massivholz-eiche/8718475528050.html",
+    "size": "36 wide × 30 deep × 47 high (cm)",
+    "exact": "36 wide × 30 deep × 47 high (cm)",
+    "note": "One drawer with knob, open lower shelf; solid oak + MDF; rustic rather than mid-century.",
+    "dims": {
+     "w": 36,
+     "d": 30,
+     "h": 47
+    }
+   },
+   {
+    "name": "vidaXL bedside cabinet, acacia / black metal, 1 door",
+    "shop": "vidaXL",
+    "price": 60.35,
+    "url": "https://www.vidaxl.de/e/vidaxl-nachttisch-braun-40-x-30-x-50-cm-massivholz-akazie-und-metall/8721012372634.html",
+    "size": "40 wide × 30 deep × 50 high (cm)",
+    "exact": "40 wide × 30 deep × 50 high (cm)",
+    "note": "Chevron door (no drawer); solid acacia + metal; assembly needed; 1 cm spare.",
+    "dims": {
+     "w": 40,
+     "d": 30,
+     "h": 50
+    }
    }
   ]
  },
