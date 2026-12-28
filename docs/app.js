@@ -615,6 +615,20 @@ function updateLights() {
 
 function buildProxy(def) {
   const g = new THREE.Group();
+  if (def.svg) {                              // a rug: its pattern is an own drawing (SVG, 1 unit = 1 cm, x = longer side)
+    const [w, d] = def.rug, t = (def.thick || 1) * M;
+    const img = new Image();
+    const tex = new THREE.Texture(img);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    img.onload = () => { tex.needsUpdate = true; };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(def.svg.replace('<svg', `<svg width="${Math.round(w * 6)}" height="${Math.round(d * 6)}"`));
+    const edge = new THREE.MeshStandardMaterial({ color: def.edge || '#d8cfc0', roughness: 1 });
+    const top = new THREE.MeshStandardMaterial({ map: tex, roughness: 1 });
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w * M, t, d * M), [edge, edge, top, edge, edge, edge]);
+    mesh.position.y = t / 2; mesh.receiveShadow = true;
+    g.add(mesh);
+    return g;
+  }
   for (const p of def.parts) {
     let geo;
     if (p.shape === 'box') geo = new THREE.BoxGeometry(p.size[0] * M, p.size[1] * M, p.size[2] * M);
@@ -673,7 +687,7 @@ function applyModel(id, idx) {
   }
   for (const node of nodesOf(id)) {
     if (node.userData.proxy) { node.remove(node.userData.proxy); node.userData.proxy = null; }
-    const proxy = def?.parts ? buildProxy(def) : null;
+    const proxy = (def?.parts || def?.svg) ? buildProxy(def) : null;
     // a cube shelf keeps its contents (records, boxes); only its boards are swapped
     const keep = id === 'cubes' && proxy ? (c) => !/^(top|bottom|side|v|h)(_?\d+)?$/.test(c.name) : () => false;
     // pieces that carry something (TV, turntable, bedside lamp) never vanish: left out means the plain stand-in stays

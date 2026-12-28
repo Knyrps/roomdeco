@@ -11,7 +11,9 @@ const fs = require('fs');
   await p.goto((process.env.BASE || 'http://localhost:8765') + '/standin.html');
   await p.waitForFunction(() => window.ready, undefined, { timeout: 60000 });
   const size = await p.evaluate((d) => window.show(d), def);
-  await p.waitForTimeout(300);
+  await p.waitForTimeout(900);                       // a rug's drawing loads as a picture first
+  await p.evaluate(() => window.redraw());
+  await p.waitForTimeout(200);
   await p.screenshot({ path: process.argv[3] });
   console.log('overall size x, y, z in cm:', size.join(' x '));
   await b.close();

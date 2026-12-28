@@ -807,62 +807,6 @@
 "notes": "Page loaded directly (HTTP 200). The noted 120 × 60 × 45 cm is correct. The 25, 14,5, 17,5 and 75 cm values were read by eye from the shop's dimension drawing: https://media.hoeffner.de/medias/large/40320270_2-202512021225.webp. The stack 14.5 + 1.2 + 25 + 4.5 = 45.2 cm, so the drawing values are rounded by about 2 mm. The page's \"Gesamtbreite\" 60 cm is the depth, and \"Gesamtlänge\" 120 cm is the long side. The main image (_4) is a room scene; clean cutouts are _3 (angled), _6 (front) and _7 (end view) at the same URL pattern. Images are 960 × 587 webp; local copies are in /tmp/claude-0/s/648878472922/scratchpad/hof/img/. No 3D model or viewer was found in the page HTML (no glb/usdz/model-viewer references). Colour hex codes are visual estimates.",
 "price_eur": 219
 },
-"rug/0": {
-"product_name": "TELEGRAFLINJE Teppich flach gewebt, gelbbeige, 170x240 cm (art. 505.552.81)",
-"dimension_text": "Maße: Länge 240 cm; Breite 170 cm; Fläche 4.08 m²; Gewicht 1445 g/m².\nVerpackung (1 Paket): Breite 46 cm; Höhe 11 cm; Länge 52 cm; Gewicht 6.03 kg.\nStructured data: width \"170 cm\", depth \"240 cm\".\nWissenswertes: \"STOPP FILT Teppichunterlage, rutschhemmend (165x235 cm)\" (a separate underlay, not part of the rug).",
-"parts": [
-{
-"name": "rug body",
-"width_cm": 170,
-"length_cm": 240,
-"note": "listed Breite and Länge; no pile height or thickness listed (flat weave)"
-},
-{
-"name": "fringe on the two short ends",
-"note": "seen in photos; length not listed"
-}
-],
-"pack_contents": "1 rug in 1 package. The STOPP FILT anti-slip underlay is sold separately.",
-"colour": "gelbbeige (beige, gelb): cream-beige ground, ochre/yellow-tan geometric motif, small black squares",
-"materials": "Baumwolle (cotton), flat-woven",
-"availability": "In stock according to the page's structured data (InStock), checked 2026-12-28. No particular store was checked.",
-"url_used": "https://www.ikea.com/de/de/p/telegraflinje-teppich-flach-gewebt-gelbbeige-50555281/",
-"notes": "The measurements come from the IKEA product page for this article. They match the 170 × 240 cm noted earlier.\n\nImage: the main picture is a straight top-down shot (fringe included), so it can be cropped and used directly as the rug texture.\n\n3D view: I found no 3D model reference in the page HTML, only generic 3D labels and the room planner link. IKEA's 3D model endpoint returned 401, so has_3d_view=false is based on the page HTML alone.\n\nRoom-scene photos: the living-room shot (1192102_pe900841) appears to show a different striped or grid pattern or the reverse side, so use the top-down picture for the look.\n\nLocal copies of the pictures are in /tmp/claude-0/s/648878472922/scratchpad/tg/ (main.jpg is the 900 px top-down shot).",
-"price_eur": 99.99
-},
-"rug/1": {
-"product_name": "VÄXELFEL Teppich Kurzflor, ocker, 160x230 cm (Art. 106.387.16)",
-"dimension_text": "Maße: Länge 230 cm; Breite 160 cm; Fläche 3.68 m²; Stärke 9 mm; Gewicht 4.50 kg. Verpackung (1 × VÄXELFEL Teppich Kurzflor, 106.387.16): Breite: 42 cm; Höhe: 12 cm; Länge: 58 cm; Gewicht: 4.52 kg",
-"pack_contents": "1 rug (1 × VÄXELFEL Teppich Kurzflor); package 42 × 12 × 58 cm, 4.52 kg",
-"colour": "ocker (ochre); product data lists \"beige, gelb\". Estimated from photos: about #C2A462",
-"materials": "Pile: 100% polyester (100% recycled). Underside coating: 100% synthetic rubber (anti-slip). Backing fabric: 100% polyester (min. 90% recycled).",
-"availability": "InStock according to the page's product data (online); store stock not checked",
-"url_used": "https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-ocker-10638716/",
-"notes": "Measurements were read from the product page's \"Maße\" section; the noted 160 × 230 cm is correct. depth_cm carries the 230 cm length (the page's product data calls it depth), and height_cm and thickness_cm both carry the 9 mm \"Stärke\". No separate pile height is listed. No 3D model or 3D view was found in the page HTML (the \"3-D-Muster\" wording refers to the pile pattern). The top-down main image is usable as a texture for the box; other downloaded photos are in /tmp/claude-0/s/648878472922/scratchpad/vax/. Colour hex values are visual estimates, not from the shop.",
-"price_eur": 59.99
-},
-"rug/2": {
-"product_name": "LOHALS Teppich flach gewebt, natur, 160x230 cm (Art. 502.773.93)",
-"dimension_text": "Maße (Produkt): Länge: 230 cm; Breite: 160 cm; Stärke: 13 mm; Fläche: 3.68 m²; Gewicht: 3200 g/m². Verpackung (1 Paket): Länge: 163 cm; Gewicht: 12.43 kg; Durchmesser: 18 cm.",
-"pack_contents": "1 rug, rolled, in 1 package (163 cm long, 18 cm diameter, 12.43 kg). The underlay (STOPP FILT) shown in one picture is a separate product and is not included.",
-"colour": "natur (natural jute, mottled tan-brown; the data feed tags it \"beige\"). Average of the main product picture is about #9b7d66, with tones #6d4f38, #8d6f58, #a88972 and #c8aa93. It looks lighter and more golden in the sunlit room picture.",
-"materials": "100% Jute, flat-woven",
-"availability": "InStock according to the page's product data (online offer); stock at a specific store was not checked.",
-"url_used": "https://www.ikea.com/de/de/p/lohals-teppich-flach-gewebt-natur-50277393/",
-"notes": "All measurements come from IKEA's own product page for this article. The 160 × 230 cm noted earlier is correct.\n\n3D model: IKEA's model feed (https://web-api.ikea.com/de/de/rotera/data/model/50277393/, sent with header \"X-Client-Id: 4863e7d2-1428-4324-890b-ae5dede24fc6\") returns https://web-api.ikea.com/de/de/rotera/static/models/50277393-mini.glb. It downloaded (HTTP 200, 289184 bytes) to /tmp/claude-0/s/648878472922/scratchpad/lohals/glb/m.glb.\n- Its mesh bounds are about 2.302 m (X) × 1.602 m (Z) × 0.020 m (Y), so the long side lies along X.\n- The GLB requires KHR_draco_mesh_compression and EXT_texture_webp, so a three.js loader needs DRACOLoader.\n- It was not rendered. It is IKEA's asset, so for the rough app model, building your own thin box is the safer choice over redistributing their file.\n\nThe main product picture is a top view with the 230 cm side vertical and could serve as a reference for the texture. Pictures are in /tmp/claude-0/s/648878472922/scratchpad/lohals/img/.",
-"price_eur": 89.99
-},
-"rug/3": {
-"product_name": "TIDTABELL Teppich flach gewebt, beige, 170x240 cm (Art. 305.552.82)",
-"dimension_text": "Länge: 240 cm; Breite: 170 cm; Fläche: 4.00 m²; Gewicht: 1400 g/m²; Stärke: 6 mm. Verpackung (1 × TIDTABELL, 305.552.82): Breite: 45 cm; Höhe: 11 cm; Länge: 60 cm; Gewicht: 6.12 kg.",
-"pack_contents": "1 rug (1 package: 60 × 45 × 11 cm, 6.12 kg). The grey anti-slip underlay in one product photo (STOPP FILT is offered as an add-on) is a separate article.",
-"colour": "beige",
-"materials": "Flor: 100% Wolle; Kette: 100% Baumwolle",
-"availability": "InStock according to the page's product data (no store or delivery check done)",
-"url_used": "https://www.ikea.com/de/de/p/tidtabell-teppich-flach-gewebt-beige-30555282/",
-"notes": "Read directly from IKEA's product page. The noted size of 170 × 240 cm is correct. height_cm is the listed Stärke of 6 mm converted to cm; the page has no \"Höhe\" for the rug itself. The product data lists \"depth: 240 cm\", the same value as Länge. No 3D model or 3D view was found in the page HTML (no .glb or model-viewer). The top-down picture 1185180_pe898299 is a 2000×2000 px image with a white border and can be cropped for use as the rug texture. Local copies are in /tmp/claude-0/s/648878472922/scratchpad/tid/.",
-"price_eur": 159
-},
 "curtains/0": {
 "product_name": "SILVERLÖNN Gardinenstore/Paar, beige/mit Gardinenband, 145x300 cm (IKEA article 104.939.78)",
 "dimension_text": "Maße (per single curtain): Länge 300 cm; Breite 145 cm; Fläche 4.35 m². Verpackung (1 Paket): Breite 29 cm; Höhe 5 cm; Länge 38 cm; Gewicht 1.30 kg. Page note: \"Die genannten Größen beziehen sich jeweils auf eine Gardine. Für die Gesamtbreite verdoppelst du die Breite einer Gardine.\"",
@@ -1732,26 +1676,6 @@
 "dimension_text": "Höhe 41 cm; Breite 60 cm; Länge 120 cm; Höhe der Beine/Füße 16 cm; Gewicht 23 kg; max. Belastung 10 kg; Paket 127,00 x 68,00 x 14,50 cm (26,3 kg)",
 "pack_contents": "1 × coffee table, unassembled; 2 sliding doors, 2 shelf compartments"
 },
-"rug/4": {
-"product_name": "GAVAR kilim rug, orange, 160×230",
-"dimension_text": "Breite: 160 cm; Länge: 230 cm; Florhöhe: 0.5 cm; Teppichfläche: 3.68 m2; Gewicht: 4 kg",
-"pack_contents": "1 x Teppich"
-},
-"rug/5": {
-"product_name": "Gino Falcone Rachele geometric rug, multicolour, 160×230",
-"dimension_text": "BHL 160|1|230 cm; Gesamtlänge 230 cm; Gesamtbreite 160 cm; Gesamthöhe 1 cm; Florhöhe 0,3 cm; package 235 × 16 × 16 cm, 5,89 kg",
-"pack_contents": "1 rug (delivered without decoration)"
-},
-"rug/6": {
-"product_name": "IKEA PS 2026 rug, low pile, ivory/red, 170×240",
-"dimension_text": "Länge 240 cm; Breite 170 cm; Fläche 4.08 m²; Stärke 16 mm; package length 170 cm, diameter 20 cm, 12.00 kg",
-"pack_contents": "1 × IKEA PS 2026 rug (106.194.02)"
-},
-"rug/7": {
-"product_name": "MARKBLÅMME rug, low pile, brown checks, 160×230",
-"dimension_text": "Länge 230 cm; Breite 160 cm; Fläche 3.68 m²; Stärke 10 mm; package length 160 cm, diameter 16 cm, 6.30 kg",
-"pack_contents": "1 × MARKBLÅMME rug (906.257.05)"
-},
 "floorlamp/3": {
 "product_name": "IKEA STOCKHOLM 2025 floor lamp, white fabric / brass, 159 cm",
 "dimension_text": "Schirmdurchmesser 50 cm; Gesamthöhe 159 cm; Kabellänge 2.0 m; package 54 × 23 × 56 cm, 9.34 kg",
@@ -1951,5 +1875,73 @@
 "nooklight/4": {
 "product_name": "KABBLEKA LED light strip, 3 m, dimmable, behind the headboard",
 "dimension_text": "Länge 3 m · 250 lm · 2700 K · 4,6 W · USB-A"
+},
+"rug/0": {
+"product_name": "TELEGRAFLINJE flat-woven, yellow-beige (cream side up, as pictured)",
+"dimension_text": "170 × 240 cm; pile/thickness not listed (flat-woven, 1445 g/m²)"
+},
+"rug/1": {
+"product_name": "TELEGRAFLINJE flat-woven, yellow-beige, reverse side up (ochre with dark bars)",
+"dimension_text": "170 × 240 cm; pile/thickness not listed (flat-woven, 1445 g/m²)"
+},
+"rug/2": {
+"product_name": "VÄXELFEL low pile, ochre",
+"dimension_text": "160 × 230 cm"
+},
+"rug/3": {
+"product_name": "VÄXELFEL low pile, blue",
+"dimension_text": "160 × 230 cm"
+},
+"rug/4": {
+"product_name": "VÄXELFEL low pile, ivory white",
+"dimension_text": "160 × 230 cm"
+},
+"rug/5": {
+"product_name": "LOHALS jute rug, flat-woven, natural",
+"dimension_text": "LOHALS Teppich flach gewebt, natur, 160x230 cm"
+},
+"rug/6": {
+"product_name": "TIDTABELL flat-woven, beige",
+"dimension_text": "Länge 240 cm, Breite 170 cm, Stärke 6 mm, 1400 g/m²"
+},
+"rug/7": {
+"product_name": "TIDTABELL flat-woven, grey",
+"dimension_text": "Länge 240 cm, Breite 170 cm, Stärke 6 mm, 1400 g/m²"
+},
+"rug/8": {
+"product_name": "TIDTABELL flat-woven, grey-blue",
+"dimension_text": "Länge 240 cm, Breite 170 cm, Stärke 6 mm, 1400 g/m²"
+},
+"rug/9": {
+"product_name": "GAVAR cotton kilim, orange, 160×230",
+"dimension_text": "160×230 cm"
+},
+"rug/10": {
+"product_name": "Rachele vintage rug, multicolour geometric",
+"dimension_text": "BHL 160|1|230 cm, Florhöhe 0,3 cm"
+},
+"rug/11": {
+"product_name": "Rachele, grey geometric abstract",
+"dimension_text": "160 × 230 cm, 1 cm total height, 0.3 cm pile"
+},
+"rug/12": {
+"product_name": "Rachele, beige abstract streaks",
+"dimension_text": "160 × 230 cm, 1 cm total height, 0.3 cm pile"
+},
+"rug/13": {
+"product_name": "Rachele, anthracite-navy overdyed medallion",
+"dimension_text": "160 × 230 cm, 1 cm total height, 0.3 cm pile"
+},
+"rug/14": {
+"product_name": "Rachele, pale grey multi abstract",
+"dimension_text": "160 × 230 cm, 1 cm total height, 0.3 cm pile"
+},
+"rug/15": {
+"product_name": "IKEA PS 2026 rug, low pile, ivory/red",
+"dimension_text": "Länge 240 cm, Breite 170 cm, Stärke 16 mm, Fläche 4.08 m²"
+},
+"rug/16": {
+"product_name": "MARKBLÅMME low-pile rug, multicolour checks (brown, cream, pink, navy)",
+"dimension_text": "Länge 230 cm, Breite 160 cm, Stärke 10 mm"
 }
 }

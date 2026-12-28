@@ -725,17 +725,29 @@
   "size": "170 × 240 cm",
   "options": [
    {
-    "name": "TELEGRAFLINJE flat-woven, yellow-beige",
+    "name": "TELEGRAFLINJE flat-woven, yellow-beige (cream side up, as pictured)",
     "shop": "IKEA",
     "price": 99.99,
     "url": "https://www.ikea.com/de/de/p/telegraflinje-teppich-flach-gewebt-gelbbeige-50555281/",
-    "size": "170 × 240 cm",
-    "note": "cotton; the size in the model",
-    "exact": "170 × 240 cm",
+    "size": "170 × 240 cm; pile/thickness not listed (flat-woven, 1445 g/m²)",
+    "exact": "170 × 240 cm; pile/thickness not listed (flat-woven, 1445 g/m²)",
+    "note": "100% cotton; cream ground, ochre stepped corners, small black squares, fringed ends.",
     "dims": {
-     "w": 170,
-     "d": 240,
-     "l": 240
+     "l": 240,
+     "w": 170
+    }
+   },
+   {
+    "name": "TELEGRAFLINJE flat-woven, yellow-beige, reverse side up (ochre with dark bars)",
+    "shop": "IKEA",
+    "price": 99.99,
+    "url": "https://www.ikea.com/de/de/p/telegraflinje-teppich-flach-gewebt-gelbbeige-50555281/",
+    "size": "170 × 240 cm; pile/thickness not listed (flat-woven, 1445 g/m²)",
+    "exact": "170 × 240 cm; pile/thickness not listed (flat-woven, 1445 g/m²)",
+    "note": "Same rug turned over (reversible): ochre ground, cream stepped corners, dark stripes across the width.",
+    "dims": {
+     "l": 240,
+     "w": 170
     }
    },
    {
@@ -743,31 +755,51 @@
     "shop": "IKEA",
     "price": 59.99,
     "url": "https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-ocker-10638716/",
-    "size": "160 × 230 cm",
-    "note": "synthetic; strongest colour",
-    "exact": "160 × 230 cm, 0.9 cm thick",
+    "size": "160 × 230 cm, 9 mm thick",
+    "exact": "160 × 230 cm, 9 mm thick",
+    "note": "100% recycled polyester pile, anti-slip back; warm ochre with a raised wavy 3-D relief.",
     "dims": {
-     "w": 160,
-     "d": 230,
-     "h": 0.9,
      "l": 230,
-     "t": 0.9
+     "w": 160
     }
    },
    {
-    "name": "LOHALS flat-woven, natural",
+    "name": "VÄXELFEL low pile, blue",
+    "shop": "IKEA",
+    "price": 59.99,
+    "url": "https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-blau-20638706/",
+    "size": "160 × 230 cm, 9 mm thick",
+    "exact": "160 × 230 cm, 9 mm thick",
+    "note": "100% recycled polyester pile; muted grey-teal blue with the same kind of wavy relief.",
+    "dims": {
+     "l": 230,
+     "w": 160
+    }
+   },
+   {
+    "name": "VÄXELFEL low pile, ivory white",
+    "shop": "IKEA",
+    "price": 59.99,
+    "url": "https://www.ikea.com/de/de/p/vaexelfel-teppich-kurzflor-elfenbeinweiss-20636967/",
+    "size": "160 × 230 cm, 9 mm thick",
+    "exact": "160 × 230 cm, 9 mm thick",
+    "note": "100% recycled polyester pile; ivory with a quiet tone-on-tone wavy relief.",
+    "dims": {
+     "l": 230,
+     "w": 160
+    }
+   },
+   {
+    "name": "LOHALS jute rug, flat-woven, natural",
     "shop": "IKEA",
     "price": 89.99,
     "url": "https://www.ikea.com/de/de/p/lohals-teppich-flach-gewebt-natur-50277393/",
-    "size": "160 × 230 cm",
-    "note": "natural fibre",
-    "exact": "160 × 230 cm, 1.3 cm thick",
+    "size": "160 × 230 cm, 13 mm thick",
+    "exact": "160 × 230 cm, 13 mm thick",
+    "note": "100% jute, 3200 g/m²; chunky ribbed weave in mottled warm brown-beige",
     "dims": {
-     "w": 160,
-     "d": 230,
-     "h": 1.3,
      "l": 230,
-     "t": 1.3
+     "w": 160
     }
    },
    {
@@ -775,70 +807,142 @@
     "shop": "IKEA",
     "price": 159,
     "url": "https://www.ikea.com/de/de/p/tidtabell-teppich-flach-gewebt-beige-30555282/",
-    "size": "170 × 240 cm",
-    "note": "wool",
-    "exact": "170 × 240 cm, 0.6 cm thick",
+    "size": "170 × 240 cm, 6 mm thick",
+    "exact": "170 × 240 cm, 6 mm thick",
+    "note": "Pile yarn 100% wool, warp 100% cotton; creamy off-white with soft, uneven cross stripes and dark flecks",
     "dims": {
-     "w": 170,
-     "h": 0.6,
      "l": 240,
-     "t": 0.6
+     "w": 170
     }
    },
    {
-    "name": "GAVAR kilim rug, orange, 160×230",
+    "name": "TIDTABELL flat-woven, grey",
+    "shop": "IKEA",
+    "price": 159,
+    "url": "https://www.ikea.com/de/de/p/tidtabell-teppich-flach-gewebt-grau-60561856/",
+    "size": "170 × 240 cm, 6 mm thick",
+    "exact": "170 × 240 cm, 6 mm thick",
+    "note": "Pile yarn 100% wool, warp 100% cotton; warm mid grey-taupe melange with uneven cross stripes and dark flecks",
+    "dims": {
+     "l": 240,
+     "w": 170
+    }
+   },
+   {
+    "name": "TIDTABELL flat-woven, grey-blue",
+    "shop": "IKEA",
+    "price": 159,
+    "url": "https://www.ikea.com/de/de/p/tidtabell-teppich-flach-gewebt-graublau-40561862/",
+    "size": "170 × 240 cm, 6 mm thick",
+    "exact": "170 × 240 cm, 6 mm thick",
+    "note": "Pile yarn 100% wool, warp 100% cotton; muted grey-blue with subtle cross stripes and lighter end hems",
+    "dims": {
+     "l": 240,
+     "w": 170
+    }
+   },
+   {
+    "name": "GAVAR cotton kilim, orange, 160×230",
     "shop": "Beliani",
     "price": 109.99,
     "url": "https://www.beliani.de/kelim-teppich-baumwolle-orange-160-x-230-cm-geometrisches-muster-kurzflor-gavar.html",
-    "exact": "230 long × 160 wide cm, pile 0.5 cm",
-    "note": "Hand-woven cotton kilim, rust-orange field with geometric motifs and fringes, machine washable; back in stock 13.02.2027. Fringe length is not listed. Price as loaded by the product page (was 169.00).",
-    "size": "230 long × 160 wide cm, pile 0.5 cm",
+    "size": "160 × 230 cm, pile height 0.5 cm",
+    "exact": "160 × 230 cm, pile height 0.5 cm",
+    "note": "100% cotton, handwoven flatweave; orange with beige and dark brown ethnic pattern, fringed short ends",
     "dims": {
      "l": 230,
-     "w": 160,
-     "h": 0.5
+     "w": 160
     }
    },
    {
-    "name": "Gino Falcone Rachele geometric rug, multicolour, 160×230",
+    "name": "Rachele vintage rug, multicolour geometric",
     "shop": "Höffner",
     "price": 213.18,
     "url": "https://www.hoeffner.de/artikel/11789264",
-    "exact": "230 long × 160 wide × 1 high cm, pile 0.3 cm",
-    "note": "Flat 100% polyester, washable, mid-century style triangles in ochre, rust and petrol. Plus 59 € flat carrier shipping. Online price 213,18 € (struck-through 406,99 €).",
-    "size": "230 long × 160 wide × 1 high cm, pile 0.3 cm",
+    "size": "160 × 230 cm, 1 cm total height, 0.3 cm pile",
+    "exact": "160 × 230 cm, 1 cm total height, 0.3 cm pile",
+    "note": "100% polyester, machine-woven, washable; overlapping diamonds and striped triangles.",
     "dims": {
      "l": 230,
-     "w": 160,
-     "h": 1
+     "w": 160
     }
    },
    {
-    "name": "IKEA PS 2026 rug, low pile, ivory/red, 170×240",
+    "name": "Rachele, grey geometric abstract",
+    "shop": "Höffner",
+    "price": 213.18,
+    "url": "https://www.hoeffner.de/artikel/11789272",
+    "size": "160 × 230 cm, 1 cm total height, 0.3 cm pile",
+    "exact": "160 × 230 cm, 1 cm total height, 0.3 cm pile",
+    "note": "100% polyester; pale diagonal lattice bands over dark hatched fields (colour 'Grau').",
+    "dims": {
+     "l": 230,
+     "w": 160
+    }
+   },
+   {
+    "name": "Rachele, beige abstract streaks",
+    "shop": "Höffner",
+    "price": 213.18,
+    "url": "https://www.hoeffner.de/artikel/11789280",
+    "size": "160 × 230 cm, 1 cm total height, 0.3 cm pile",
+    "exact": "160 × 230 cm, 1 cm total height, 0.3 cm pile",
+    "note": "100% polyester; greige-mauve distressed streaks running across the short side (colour 'Beige').",
+    "dims": {
+     "l": 230,
+     "w": 160
+    }
+   },
+   {
+    "name": "Rachele, anthracite-navy overdyed medallion",
+    "shop": "Höffner",
+    "price": 213.18,
+    "url": "https://www.hoeffner.de/artikel/11789287",
+    "size": "160 × 230 cm, 1 cm total height, 0.3 cm pile",
+    "exact": "160 × 230 cm, 1 cm total height, 0.3 cm pile",
+    "note": "100% polyester; faded oriental border and centre medallion, grey to navy (colour 'Anthrazit').",
+    "dims": {
+     "l": 230,
+     "w": 160
+    }
+   },
+   {
+    "name": "Rachele, pale grey multi abstract",
+    "shop": "Höffner",
+    "price": 213.18,
+    "url": "https://www.hoeffner.de/artikel/11789288",
+    "size": "160 × 230 cm, 1 cm total height, 0.3 cm pile",
+    "exact": "160 × 230 cm, 1 cm total height, 0.3 cm pile",
+    "note": "100% polyester; light grey with soft blue and apricot patches (colour 'Grau', titled Grau Multi).",
+    "dims": {
+     "l": 230,
+     "w": 160
+    }
+   },
+   {
+    "name": "IKEA PS 2026 rug, low pile, ivory/red",
     "shop": "IKEA",
     "price": 149,
     "url": "https://www.ikea.com/de/de/p/ikea-ps-2026-teppich-kurzflor-elfenbeinweiss-rot-10619402/",
-    "exact": "240 long × 170 wide × 1.6 thick cm",
-    "note": "Bold two-circle graphic in graded red on ivory; at 16 mm it is the thickest of these.",
-    "size": "240 long × 170 wide × 1.6 thick cm",
+    "size": "170 × 240 cm, 16 mm thick (art. 106.194.02)",
+    "exact": "170 × 240 cm, 16 mm thick (art. 106.194.02)",
+    "note": "100% polypropylene pile, synthetic rubber backing. A large red figure-eight of two merging circles, shaded dark to light, on ivory.",
     "dims": {
      "l": 240,
-     "w": 170,
-     "h": 1.6
+     "w": 170
     }
    },
    {
-    "name": "MARKBLÅMME rug, low pile, brown checks, 160×230",
+    "name": "MARKBLÅMME low-pile rug, multicolour checks (brown, cream, pink, navy)",
     "shop": "IKEA",
     "price": 129,
     "url": "https://www.ikea.com/de/de/p/markblamme-teppich-kurzflor-bunt-karos-90625705/",
-    "exact": "230 long × 160 wide × 1 thick cm",
-    "note": "Retro block-check pattern; the light areas have a shorter pile, giving relief. IKEA lists the colour as multicolour.",
-    "size": "230 long × 160 wide × 1 thick cm",
+    "size": "160 × 230 cm, 10 mm thick",
+    "exact": "160 × 230 cm, 10 mm thick",
+    "note": "Pile 78% polypropylene, 22% polyester (min. 90% recycled), synthetic rubber backing; red-brown checks with cream, pink and navy.",
     "dims": {
      "l": 230,
-     "w": 160,
-     "h": 1
+     "w": 160
     }
    }
   ]
