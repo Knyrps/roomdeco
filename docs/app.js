@@ -604,7 +604,8 @@ function applyModel(id, idx) {
     scene3d.traverse((o) => {
       if (!o.isMesh || !RECOLOUR[id].test(o.name)) return;
       if (!o.userData.own) { o.userData.own = true; o.userData.base = o.material.color.clone(); o.material = o.material.clone(); }
-      o.material.color.copy(def?.color ? new THREE.Color(def.color) : o.userData.base);
+      // curtains are sheer: daylight washes the fabric colour out, so show it lighter than the swatch
+      o.material.color.copy(def?.color ? new THREE.Color(def.color).lerp(new THREE.Color('#ffffff'), id === 'curtains' ? 0.45 : 0) : o.userData.base);
       o.visible = idx >= 0;
     });
     return;
@@ -612,8 +613,15 @@ function applyModel(id, idx) {
   for (const node of nodesOf(id)) {
     if (node.userData.proxy) { node.remove(node.userData.proxy); node.userData.proxy = null; }
     const proxy = def?.parts ? buildProxy(def) : null;
-    for (const c of node.children) c.visible = !proxy && idx >= 0;
-    if (proxy) { node.add(proxy); node.userData.proxy = proxy; }
+    // a cube shelf keeps its contents (records, boxes); only its boards are swapped
+    const keep = id === 'cubes' && proxy ? (c) => !/^(top|bottom|side|v|h)(_?\d+)?$/.test(c.name) : () => false;
+    for (const c of node.children) c.visible = (!proxy && idx >= 0) || keep(c);
+    if (proxy) {
+      // pieces that stand against a wall keep their back where the generic piece had it
+      const generic = { wardrobe: 58, tvboard: 45, cubes: 39 }[id];
+      if (generic && def.dims) proxy.position.z = (def.dims[1] - generic) / 2 * M;
+      node.add(proxy); node.userData.proxy = proxy;
+    }
     if (id === 'tvboard') {                 // the TV stands on whatever board is shown, and the towers close up to it
       const sibs = node.parent.children.filter((c) => c !== node);
       const tvNode = sibs.find((c) => c.name.startsWith('i_tv') && !c.name.startsWith('i_tvboard'));
