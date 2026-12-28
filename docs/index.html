@@ -39,6 +39,8 @@
   #areas .pair { display: contents; }
   #areas .label { font-size: 12px; color: var(--muted); letter-spacing: .02em; }
 
+  .group.multi { flex-wrap: wrap; max-width: 300px; }
+  .group button:disabled { opacity: .45; cursor: default; }
   /* cards */
   .sheet { right: 12px; top: 12px; width: min(400px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; padding: 18px 18px 20px; z-index: 3; overscroll-behavior: contain; }
   .sheet h2 { font-size: 19px; line-height: 1.25; margin: 0 44px 8px 0; letter-spacing: -.01em; }
@@ -89,7 +91,7 @@
 </style>
 
 <script type="importmap">
-{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
 </script>
 </head>
 <body>

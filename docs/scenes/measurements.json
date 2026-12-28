@@ -1651,5 +1651,305 @@
 "wardrobe/5": {
 "product_name": "PAX / HASVIK Kleiderschrank mit Schiebetüren, graubeige (795.622.38)",
 "dimension_text": "Breite: 150 cm, Tiefe: 66 cm, Höhe: 236.4 cm (overall, with doors). Frame alone: 74.8 × 58 × 236.4 cm, two frames. HASVIK door pair: 150 × 236.0 cm, installation depth 7.5 cm, panel thickness 2.2 cm."
+},
+"wardrobe/6": {
+"product_name": "JYSK RABERG sliding-door wardrobe with mirror, warm oak, 150×200",
+"dimension_text": "Größe montiert: Breite: 150 cm, Höhe: 200 cm, Tiefe: 64 cm; B150 x H200 x T64 cm; Gewicht 124 kg",
+"pack_contents": "Wardrobe with 2 sliding doors (1 mirror), 2 shelves, 2 clothes rails"
+},
+"wardrobe/7": {
+"product_name": "Höffner Grand sliding-door wardrobe, two full mirror doors, white, 150×215",
+"dimension_text": "BHT 150|215|62 cm; Gesamttiefe 62 cm, Gesamtbreite 150 cm, Gesamthöhe 215 cm",
+"pack_contents": "2 fully mirrored sliding doors, 1 clothes rail, 5 shelves, silver metal grip profiles; 5 packages"
+},
+"wardrobe/8": {
+"product_name": "Höffner Vista sliding-door wardrobe with one mirror door, Sonoma oak / white, 150×200",
+"dimension_text": "Gesamtlänge 61 cm, Gesamtbreite 150 cm, Gesamthöhe 200 cm",
+"pack_contents": "2 sliding doors (1 mirror), 1 height-adjustable clothes rail, 3 adjustable shelves, trim strips, mounting hardware; 3 packages"
+},
+"wardrobe/9": {
+"product_name": "IKEA PAX / MEHAMN sliding-door wardrobe, white / oak effect, 150×66×236",
+"dimension_text": "Breite 150 cm, Höhe 236 cm, Tiefe 66 cm; 150x66x236 cm",
+"pack_contents": "2× PAX frame 75×58×236, 2× MEHAMN 4-panel door sets, sliding-door frame with rail, 3 clothes rails, 5 shelves; 13 packages"
+},
+"cubes/2": {
+"product_name": "vidaXL record shelf, black oak look, wooden legs, 84.5 × 38 × 89 cm (862870)",
+"dimension_text": "Gesamtabmessungen: 84,5 x 38 x 89 cm (L x B x H). Dimension drawing on the page: compartments 35 cm wide (left) and 45 cm wide (right); heights 36,5 (top left), 35 (top right), 39,5 (bottom); legs 10 cm. Weight 22,9 kg.",
+"pack_contents": "1 x record shelf (Plattenregal), assembly required"
+},
+"cubes/3": {
+"product_name": "vidaXL record shelf, black oak look, black sled legs, 84.5 × 38 × 89 cm (862916)",
+"dimension_text": "Title: 85 x 38 x 89 cm; variant label: 84,5 x 38 x 89 cm. Dimension drawing: width 84,5, depth 38, height 89 (cabinet 79 + legs 10); compartments 35 and 45 cm wide; 35 and 39,5 cm high. Weight 23,95 kg.",
+"pack_contents": "1 x record shelf (Plattenregal), assembly required"
+},
+"cubes/4": {
+"product_name": "POCO Raumteiler Max 4-cube, anthracite, 73 × 33 × 73 cm",
+"dimension_text": "B/H/T: ca. 73 x 73 x 33 cm; package 34,0 × 14,0 × 78,5 cm, 20,1 kg. Compartment size is not listed.",
+"pack_contents": "1 shelf unit (1 parcel); castor set and folding boxes cost extra"
+},
+"cubes/5": {
+"product_name": "IKEA KALLAX with 2 doors, walnut effect, 77 × 77 cm",
+"dimension_text": "Breite 76.5 cm; Tiefe 39 cm; Höhe 76.5 cm; max. Belastung/Regalboden 13 kg; sold as 77x77 cm",
+"pack_contents": "1x KALLAX shelf unit 77x77 (206.533.20) + 2x KALLAX door insert (806.533.17)"
+},
+"tvboard/4": {
+"product_name": "DETROIT TV unit with slatted sliding doors, dark walnut tone, 149 cm",
+"dimension_text": "Höhe: 44 cm, Breite: 149 cm, Tiefe: 35 cm; Gewicht 25 kg; max. Belastung Oberplatte 50 kg, pro Fach 5 kg, Schublade 21 kg",
+"pack_contents": "1 x TV-Möbel, unassembled"
+},
+"tvboard/5": {
+"product_name": "Calary TV lowboard with fluted sliding doors, dark oak, 138 cm",
+"dimension_text": "Breite 138 cm, Höhe 55 cm, Tiefe 40 cm; Gewicht 32 kg; Innenmaße der Ablage B 49 × H 7–15 × T 32 cm; Paket 144 × 46 × 35 cm",
+"pack_contents": "Lowboard, legs to screw on, wall fixing bracket"
+},
+"tvboard/6": {
+"product_name": "JOSE TV unit with ribbed sliding door and drawer, dark brown/black, 120 cm",
+"dimension_text": "Höhe: 46 cm, Breite: 120 cm, Tiefe: 40 cm; Gewicht 22 kg; max. Belastung Oberplatte 30 kg, pro Fach 12 kg, Schublade 3 kg",
+"pack_contents": "1 x TV-Möbel, unassembled"
+},
+"tvboard/7": {
+"product_name": "BESTÅ TV bench with drawers, dark brown stained oak veneer, on legs, 120 cm",
+"dimension_text": "Breite 120 cm, Tiefe 42 cm, Höhe 48 cm; Schubladen innen 51 cm breit, 32.5 cm tief; max. 20 kg/Boden, 10 kg/Schublade; max. TV-Gewicht 16 kg",
+"pack_contents": "1x BESTÅ frame, 2x shelf, 2x drawer box, 2x soft-close runner, 2x HEDEVIKEN drawer front, 2x STUBBARP leg, 1x support leg (12 packages)"
+},
+"table/4": {
+"product_name": "Höffner Ferro coffee table, solid oak / black sled frame, 110×60",
+"dimension_text": "Gesamtlänge 110 cm; Maße Tisch (LxB) 110 x 60 cm; Stärke Tischplatte 1,5 cm; Gesamtbreite 60 cm; Gesamthöhe 40 cm; Packstück 1: Länge 120 cm, Höhe 8 cm, Breite 70 cm, 13,2 kg; max. Belastbarkeit ca. 50 kg",
+"pack_contents": "1 package, supplied disassembled; decoration not included"
+},
+"table/5": {
+"product_name": "JYSK LYNGVIG coffee table with slatted shelf, natural oak, 70×130",
+"dimension_text": "Größe montiert: Breite 70 cm, Länge 130 cm, Höhe 45 cm; Abstand zwischen den Beinen 96 cm, 46 cm; Bodenfreiheit unter dem Tisch 43 cm; Größe unmontiert: Breite 79 cm, Länge 139 cm, Höhe 8 cm; 19 kg; max. Belastung: Regal 5 kg, Oberseite 20 kg",
+"pack_contents": "1 package, self-assembly; 1 shelf"
+},
+"table/6": {
+"product_name": "Beliani DELANO coffee table, concrete look / black frame, 100×60",
+"dimension_text": "Höhe 40 cm; Breite 60 cm; Länge 100 cm; Höhe der Beine/Füße 35 cm; Gewicht 12,35 kg; max. Belastung 50 kg; Paket 112,50 x 71,00 x 19,00 cm (14,5 kg)",
+"pack_contents": "1 × coffee table, partly assembled"
+},
+"table/7": {
+"product_name": "Beliani JOSE coffee table with sliding doors, dark wood / black, 120×60",
+"dimension_text": "Höhe 41 cm; Breite 60 cm; Länge 120 cm; Höhe der Beine/Füße 16 cm; Gewicht 23 kg; max. Belastung 10 kg; Paket 127,00 x 68,00 x 14,50 cm (26,3 kg)",
+"pack_contents": "1 × coffee table, unassembled; 2 sliding doors, 2 shelf compartments"
+},
+"rug/4": {
+"product_name": "GAVAR kilim rug, orange, 160×230",
+"dimension_text": "Breite: 160 cm; Länge: 230 cm; Florhöhe: 0.5 cm; Teppichfläche: 3.68 m2; Gewicht: 4 kg",
+"pack_contents": "1 x Teppich"
+},
+"rug/5": {
+"product_name": "Gino Falcone Rachele geometric rug, multicolour, 160×230",
+"dimension_text": "BHL 160|1|230 cm; Gesamtlänge 230 cm; Gesamtbreite 160 cm; Gesamthöhe 1 cm; Florhöhe 0,3 cm; package 235 × 16 × 16 cm, 5,89 kg",
+"pack_contents": "1 rug (delivered without decoration)"
+},
+"rug/6": {
+"product_name": "IKEA PS 2026 rug, low pile, ivory/red, 170×240",
+"dimension_text": "Länge 240 cm; Breite 170 cm; Fläche 4.08 m²; Stärke 16 mm; package length 170 cm, diameter 20 cm, 12.00 kg",
+"pack_contents": "1 × IKEA PS 2026 rug (106.194.02)"
+},
+"rug/7": {
+"product_name": "MARKBLÅMME rug, low pile, brown checks, 160×230",
+"dimension_text": "Länge 230 cm; Breite 160 cm; Fläche 3.68 m²; Stärke 10 mm; package length 160 cm, diameter 16 cm, 6.30 kg",
+"pack_contents": "1 × MARKBLÅMME rug (906.257.05)"
+},
+"floorlamp/3": {
+"product_name": "IKEA STOCKHOLM 2025 floor lamp, white fabric / brass, 159 cm",
+"dimension_text": "Schirmdurchmesser 50 cm; Gesamthöhe 159 cm; Kabellänge 2.0 m; package 54 × 23 × 56 cm, 9.34 kg",
+"pack_contents": "Floor lamp; bulb sold separately (E27, max 16 W)"
+},
+"floorlamp/4": {
+"product_name": "Lindby Charlia tripod floor lamp, walnut / white, 150 cm",
+"dimension_text": "Höhe: 150 cm; Durchmesser: 50 cm; Länge Kabel 340 cm; Nettogewicht 2,55 kg",
+"pack_contents": "Floor lamp; bulb not included (E27)"
+},
+"floorlamp/5": {
+"product_name": "Lindby Thoralf tripod floor lamp, black / gold, 153 cm",
+"dimension_text": "Höhe: 153 cm; Durchmesser: 50 cm; Höhe Schirm 25 cm; Länge Kabel 180 cm; Nettogewicht 2,16 kg",
+"pack_contents": "Floor lamp; bulb not included (E27)"
+},
+"floorlamp/6": {
+"product_name": "KHG tripod floor lamp with shelf, bamboo / white, 151 cm",
+"dimension_text": "BHT 50|151|44 cm; Gesamtbreite 50 cm; Gesamttiefe 44 cm; Gesamthöhe 151 cm",
+"pack_contents": "Floor lamp in 2 packages, to be assembled; bulb not included (E27)"
+},
+"tablelamp/2": {
+"product_name": "Westwing Eileen ceramic table lamp, light beige, Ø26 × 36 cm",
+"dimension_text": "Durchmesser 26 cm; Höhe 36 cm; Höhe Lampenschirm 15 cm; Durchmesser Lampenschirm 26 cm; Höhe Lampenfuß 20 cm; Durchmesser Lampenfuß 20 cm; Kabellänge 170 cm; Gewicht 1,8 kg; Paketmaße 30 x 30 x 35 cm (3 kg)",
+"pack_contents": "1 lamp; bulb not included (E27)"
+},
+"tablelamp/3": {
+"product_name": "Westwing Matilda table lamp, brass-coloured, Ø29 × 45 cm",
+"dimension_text": "Durchmesser 29 cm; Höhe 45 cm; Höhe Lampenschirm 14 cm; Durchmesser Lampenschirm 29 cm; Durchmesser Lampenfuß 15 cm; Kabellänge 175 cm; Gewicht 2 kg",
+"pack_contents": "1 lamp; bulb not included (E27, max. 4 W)"
+},
+"tablelamp/4": {
+"product_name": "Lindby Kimiko table lamp, fluted wood / beige, Ø25 × 38 cm",
+"dimension_text": "Höhe 38 cm; Durchmesser 25 cm; Fuß Ø 10 cm, Höhe 18 cm; Länge Kabel / Anschlussleitung 187 cm (also 'Länge Kabel 300 cm' under Sonstige Maße); Nettogewicht 0,95 kg",
+"pack_contents": "1 lamp; bulb not included (E27); switch on cable"
+},
+"tablelamp/5": {
+"product_name": "IKEA BLIDVÄDER table lamp, off-white ceramic / beige, 50 cm",
+"dimension_text": "Höhe 50 cm; Schirmbreite 30 cm; Fußdurchmesser 17 cm; Fußhöhe 24 cm; Kabellänge 2.3 m; max. 16 W",
+"pack_contents": "1 lamp; bulb sold separately (E27)"
+},
+"sidetable/2": {
+"product_name": "JYSK RAASTED side table, round Ø40, warm oak look",
+"dimension_text": "Ø40 x H55 cm; Größe montiert: Durchmesser 40 cm, Höhe 55 cm; Größe unmontiert: Breite 46 cm, Länge 59 cm, Höhe 6 cm; Gewicht 6 kg; max. Belastung Oberseite 5 kg",
+"pack_contents": "1 side table, self-assembly, 1 package (46 × 59 × 6 cm)"
+},
+"sidetable/3": {
+"product_name": "Höffner side table, round Ø50, rustic brown / black metal",
+"dimension_text": "Gesamtlänge 50 cm; Maße Tisch (LxB) 50x50; Gesamtbreite 50 cm; Gesamthöhe 57 cm; Stärke Tischplatte 1,5 cm; Form rund; max. Belastbarkeit ca. 5,4 kg; Packstück 63 x 56 x 13 cm, 6,4 kg",
+"pack_contents": "1 side table, delivered disassembled in 1 parcel; decoration not included"
+},
+"sidetable/4": {
+"product_name": "HAKU tray side table, round Ø39, black metal",
+"dimension_text": "Ø/H 39/50 cm; Breite 39 cm, Tiefe 39 cm, Höhe 50 cm (ca.-Maße); B/H/T 39 x 50 x 39 cm; Belastbarkeit max. 8 kg; Gewicht 1,62 kg",
+"pack_contents": "1 x side table, delivered assembled, 1 parcel"
+},
+"sidetable/5": {
+"product_name": "IKEA TONSTAD bedside table, 40×40×59, oak veneer",
+"dimension_text": "40x40x59 cm; Höhe 59 cm, Breite 40 cm, Tiefe 40 cm; Schubladentiefe innen 30 cm; Schubladenbreite innen 28 cm; freie Höhe unter dem Möbel 11 cm; Verpackung 58 x 5 x 78 cm, 11,26 kg",
+"pack_contents": "1 TONSTAD side table (drawer and lower shelf), 1 package, self-assembly"
+},
+"pendant/2": {
+"product_name": "IKEA VÄXJÖ pendant, beige metal, Ø38",
+"dimension_text": "Höhe 26 cm; Durchmesser 38 cm; Kabellänge 1.5 m",
+"pack_contents": "Pendant with cord; bulb (E27) and ceiling hook sold separately"
+},
+"pendant/3": {
+"product_name": "PR Home Aira pendant, oiled brass wavy shade, Ø41",
+"dimension_text": "Höhe 18 cm; Durchmesser 41 cm; Abhängung max 178 cm",
+"pack_contents": "Pendant with canopy for hard-wiring; bulb (E27) not included"
+},
+"pendant/4": {
+"product_name": "Westwing Collection Eden pendant, woven bamboo, Ø45",
+"dimension_text": "Höhe Aufhängung max. 141 cm; Durchmesser 45 cm; Höhe Lampenschirm 21 cm; Durchmesser Lampenschirm 45 cm; Kabellänge 120 cm; Paket 49 x 49 x 27 cm, 2 kg",
+"pack_contents": "Pendant with metal canopy; bulb (1 x E27, max 40 W) not included"
+},
+"pendant/5": {
+"product_name": "Lindby Valdorin pendant, beige paper, Ø40",
+"dimension_text": "Höhe 26 cm; Durchmesser 40 cm; Abhängung max 150 cm; Baldachin Ø 10 cm, Höhe 2,5 cm; Höhe je Schirm 13 cm",
+"pack_contents": "Pendant with canopy; bulb (E27) not included"
+},
+"curtains/5": {
+"product_name": "Westwing Collection Harmony sheer linen pair, off white, 140×260",
+"dimension_text": "Breite 140 cm; Länge 260 cm; Gewicht 500 g",
+"pack_contents": "Price per pair (2 curtains); 3 sets for three windows"
+},
+"curtains/6": {
+"product_name": "IKEA DYTÅG linen curtain pair, white, 145×250",
+"dimension_text": "Länge 250 cm; Breite 145 cm; Gewicht 1.30 kg; Fläche 3.63 m²",
+"pack_contents": "Price per pair (2 panels), with heading tape; 3 pairs for three windows"
+},
+"curtains/7": {
+"product_name": "IKEA ROSENROBINIA sheer pair, white, 145×300",
+"dimension_text": "Länge 300 cm; Breite 145 cm; Fläche 4.35 m²",
+"pack_contents": "Price per pair (2 panels), with heading tape; 3 pairs for three windows"
+},
+"curtains/8": {
+"product_name": "JYSK UTKLIPPAN sheer curtain, sand, 140×245 (single)",
+"dimension_text": "1 x B140 x H245 cm; 130 g/m²",
+"pack_contents": "Price per single panel (1 Stück); 6 panels for three windows. Hemming tape included."
+},
+"curtainrods/3": {
+"product_name": "Gardinia Thasos rod set, gold/brass look, 100-190 cm",
+"dimension_text": "Länge 100 - 190 cm; Max. Länge 190.0 cm; Durchmesser 19 mm (title: Ø 19/22 mm); Trägerlänge (Wandabstand) 8.0 cm; 3 Träger; Gewicht 695 g",
+"pack_contents": "Rod, 3 metal brackets, finials, fixing material; rings not included"
+},
+"curtainrods/4": {
+"product_name": "JYSK BALL curtain rod, black, 120-210 cm",
+"dimension_text": "Länge: 120-210 cm; Durchmesser 19/16",
+"pack_contents": "Not listed on the product page"
+},
+"curtainrods/5": {
+"product_name": "mydeco Mini wooden rod set, beech, 200 cm",
+"dimension_text": "Länge 200 cm; Durchmesser 28 mm; Höhe 2,00 m; Breite 2,8 cm; Tiefe 2,8 cm; Gewicht 920 g",
+"pack_contents": "Rod, brackets, finials, rings, pleat hooks, fixing material"
+},
+"curtainrods/6": {
+"product_name": "toom Cap curtain rod set, white, 130-240 cm",
+"dimension_text": "Länge min. 130 cm; Länge 240 cm; Durchmesser 16 mm (Ø 16/13 mm)",
+"pack_contents": "1 rod, metal brackets, plastic end pieces, plastic rings with pleat hooks, fixing material"
+},
+"art/3": {
+"product_name": "BGA Stilren frame 50×70, walnut",
+"dimension_text": "Bildgröße 50x70 cm; Außenmaße des Bilderrahmens 53,0x73,0 cm; Falztiefe (Innentiefe) 11 mm; Breite der Leiste 20 mm; Tiefe der Leiste 14 mm; Gewicht 1350 g",
+"pack_contents": "1 frame with acrylic glass, HDF back and wall-hanging fittings (portrait or landscape); no passepartout"
+},
+"art/4": {
+"product_name": "Westwing / Paper Collective Frame 50×70, oak",
+"dimension_text": "Variant B 50 x H 70 cm, depth 2 cm (product data on the page); outer size not listed separately",
+"pack_contents": "1 frame with acrylic glass; mounting material not included"
+},
+"art/5": {
+"product_name": "IKEA LOMVIKEN frame 50×70, black",
+"dimension_text": "Bild ohne Passepartout 50 × 70 cm; Bild mit Passepartout 40 × 50 cm; Passepartout innen 39 × 49 cm; Rahmenbreite 51.5 cm; Rahmenhöhe 71.5 cm; Korpus Tiefe 2 cm; Paket 52 × 72 × 2 cm, 1.56 kg",
+"pack_contents": "1 frame with paper passepartout, polystyrene front sheet and fibreboard back"
+},
+"art/6": {
+"product_name": "JYSK TORD frame 50×70, dark wood",
+"dimension_text": "Größe: Breite 50 cm, Höhe 70 cm (no outer size or depth listed)",
+"pack_contents": "1 frame with plastic front"
+},
+"cushions/4": {
+"product_name": "DYTÅG linen cushion cover, rust, 50×50",
+"dimension_text": "Länge 50 cm, Breite 50 cm (package: 19 × 2 × 22 cm, 0.21 kg)",
+"pack_contents": "1 cushion cover; inner cushion sold separately"
+},
+"cushions/5": {
+"product_name": "SANELA velvet cushion cover, dark green, 50×50",
+"dimension_text": "50x50 cm (width 50 cm, depth/length 50 cm)",
+"pack_contents": "1 cushion cover; inner cushion sold separately"
+},
+"cushions/6": {
+"product_name": "Westwing Luana fringed linen cover, dark green, 50×50",
+"dimension_text": "Breite 50 cm, Länge 50 cm",
+"pack_contents": "Cover only, with zip; inner cushion sold separately"
+},
+"cushions/7": {
+"product_name": "Westwing Luana fringed linen cover, cream, 50×50",
+"dimension_text": "Breite 50 cm, Länge 50 cm",
+"pack_contents": "Cover only; inner cushion sold separately"
+},
+"cubeboxes/2": {
+"product_name": "KNIPSA seagrass basket, natural, 32×33×32",
+"dimension_text": "Product page: KNIPSA Korb, Riedgras, 32x33x32 cm; Tiefe 33 cm, Höhe 32 cm. Package: Breite 32 cm, Höhe 4 cm, Länge 61 cm, Gewicht 2.09 kg",
+"pack_contents": "1 basket per piece; online sold as a set of 2 (single pieces in store)"
+},
+"cubeboxes/3": {
+"product_name": "OSKAR felt box for KALLAX, mottled anthracite, 33×33×33",
+"dimension_text": "Breite: 33 cm, Tiefe: 33 cm, Höhe: 33 cm; 36 L; Gewicht 0,8 kg",
+"pack_contents": "1 box (a 4-pack is also offered at €29.90)"
+},
+"cubeboxes/4": {
+"product_name": "stich-haltig felt basket, dark grey with cognac leather handle, 33×33×33",
+"dimension_text": "Größe: Länge 33cm, Breite 33cm, Höhe 33cm; Materialstärke: 4mm",
+"pack_contents": "1 basket with leather handle (decoration not included)"
+},
+"cubeboxes/5": {
+"product_name": "Flamed wooden crate for KALLAX, 33×37.5×32.5",
+"dimension_text": "Maße: 33x37,5x32,5cm (the page does not label which side is which)",
+"pack_contents": "1 crate (Inhalt: 1 Stück)"
+},
+"nooklight/0": {
+"product_name": "ÅRSTID wall lamp, brass / white",
+"dimension_text": "T 38 cm · Schirm Ø 16 cm · Kabel 2,5 m · max. 40 W E14. Height and back-plate size not listed."
+},
+"nooklight/1": {
+"product_name": "Nordlux Grant wall lamp with plug, opal glass / brass",
+"dimension_text": "B 15 × H 18 × T 21 cm · Schirm Ø 15 cm · Kabel 150 cm · 1 × E14 max. 40 W"
+},
+"nooklight/2": {
+"product_name": "Lindby Florens wall lamp with reading arm, brass / fabric",
+"dimension_text": "B 18 × H 23,5 × Ausladung 24 cm · Schirm Ø 18 × H 13,5 cm · Wandhalterung B 8 × H 20 cm · Flexarm 28 cm · Kabel 180 cm"
+},
+"nooklight/3": {
+"product_name": "Lindby Amrei wall lamp, antique brass, dimmable",
+"dimension_text": "H 42 cm · Wandhalterung Ø 10 cm · Schirm Ø 9 × H 12 cm · Kabel 2 m. Projection not listed (flexible arm)."
+},
+"nooklight/4": {
+"product_name": "KABBLEKA LED light strip, 3 m, dimmable, behind the headboard",
+"dimension_text": "Länge 3 m · 250 lm · 2700 K · 4,6 W · USB-A"
 }
 }

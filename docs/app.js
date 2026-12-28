@@ -248,7 +248,8 @@ for (const fx of room.fixtures) {
 }
 
 // ---- light ------------------------------------------------------------------
-scene.add(new THREE.HemisphereLight('#ffffff', '#d8cdbd', 1.25));
+const hemi = new THREE.HemisphereLight('#ffffff', '#d8cdbd', 1.25);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight('#fff3dd', 3.2);
 sun.position.set(5.2, 5.5, 10.5);                // comes in through the long-wall windows
 sun.target.position.set(2.6, 0, 2.2);
@@ -450,6 +451,7 @@ function applyArrangement() {
   big?.traverse((o) => { if (o.isMesh && /^box/.test(o.name) && !o.userData.blue) { o.material = o.material.clone(); o.material.color.set('#7d8da0'); o.userData.blue = true; } });
   applyAllModels();
   updateRack();
+  updateLights();
   if (!inside(state.pos.x, state.pos.z)) state.pos.set(1.1, EYE, 1.55);     // do not end up inside a piece
 }
 
@@ -571,6 +573,46 @@ function nodesOf(id) {
   return out;
 }
 
+// ---- evening: which lamps are on, and how far their light reaches ---------------------------------
+const NOOK_X = [5.17, 6.27], NOOK_Y = 1.25, NOOK_Z = corner.C.y;      // on the wall behind the headboard
+const nookLamps = new THREE.Group();
+world.add(nookLamps);
+const light = { time: 'day', on: { ceiling: true, floor: true, bedside: true, dresser: true, desk: true, nook: true } };
+const LAMPS = { ceiling: ['Ceiling', 10], floor: ['Floor lamp', 5], bedside: ['Bedside', 1.6], dresser: ['Dresser', 1.6], desk: ['Desk', 2.5], nook: ['Bed wall', 3] };
+const lampLights = [];
+function updateLights() {
+  const night = light.time === 'evening';
+  hemi.intensity = night ? 0.07 : 1.25;
+  sun.intensity = night ? 0 : 3.2;
+  scene.background.set(night ? '#10151d' : '#dfe7ee');
+  lamp.castShadow = night;                 // so the shelf really shades the bed corner from the ceiling light
+  lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.002; lamp.shadow.normalBias = 0.03;
+  for (const l of lampLights) scene.remove(l);
+  lampLights.length = 0;
+  lamp.intensity = night ? (light.on.ceiling && current !== 'empty' || current === 'empty' ? LAMPS.ceiling[1] : 0) : 5;
+  const scene3d = loaded[current];
+  if (night && scene3d) {
+    const spots = [];
+    const top = (o) => { o.updateWorldMatrix(true, true); const b = new THREE.Box3().setFromObject(o); return b.isEmpty() ? null : [(b.min.x + b.max.x) / 2, b.max.y - 0.13, (b.min.z + b.max.z) / 2]; };
+    const shown = (o) => { for (let q = o; q && q !== world; q = q.parent) if (!q.visible) return false; return true; };
+    scene3d.traverse((o) => {
+      if (!shown(o)) return;
+      const key = o.name.startsWith('i_floorlamp') ? 'floor' : o.name.startsWith('i_desklamp') ? 'desk'
+        : o.name.startsWith('i_tablelamp') ? (o.parent?.name === 'g_nookside' ? 'bedside' : 'dresser') : null;
+      if (key && light.on[key]) { const t = top(o); if (t) spots.push([key, t]); }
+    });
+    if (light.on.nook && nookLamps.userData.kind === 'strip') spots.push(['nook', [(NOOK_X[0] + NOOK_X[1]) / 2, 1.05, NOOK_Z + 0.06]]);
+    else if (light.on.nook && nookLamps.userData.kind) for (const x of NOOK_X) spots.push(['nook', [x, NOOK_Y, NOOK_Z + 0.16]]);
+    for (const [key, t] of spots) {
+      const l = new THREE.PointLight('#ffd9a6', LAMPS[key][1], 8, 1.9);
+      l.position.set(...t);
+      scene.add(l); lampLights.push(l);
+    }
+  }
+  for (const b of document.querySelectorAll('#areas button[data-lamp]')) { b.setAttribute('aria-pressed', String(light.on[b.dataset.lamp])); b.disabled = !night; }
+  for (const b of document.querySelectorAll('#areas button[data-time]')) b.setAttribute('aria-pressed', String(light.time === b.dataset.time));
+}
+
 function buildProxy(def) {
   const g = new THREE.Group();
   for (const p of def.parts) {
@@ -595,6 +637,18 @@ function applyModel(id, idx) {
   const def = idx >= 0 ? models[`${id}/${idx}`] : null;
   const it = items[id];
   if (!it?.options?.length) return;
+  if (id === 'nooklight') {                // two plug-in wall lamps above the headboard, or a light strip behind it
+    nookLamps.clear();
+    nookLamps.userData.kind = idx >= 0 ? (def?.kind || 'wall') : null;
+    if (idx >= 0 && def?.parts) for (const x of NOOK_X) { const g = buildProxy(def); g.position.set(x, NOOK_Y, NOOK_Z); nookLamps.add(g); }
+    if (idx >= 0 && def?.kind === 'strip') {
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.012, 0.012), new THREE.MeshStandardMaterial({ color: '#fff1d0', emissive: '#ffd9a0', emissiveIntensity: 1.2 }));
+      strip.position.set((NOOK_X[0] + NOOK_X[1]) / 2, 1.02, NOOK_Z + 0.006);
+      nookLamps.add(strip);
+    }
+    updateLights();
+    return;
+  }
   if (id === 'pendant') {
     pendantProxy.clear();
     const show = def?.parts;
@@ -719,7 +773,7 @@ function pick(clientX, clientY) {
   if (!scene3d || current === 'empty') return;
   const r = canvas.getBoundingClientRect();
   const shown = (o) => { for (let q = o; q && q !== world; q = q.parent) if (!q.visible) return false; return true; };
-  const targets = [...scene3d.children, pendantProxy, ...emptyLamp];
+  const targets = [...scene3d.children, pendantProxy, nookLamps, ...emptyLamp];
   // thin things (lamp cords, the drying rack's rails) are hard to hit: try the exact spot first, then a ring around it
   let hit = null;
   for (const [dx, dy] of [[0, 0], [10, 0], [-10, 0], [0, 10], [0, -10], [8, 8], [-8, 8], [8, -8], [-8, -8], [18, 0], [-18, 0], [0, 18], [0, -18]]) {
@@ -729,6 +783,7 @@ function pick(clientX, clientY) {
   }
   if (!hit) { select(null); return; }
   for (let o = hit.object; o; o = o.parent) {
+    if (o === nookLamps) { select('nooklight', nookLamps); return; }
     if (o === pendantProxy || emptyLamp.includes(o)) { select('pendant', o === pendantProxy ? pendantProxy : emptyLamp[0]); return; }
   }
   const [id, node] = itemOf(hit.object);
@@ -946,6 +1001,20 @@ for (const [key, label, options] of [['pos', 'Drying rack', { up: 'Up', down: 'L
   pair.append(l, group);
   $('areas').append(pair);
 }
+{
+  const mk = (label, cls) => { const pair = document.createElement('span'); pair.className = 'pair'; const l = document.createElement('span'); l.className = 'label'; l.textContent = label;
+    const group = document.createElement('div'); group.className = 'group' + (cls ? ' ' + cls : ''); group.setAttribute('role', 'group'); group.setAttribute('aria-label', label); pair.append(l, group); $('areas').append(pair); return group; };
+  const time = mk('Time');
+  for (const [value, text] of [['day', 'Day'], ['evening', 'Evening']]) {
+    const b = document.createElement('button'); b.textContent = text; b.dataset.time = value; b.setAttribute('aria-pressed', String(light.time === value));
+    b.onclick = () => { light.time = value; updateLights(); }; time.append(b);
+  }
+  const lamps = mk('Lamps on', 'multi');
+  for (const [key, [text]] of Object.entries(LAMPS)) {
+    const b = document.createElement('button'); b.textContent = text; b.dataset.lamp = key; b.disabled = true; b.setAttribute('aria-pressed', 'true');
+    b.onclick = () => { light.on[key] = !light.on[key]; updateLights(); }; lamps.append(b);
+  }
+}
 for (const [name, label] of Object.entries(FURNISHINGS)) {
   const b = document.createElement('button');
   b.textContent = label;
@@ -958,7 +1027,7 @@ setMode('walk');
 setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'plan');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, rack, updateRack, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, rack, updateRack, light, updateLights, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {

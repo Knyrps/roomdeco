@@ -218,6 +218,62 @@
      "d": 66,
      "h": 236.4
     }
+   },
+   {
+    "name": "JYSK RABERG sliding-door wardrobe with mirror, warm oak, 150×200",
+    "shop": "JYSK.de",
+    "price": 375,
+    "url": "https://jysk.de/aufbewahrung/kleiderschranke/kleiderschrank-raberg-150x200-m-spiegel-weiche",
+    "exact": "150 wide × 64 deep × 200 high (cm)",
+    "note": "Non-IKEA. Oak-look melamine with one mirror door; the white version without mirror is already on the list.",
+    "size": "150 wide × 64 deep × 200 high (cm)",
+    "dims": {
+     "w": 150,
+     "d": 64,
+     "h": 200
+    }
+   },
+   {
+    "name": "Höffner Grand sliding-door wardrobe, two full mirror doors, white, 150×215",
+    "shop": "Höffner",
+    "price": 512.8,
+    "url": "https://www.hoeffner.de/artikel/40133139",
+    "exact": "150 wide × 62 deep × 215 high (cm)",
+    "note": "Foil-coated wood-based board; both doors are full mirrors. Page shows 979 € as the struck-through reference price.",
+    "size": "150 wide × 62 deep × 215 high (cm)",
+    "dims": {
+     "w": 150,
+     "d": 62,
+     "h": 215
+    }
+   },
+   {
+    "name": "Höffner Vista sliding-door wardrobe with one mirror door, Sonoma oak / white, 150×200",
+    "shop": "Höffner",
+    "price": 300,
+    "url": "https://www.hoeffner.de/artikel/40132667",
+    "exact": "150 wide × 61 deep × 200 high (cm)",
+    "note": "Cheapest here; laminated board, comes unassembled. The page labels the 61 cm depth 'Gesamtlänge'.",
+    "size": "150 wide × 61 deep × 200 high (cm)",
+    "dims": {
+     "w": 150,
+     "d": 61,
+     "h": 200
+    }
+   },
+   {
+    "name": "IKEA PAX / MEHAMN sliding-door wardrobe, white / oak effect, 150×66×236",
+    "shop": "IKEA.de",
+    "price": 471,
+    "url": "https://www.ikea.com/de/de/p/pax-mehamn-kleiderschrank-mit-schiebetueren-weiss-aluminium-doppelseitig-eichenachbildung-s49608817/",
+    "exact": "150 wide × 66 deep × 236 high (cm)",
+    "note": "Soft-close sliding doors, 10-year guarantee, can be rearranged in the PAX planner. No mirror; needs a ceiling well above 236 cm to assemble.",
+    "size": "150 wide × 66 deep × 236 high (cm)",
+    "dims": {
+     "w": 150,
+     "d": 66,
+     "h": 236
+    }
    }
   ],
   "default": 4
@@ -251,6 +307,66 @@
     "size": "76.5 × 39 × 76.5 cm",
     "qty": 2,
     "exact": "76.5 wide × 39 deep × 76.5 high (cm)",
+    "dims": {
+     "w": 76.5,
+     "d": 39,
+     "h": 76.5
+    }
+   },
+   {
+    "name": "vidaXL record shelf, black oak look, wooden legs, 84.5 × 38 × 89 cm (862870)",
+    "shop": "OBI.de (marketplace seller vidaXL)",
+    "price": 69.99,
+    "url": "https://www.obi.de/p/2191167250013/vidaxl-schallplattenschrank-schwarz-eichen-optik-84-5-x-38-x-89-cm-862870",
+    "exact": "84.5 wide × 38 deep × 89 high (cm); legs 10",
+    "note": "Engineered wood, made for LPs; the top-left bay is open at the top for flipping through records. Uneven columns (35 and 45 cm). The real unit may have a partial rear panel, which is not modelled.",
+    "size": "84.5 wide × 38 deep × 89 high (cm); legs 10",
+    "qty": 2,
+    "dims": {
+     "w": 84.5,
+     "d": 38,
+     "h": 89
+    }
+   },
+   {
+    "name": "vidaXL record shelf, black oak look, black sled legs, 84.5 × 38 × 89 cm (862916)",
+    "shop": "OBI.de (marketplace seller vidaXL)",
+    "price": 78.99,
+    "url": "https://www.obi.de/p/2191168712756/vidaxl-schallplattenschrank-schwarz-eichen-optik-85-x-38-x-89-cm-862916",
+    "exact": "84.5 wide × 38 deep × 89 high (cm); legs 10",
+    "note": "Same black-oak body as the wooden-leg version, on flat steel loop legs. The title rounds the width to 85 cm. Partial rear panel not modelled.",
+    "size": "84.5 wide × 38 deep × 89 high (cm); legs 10",
+    "qty": 2,
+    "dims": {
+     "w": 84.5,
+     "d": 38,
+     "h": 89
+    }
+   },
+   {
+    "name": "POCO Raumteiler Max 4-cube, anthracite, 73 × 33 × 73 cm",
+    "shop": "POCO.de",
+    "price": 55,
+    "url": "https://www.poco.de/p/raumteiler-max-anthrazit-b-h-t-ca-73x73x33cm-511113100",
+    "exact": "73 wide × 33 deep × 73 high (cm)",
+    "note": "Plain open 2×2, dark grey rather than black. Compartments (about 33.5 cm) are estimated, so check that LPs fit. The page showed an extra 20% in the cart (€44) on a timer, and the €55 price is marked valid until 28 Dec 2026.",
+    "size": "73 wide × 33 deep × 73 high (cm)",
+    "qty": 2,
+    "dims": {
+     "w": 73,
+     "d": 33,
+     "h": 73
+    }
+   },
+   {
+    "name": "IKEA KALLAX with 2 doors, walnut effect, 77 × 77 cm",
+    "shop": "IKEA.de",
+    "price": 59.99,
+    "url": "https://www.ikea.com/de/de/p/kallax-regal-mit-2-tueren-braun-nussbaumnachbildung-s79634985/",
+    "exact": "76.5 wide × 39 deep × 76.5 high (cm)",
+    "note": "Two open cubes on top and two doors below to hide clutter. It is the listed walnut KALLAX plus doors, so choose it only if closed bays appeal.",
+    "size": "76.5 wide × 39 deep × 76.5 high (cm)",
+    "qty": 2,
     "dims": {
      "w": 76.5,
      "d": 39,
@@ -291,6 +407,66 @@
      "w": 33,
      "d": 38,
      "h": 33
+    }
+   },
+   {
+    "name": "KNIPSA seagrass basket, natural, 32×33×32",
+    "shop": "IKEA",
+    "price": 19.99,
+    "url": "https://www.ikea.com/de/de/p/knipsa-korb-riedgras-20110540/",
+    "exact": "32 wide × 33 deep × 32 high (cm)",
+    "note": "Hand-woven seagrass, warm natural tone. €19.99 regular; €16.99 with IKEA Family until 31 Dec 2026.",
+    "size": "32 wide × 33 deep × 32 high (cm)",
+    "qty": 2,
+    "dims": {
+     "w": 32,
+     "d": 33,
+     "h": 32
+    }
+   },
+   {
+    "name": "OSKAR felt box for KALLAX, mottled anthracite, 33×33×33",
+    "shop": "New Swedish Design",
+    "price": 8.9,
+    "url": "https://new-swedish-design.de/products/kallax-box-filz",
+    "exact": "33 wide × 33 deep × 33 high (cm)",
+    "note": "Felt-covered sturdy cardboard, foldable, pull tab. Budget dark grey option.",
+    "size": "33 wide × 33 deep × 33 high (cm)",
+    "qty": 2,
+    "dims": {
+     "w": 33,
+     "d": 33,
+     "h": 33
+    }
+   },
+   {
+    "name": "stich-haltig felt basket, dark grey with cognac leather handle, 33×33×33",
+    "shop": "stich-haltig",
+    "price": 35,
+    "url": "https://stich-haltig.com/produkte/koerbe-fuer-das-regal/regalkorb-anthrazit-mit-ledergriff-cognac",
+    "exact": "33 wide × 33 deep × 33 high (cm)",
+    "note": "Handmade 4 mm felt with real leather handle, made in a small Bremen shop. A snug fit in the roughly 33.5 cm compartment.",
+    "size": "33 wide × 33 deep × 33 high (cm)",
+    "qty": 2,
+    "dims": {
+     "w": 33,
+     "d": 33,
+     "h": 33
+    }
+   },
+   {
+    "name": "Flamed wooden crate for KALLAX, 33×37.5×32.5",
+    "shop": "Kistenkontor (Kistenkolli Altes Land)",
+    "price": 17.9,
+    "url": "https://kistenkontor.de/holzkiste-geflammt-passend-fuer-kallax-und-expeditregale",
+    "exact": "33 wide × 37.5 deep × 32.5 high (cm)",
+    "note": "Flame-darkened FSC wood with grip slot; rustic, unsanded. Width/depth/height order is assumed; 33 cm leaves little play.",
+    "size": "33 wide × 37.5 deep × 32.5 high (cm)",
+    "qty": 2,
+    "dims": {
+     "w": 33,
+     "d": 37.5,
+     "h": 32.5
     }
    }
   ]
@@ -355,6 +531,62 @@
      "w": 160,
      "d": 40,
      "h": 58
+    }
+   },
+   {
+    "name": "DETROIT TV unit with slatted sliding doors, dark walnut tone, 149 cm",
+    "shop": "Beliani",
+    "price": 169.99,
+    "url": "https://www.beliani.de/tv-mobel-dunkler-holzfarbton-mit-schublade-149-x-35-x-44-cm-detroit.html",
+    "exact": "149 wide × 35 deep × 44 high (cm)",
+    "note": "Laminated MDF/fibreboard, horizontal slats on two sliding doors, middle drawer, splayed legs; struck price 259 €. Leg height in the model is estimated.",
+    "size": "149 wide × 35 deep × 44 high (cm)",
+    "dims": {
+     "w": 149,
+     "d": 35,
+     "h": 44
+    }
+   },
+   {
+    "name": "Calary TV lowboard with fluted sliding doors, dark oak, 138 cm",
+    "shop": "Westwing",
+    "price": 979,
+    "url": "https://www.westwing.de/holz-lowboard-calary-mit-geriffelter-front-147952.html",
+    "exact": "138 wide × 40 deep × 55 high (cm)",
+    "note": "Oak veneer on MDF/plywood, oak legs, rounded ends, black handles; a code for extra 10 % was advertised on the page. Leg height in the model (27 cm) is taken from the sibling colour pages.",
+    "size": "138 wide × 40 deep × 55 high (cm)",
+    "dims": {
+     "w": 138,
+     "d": 40,
+     "h": 55
+    }
+   },
+   {
+    "name": "JOSE TV unit with ribbed sliding door and drawer, dark brown/black, 120 cm",
+    "shop": "Beliani",
+    "price": 179.99,
+    "url": "https://www.beliani.de/tv-mobel-dunkler-holzfarbton-schwarz-jose.html",
+    "exact": "120 wide × 40 deep × 46 high (cm)",
+    "note": "Laminated MDF, rounded ribbed front, black top, thin black legs, open niche; struck price 269 €. Leg height in the model is estimated.",
+    "size": "120 wide × 40 deep × 46 high (cm)",
+    "dims": {
+     "w": 120,
+     "d": 40,
+     "h": 46
+    }
+   },
+   {
+    "name": "BESTÅ TV bench with drawers, dark brown stained oak veneer, on legs, 120 cm",
+    "shop": "IKEA",
+    "price": 190,
+    "url": "https://www.ikea.com/de/de/p/besta-tv-bank-mit-schubladen-schwarzbraun-hedeviken-stubbarp-dunkelbraun-gebeiztes-eichenfurnier-s39435855/",
+    "exact": "120 wide × 42 deep × 48 high (cm)",
+    "note": "Herringbone-look oak veneer fronts, two open niches; was 242 €. TV limit only 16 kg. The listed pack shows 2x STUBBARP leg; leg height in the model is estimated.",
+    "size": "120 wide × 42 deep × 48 high (cm)",
+    "dims": {
+     "w": 120,
+     "d": 42,
+     "h": 48
     }
    }
   ]
@@ -429,18 +661,60 @@
     }
    },
    {
-    "name": "timba concrete coffee table, oak frame",
-    "shop": "Jung & Grau",
-    "price": 909,
-    "url": "https://jungundgrau.de/produkt/timba-beton-couchtisch/",
-    "size": "120 × 60 × 40 cm",
-    "exact": "120 × 60 cm, 40 cm high, 3 cm concrete top",
+    "name": "Höffner Ferro coffee table, solid oak / black sled frame, 110×60",
+    "shop": "Höffner",
+    "price": 112.62,
+    "url": "https://www.hoeffner.de/artikel/11324205",
+    "exact": "110 long × 60 wide × 40 high (cm), top 1.5 cm",
+    "note": "Solid oak top on a powder-coated sled frame; the shop labels the style industrial; page shows 215 € as the comparison price.",
+    "size": "110 long × 60 wide × 40 high (cm), top 1.5 cm",
     "dims": {
-     "w": 120,
-     "d": 60,
+     "w": 60,
+     "l": 110,
      "h": 40
-    },
-    "note": "real concrete slab on two closed oak loops: the look of the table in the first drafts, without the wood inlay; listed from 909 €, the price of the 120 × 60 size is not confirmed"
+    }
+   },
+   {
+    "name": "JYSK LYNGVIG coffee table with slatted shelf, natural oak, 70×130",
+    "shop": "JYSK",
+    "price": 175,
+    "url": "https://jysk.de/wohnzimmer/couchtische-beistelltische/couchtisch-lyngvig-70x130-1-ablagefach-natur-eiche",
+    "exact": "130 long × 70 wide × 45 high (cm)",
+    "note": "Oak veneer top with solid oak legs and slatted shelf, rounded corners, Japandi look; at the upper size limit and top loads only 20 kg.",
+    "size": "130 long × 70 wide × 45 high (cm)",
+    "dims": {
+     "w": 70,
+     "l": 130,
+     "h": 45
+    }
+   },
+   {
+    "name": "Beliani DELANO coffee table, concrete look / black frame, 100×60",
+    "shop": "Beliani",
+    "price": 119.99,
+    "url": "https://www.beliani.de/couchtisch-beton-schwarz-100-x-60-x-40-cm-delano.html",
+    "exact": "100 long × 60 wide × 40 high (cm)",
+    "note": "MDF with melamine concrete look on an iron box frame; price came from the product page's own live price request (page showed 179 € as the higher price).",
+    "size": "100 long × 60 wide × 40 high (cm)",
+    "dims": {
+     "w": 60,
+     "l": 100,
+     "h": 40
+    }
+   },
+   {
+    "name": "Beliani JOSE coffee table with sliding doors, dark wood / black, 120×60",
+    "shop": "Beliani",
+    "price": 189.99,
+    "url": "https://www.beliani.de/couchtisch-dunkler-holzfarbton-schwarz-120-x-60-cm-jose.html",
+    "exact": "120 long × 60 wide × 41 high (cm)",
+    "note": "Mid-century look with fluted doors, laminated MDF (not real walnut), max load only 10 kg; price from the page's live price request (259 € shown as higher price).",
+    "size": "120 long × 60 wide × 41 high (cm)",
+    "dims": {
+     "w": 60,
+     "l": 120,
+     "h": 41
+    }
    }
   ]
  },
@@ -509,6 +783,62 @@
      "h": 0.6,
      "l": 240,
      "t": 0.6
+    }
+   },
+   {
+    "name": "GAVAR kilim rug, orange, 160×230",
+    "shop": "Beliani",
+    "price": 109.99,
+    "url": "https://www.beliani.de/kelim-teppich-baumwolle-orange-160-x-230-cm-geometrisches-muster-kurzflor-gavar.html",
+    "exact": "230 long × 160 wide cm, pile 0.5 cm",
+    "note": "Hand-woven cotton kilim, rust-orange field with geometric motifs and fringes, machine washable; back in stock 13.02.2027. Fringe length is not listed. Price as loaded by the product page (was 169.00).",
+    "size": "230 long × 160 wide cm, pile 0.5 cm",
+    "dims": {
+     "l": 230,
+     "w": 160,
+     "h": 0.5
+    }
+   },
+   {
+    "name": "Gino Falcone Rachele geometric rug, multicolour, 160×230",
+    "shop": "Höffner",
+    "price": 213.18,
+    "url": "https://www.hoeffner.de/artikel/11789264",
+    "exact": "230 long × 160 wide × 1 high cm, pile 0.3 cm",
+    "note": "Flat 100% polyester, washable, mid-century style triangles in ochre, rust and petrol. Plus 59 € flat carrier shipping. Online price 213,18 € (struck-through 406,99 €).",
+    "size": "230 long × 160 wide × 1 high cm, pile 0.3 cm",
+    "dims": {
+     "l": 230,
+     "w": 160,
+     "h": 1
+    }
+   },
+   {
+    "name": "IKEA PS 2026 rug, low pile, ivory/red, 170×240",
+    "shop": "IKEA",
+    "price": 149,
+    "url": "https://www.ikea.com/de/de/p/ikea-ps-2026-teppich-kurzflor-elfenbeinweiss-rot-10619402/",
+    "exact": "240 long × 170 wide × 1.6 thick cm",
+    "note": "Bold two-circle graphic in graded red on ivory; at 16 mm it is the thickest of these.",
+    "size": "240 long × 170 wide × 1.6 thick cm",
+    "dims": {
+     "l": 240,
+     "w": 170,
+     "h": 1.6
+    }
+   },
+   {
+    "name": "MARKBLÅMME rug, low pile, brown checks, 160×230",
+    "shop": "IKEA",
+    "price": 129,
+    "url": "https://www.ikea.com/de/de/p/markblamme-teppich-kurzflor-bunt-karos-90625705/",
+    "exact": "230 long × 160 wide × 1 thick cm",
+    "note": "Retro block-check pattern; the light areas have a shorter pile, giving relief. IKEA lists the colour as multicolour.",
+    "size": "230 long × 160 wide × 1 thick cm",
+    "dims": {
+     "l": 230,
+     "w": 160,
+     "h": 1
     }
    }
   ]
@@ -591,6 +921,46 @@
      "w": 140,
      "h": 300
     }
+   },
+   {
+    "name": "Westwing Collection Harmony sheer linen pair, off white, 140×260",
+    "shop": "Westwing",
+    "price": 129,
+    "url": "https://www.westwing.de/halbtransparente-gardine-harmony-mit-tunnelsaum-2-stueck-158977.html",
+    "exact": "140 wide × 260 long (cm) per panel, set of 2",
+    "note": "100 % linen, very sheer, rod-pocket hem; professional cleaning recommended. Sale price (previously €154.99); shipping extra.",
+    "size": "140 wide × 260 long (cm) per panel, set of 2",
+    "qty": 3
+   },
+   {
+    "name": "IKEA DYTÅG linen curtain pair, white, 145×250",
+    "shop": "IKEA",
+    "price": 65.99,
+    "url": "https://www.ikea.com/de/de/p/dytag-2-gardinenschals-weiss-mit-gardinenband-00466715/",
+    "exact": "145 wide × 250 long (cm) per panel, set of 2",
+    "note": "100 % washed linen; light-filtering with privacy, denser than a sheer. Shrinks up to 4 %.",
+    "size": "145 wide × 250 long (cm) per panel, set of 2",
+    "qty": 3
+   },
+   {
+    "name": "IKEA ROSENROBINIA sheer pair, white, 145×300",
+    "shop": "IKEA",
+    "price": 29.99,
+    "url": "https://www.ikea.com/de/de/p/rosenrobinia-gardinenstore-paar-weiss-mit-gardinenband-20556324/",
+    "exact": "145 wide × 300 long (cm) per panel, set of 2",
+    "note": "100 % recycled polyester, transparent; 300 cm long, so it may need shortening.",
+    "size": "145 wide × 300 long (cm) per panel, set of 2",
+    "qty": 3
+   },
+   {
+    "name": "JYSK UTKLIPPAN sheer curtain, sand, 140×245 (single)",
+    "shop": "JYSK",
+    "price": 12.5,
+    "url": "https://jysk.de/vorhange/vorgefertigte-vorhange/transparente-vorhange/vorhang-utklippan-1x140x245-sand",
+    "exact": "140 wide × 245 long (cm), single panel",
+    "note": "100 % polyester (80 % recycled), sand, listed as striped design. Sale price until 02.01.2027, normally €21.99.",
+    "size": "140 wide × 245 long (cm), single panel",
+    "qty": 6
    }
   ]
  },
@@ -637,6 +1007,62 @@
     "dims": {
      "l": 140
     }
+   },
+   {
+    "name": "Gardinia Thasos rod set, gold/brass look, 100-190 cm",
+    "shop": "OBI",
+    "price": 32.99,
+    "url": "https://www.obi.de/p/7997893/gardinia-gardinenstangen-set-thasos-19-22-mm-ausziehbar-100-190-cm-gold",
+    "exact": "100–190 cm long, ø 19/22 mm, 8 cm from wall",
+    "note": "Matte gold aluminium with cylinder finials; stops at 190 cm; curtain rings sold separately. Parcel shipping €9.95.",
+    "size": "100–190 cm long, ø 19/22 mm, 8 cm from wall",
+    "qty": 3,
+    "dims": {
+     "l": 190,
+     "dia": 1.9
+    }
+   },
+   {
+    "name": "JYSK BALL curtain rod, black, 120-210 cm",
+    "shop": "JYSK",
+    "price": 20,
+    "url": "https://jysk.de/vorhange/vorhangstangen-zubehor/vorhangstangen-vorhangschienen/gardinenstange-ball-120-210cm",
+    "exact": "120–210 cm long, ø 19/16 mm",
+    "note": "Black metal with ball finials; the page does not say whether brackets or rings are included, so check before buying.",
+    "size": "120–210 cm long, ø 19/16 mm",
+    "qty": 3,
+    "dims": {
+     "l": 210,
+     "dia": 1.9
+    }
+   },
+   {
+    "name": "mydeco Mini wooden rod set, beech, 200 cm",
+    "shop": "OBI",
+    "price": 19.99,
+    "url": "https://www.obi.de/p/1513944/mydeco-gardinenstange-set-mini-holzgarnitur-buche-28-mm-laenge-200-cm",
+    "exact": "200 cm long (fixed), ø 28 mm",
+    "note": "Real wood in beech, complete set. Fixed length, not extendable. Ships by freight at €29.95; the 160 cm version (€16.99) goes by parcel.",
+    "size": "200 cm long (fixed), ø 28 mm",
+    "qty": 3,
+    "dims": {
+     "l": 200,
+     "dia": 2.8
+    }
+   },
+   {
+    "name": "toom Cap curtain rod set, white, 130-240 cm",
+    "shop": "toom",
+    "price": 16.99,
+    "url": "https://toom.de/p/gardinenstangen-set-cap-metall-weiss-130-240-cm/6371074",
+    "exact": "130–240 cm long, ø 16/13 mm",
+    "note": "Slim white metal with plastic end caps. Online or store stock could not be read, so check that it ships before ordering.",
+    "size": "130–240 cm long, ø 16/13 mm",
+    "qty": 3,
+    "dims": {
+     "l": 240,
+     "dia": 1.6
+    }
    }
   ]
  },
@@ -672,6 +1098,58 @@
      "d": 35,
      "h": 150,
      "dia": 35
+    }
+   },
+   {
+    "name": "IKEA VÄXJÖ pendant, beige metal, Ø38",
+    "shop": "IKEA.de",
+    "price": 39.99,
+    "url": "https://www.ikea.com/de/de/p/vaexjoe-haengeleuchte-beige-50360764/",
+    "exact": "Ø 38 × 26 high (cm), cord 150",
+    "note": "Soft beige metal bulb-shaped shade, not brass. Hangs from a ceiling hook (sold separately). Ceiling cup size in the model is estimated.",
+    "size": "Ø 38 × 26 high (cm), cord 150",
+    "dims": {
+     "dia": 38,
+     "h": 26
+    }
+   },
+   {
+    "name": "PR Home Aira pendant, oiled brass wavy shade, Ø41",
+    "shop": "Lampenwelt.de",
+    "price": 115,
+    "url": "https://www.lampenwelt.de/p/pr-home-hangelampe-aira-messingfarben-geolt-o-41-cm-metall-10036342.html",
+    "exact": "Ø 41 × 18 high (cm), drop max 178",
+    "note": "Darkish brass-finish metal with a ruffled rim; visible bulb underneath. Hard-wired canopy. Canopy and fitting sizes in the model are estimated.",
+    "size": "Ø 41 × 18 high (cm), drop max 178",
+    "dims": {
+     "dia": 41,
+     "h": 18
+    }
+   },
+   {
+    "name": "Westwing Collection Eden pendant, woven bamboo, Ø45",
+    "shop": "Westwing.de",
+    "price": 79.99,
+    "url": "https://www.westwing.de/handgemachte-pendelleuchte-eden-aus-bambus-109276.html",
+    "exact": "Ø 45 × 21 high shade (cm), drop max 141",
+    "note": "Handmade open bamboo weave dome with white canopy; 79.99 is a reduced price (was 99). Ø45 is at the top of the wanted range. Canopy size in the model is estimated.",
+    "size": "Ø 45 × 21 high shade (cm), drop max 141",
+    "dims": {
+     "dia": 45,
+     "h": 21
+    }
+   },
+   {
+    "name": "Lindby Valdorin pendant, beige paper, Ø40",
+    "shop": "Lampenwelt.de",
+    "price": 84.9,
+    "url": "https://www.lampenwelt.de/p/lindby-pendelleuchte-valdorin-beige-papier-o-40-cm-e27-10019915.html",
+    "exact": "Ø 40 × 26 high (cm), two shades of 13; drop max 150",
+    "note": "Two ribbed paper shades with wavy rims, one facing up and one down; the model's rims are flat, not wavy.",
+    "size": "Ø 40 × 26 high (cm), two shades of 13; drop max 150",
+    "dims": {
+     "dia": 40,
+     "h": 26
     }
    }
   ]
@@ -721,6 +1199,59 @@
      "h": 153,
      "dia": 50
     }
+   },
+   {
+    "name": "IKEA STOCKHOLM 2025 floor lamp, white fabric / brass, 159 cm",
+    "shop": "IKEA",
+    "price": 99.99,
+    "url": "https://www.ikea.com/de/de/p/stockholm-2025-standleuchte-weiss-textil-vermessingt-50585914/",
+    "exact": "Ø 50 cm shade · 159 cm high",
+    "note": "Fabric drum shade on a slim brass-plated rod with a heavy stone base (marble per page data). Base and shade height in the 3D stand-in are estimated from the picture.",
+    "size": "Ø 50 cm shade · 159 cm high",
+    "dims": {
+     "dia": 50,
+     "h": 159
+    }
+   },
+   {
+    "name": "Lindby Charlia tripod floor lamp, walnut / white, 150 cm",
+    "shop": "Lampenwelt",
+    "price": 99.9,
+    "url": "https://www.lampenwelt.de/p/lindby-stehleuchte-charlia-weiss-walnussholz-hohe-150-cm-10041730.html",
+    "exact": "Ø 50 cm · 150 cm high",
+    "note": "Walnut tripod with a fabric drum shade and cable switch. The page gives only overall Ø 50 cm; the stand-in assumes the shade is that wide.",
+    "size": "Ø 50 cm · 150 cm high",
+    "dims": {
+     "dia": 50,
+     "h": 150
+    }
+   },
+   {
+    "name": "Lindby Thoralf tripod floor lamp, black / gold, 153 cm",
+    "shop": "Lampenwelt",
+    "price": 94.9,
+    "url": "https://www.lampenwelt.de/p/lindby-stehleuchte-thoralf-dreibein-schwarz-textil-o50cm-9628399.html",
+    "exact": "Ø 50 cm · 153 cm high",
+    "note": "Black steel tripod with a slotted black textile shade, gold inside, that throws a light pattern on the wall. Short 180 cm cable.",
+    "size": "Ø 50 cm · 153 cm high",
+    "dims": {
+     "dia": 50,
+     "h": 153
+    }
+   },
+   {
+    "name": "KHG tripod floor lamp with shelf, bamboo / white, 151 cm",
+    "shop": "Höffner",
+    "price": 71.76,
+    "url": "https://www.hoeffner.de/artikel/46524183",
+    "exact": "50 wide × 44 deep × 151 high (cm)",
+    "note": "Light bamboo-look tripod with a round shelf, fabric shade and foot switch. Shade and shelf sizes in the stand-in are estimated from the pictures.",
+    "size": "50 wide × 44 deep × 151 high (cm)",
+    "dims": {
+     "w": 50,
+     "d": 44,
+     "h": 151
+    }
    }
   ]
  },
@@ -759,6 +1290,62 @@
      "h": 41,
      "dia": 19
     }
+   },
+   {
+    "name": "Westwing Eileen ceramic table lamp, light beige, Ø26 × 36 cm",
+    "shop": "Westwing",
+    "price": 77.99,
+    "url": "https://www.westwing.de/keramik-tischlampe-eileen-in-beige-141655.html",
+    "exact": "Ø 26 × 36 high (cm); shade Ø 26 × 15, base Ø 20 × 20",
+    "note": "Rounded matt ceramic base with a textile drum shade; soft and calm on a bedside table. Just under the 80 € limit.",
+    "size": "Ø 26 × 36 high (cm); shade Ø 26 × 15, base Ø 20 × 20",
+    "qty": 2,
+    "dims": {
+     "dia": 26,
+     "h": 36
+    }
+   },
+   {
+    "name": "Westwing Matilda table lamp, brass-coloured, Ø29 × 45 cm",
+    "shop": "Westwing",
+    "price": 64.99,
+    "url": "https://www.westwing.de/tischleuchte-matilda-99169.html",
+    "exact": "Ø 29 × 45 high (cm); shade Ø 29 × 14, base Ø 15",
+    "note": "Brass-plated metal dome on a thin stem; the shade is metal, so light goes downwards only. Max. 4 W bulb.",
+    "size": "Ø 29 × 45 high (cm); shade Ø 29 × 14, base Ø 15",
+    "qty": 2,
+    "dims": {
+     "dia": 29,
+     "h": 45
+    }
+   },
+   {
+    "name": "Lindby Kimiko table lamp, fluted wood / beige, Ø25 × 38 cm",
+    "shop": "Lampenwelt",
+    "price": 59.9,
+    "url": "https://www.lampenwelt.de/p/lindby-tischleuchte-kimiko-hohe-38-cm-holz-textil-10035349.html",
+    "exact": "Ø 25 × 38 high (cm); wooden foot Ø 10 × 18",
+    "note": "Ribbed light-wood foot with a linen-look drum shade. Page gives two cable lengths (187 and 300 cm). Shade height in the 3D stand-in is estimated from the photo.",
+    "size": "Ø 25 × 38 high (cm); wooden foot Ø 10 × 18",
+    "qty": 2,
+    "dims": {
+     "dia": 25,
+     "h": 38
+    }
+   },
+   {
+    "name": "IKEA BLIDVÄDER table lamp, off-white ceramic / beige, 50 cm",
+    "shop": "IKEA",
+    "price": 59.99,
+    "url": "https://www.ikea.com/de/de/p/blidvaeder-tischleuchte-elfenbeinweiss-keramik-beige-80501258/",
+    "exact": "Ø 30 × 50 high (cm); ceramic foot Ø 17 × 24",
+    "note": "Speckled stoneware jug-shaped foot with a tapered linen-blend shade. The larger one of the set, well suited to the dresser. Shade height and top width in 3D are estimated from the photo.",
+    "size": "Ø 30 × 50 high (cm); ceramic foot Ø 17 × 24",
+    "qty": 2,
+    "dims": {
+     "dia": 30,
+     "h": 50
+    }
    }
   ]
  },
@@ -796,6 +1383,59 @@
      "d": 45,
      "h": 55,
      "dia": 45
+    }
+   },
+   {
+    "name": "JYSK RAASTED side table, round Ø40, warm oak look",
+    "shop": "JYSK",
+    "price": 15,
+    "url": "https://jysk.de/wohnzimmer/couchtische-beistelltische/beistelltisch-raasted-o40-1-regal-eiche-warm",
+    "exact": "Ø 40 × 55 high (cm)",
+    "note": "Melamine/ABS-faced chipboard with an oak look, not solid wood; two flat uprights on a round base shelf. Reduced from €22.50.",
+    "size": "Ø 40 × 55 high (cm)",
+    "dims": {
+     "dia": 40,
+     "h": 55
+    }
+   },
+   {
+    "name": "Höffner side table, round Ø50, rustic brown / black metal",
+    "shop": "Höffner",
+    "price": 34,
+    "url": "https://www.hoeffner.de/artikel/40345869",
+    "exact": "Ø 50 × 57 high (cm)",
+    "note": "Veneered wood-based top and lower shelf, black metal legs. Listed on the page only as 'Beistelltisch'. The Ø35 lower shelf in the model comes from the page's dimension picture. At the wide end of the size range.",
+    "size": "Ø 50 × 57 high (cm)",
+    "dims": {
+     "dia": 50,
+     "h": 57
+    }
+   },
+   {
+    "name": "HAKU tray side table, round Ø39, black metal",
+    "shop": "BAUR",
+    "price": 30.75,
+    "url": "https://www.baur.de/p/AKLBB1770228168",
+    "exact": "Ø 39 × 50 high (cm)",
+    "note": "Painted steel with removable tray top and folding X-base. RRP €39.50.",
+    "size": "Ø 39 × 50 high (cm)",
+    "dims": {
+     "dia": 39,
+     "h": 50
+    }
+   },
+   {
+    "name": "IKEA TONSTAD bedside table, 40×40×59, oak veneer",
+    "shop": "IKEA",
+    "price": 119,
+    "url": "https://www.ikea.com/de/de/p/tonstad-ablagetisch-eichenfurnier-80489322/",
+    "exact": "40 wide × 40 deep × 59 high (cm)",
+    "note": "Square, oak veneer with solid-wood round legs, soft rounded look, one drawer plus shelf. Just under the €120 limit.",
+    "size": "40 wide × 40 deep × 59 high (cm)",
+    "dims": {
+     "w": 40,
+     "d": 40,
+     "h": 59
     }
    }
   ]
@@ -846,6 +1486,65 @@
      "w": 53,
      "d": 2,
      "h": 73
+    }
+   },
+   {
+    "name": "BGA Stilren frame 50×70, walnut",
+    "shop": "BGA (bgastore.de)",
+    "price": 37.95,
+    "url": "https://www.bgastore.de/Stilren-Acrylglas-Walnuss-50x70-cm",
+    "exact": "picture 50 × 70; outer 53 × 73; moulding 2 wide × 1.4 deep (cm)",
+    "note": "Walnut-stained pine, not solid walnut; matt, acrylic front; article 51026894.",
+    "size": "picture 50 × 70; outer 53 × 73; moulding 2 wide × 1.4 deep (cm)",
+    "qty": 4,
+    "dims": {
+     "w": 53,
+     "h": 73,
+     "d": 1.4
+    }
+   },
+   {
+    "name": "Westwing / Paper Collective Frame 50×70, oak",
+    "shop": "Westwing",
+    "price": 57.99,
+    "url": "https://www.westwing.de/bilderrahmen-frame-aus-eichenholz-verschiedene-groessen-152609.html",
+    "exact": "listed as 50 wide × 70 high × 2 deep (cm)",
+    "note": "Real oak, made in Italy. Page opens on 30×40, so select 50×70. 50×70 is the format size; true outer size not stated.",
+    "size": "listed as 50 wide × 70 high × 2 deep (cm)",
+    "qty": 4,
+    "dims": {
+     "w": 50,
+     "h": 70,
+     "d": 2
+    }
+   },
+   {
+    "name": "IKEA LOMVIKEN frame 50×70, black",
+    "shop": "IKEA",
+    "price": 16.99,
+    "url": "https://www.ikea.com/de/de/p/lomviken-rahmen-schwarz-70286773/",
+    "exact": "picture 50 × 70 (40 × 50 with mount); outer 51.5 × 71.5 × 2 deep (cm)",
+    "note": "Slim black aluminium frame with a plastic (polystyrene) front, not glass.",
+    "size": "picture 50 × 70 (40 × 50 with mount); outer 51.5 × 71.5 × 2 deep (cm)",
+    "qty": 4,
+    "dims": {
+     "w": 51.5,
+     "h": 71.5,
+     "d": 2
+    }
+   },
+   {
+    "name": "JYSK TORD frame 50×70, dark wood",
+    "shop": "JYSK",
+    "price": 9,
+    "url": "https://jysk.de/wohnaccessoires/deko/bilderrahmen/bilderrahmen-tord-50x70cm-dunkles-holz",
+    "exact": "50 wide × 70 high (cm); outer size and depth not listed",
+    "note": "Cheapest walnut-like look: dark wood veneer on MDF, plastic front. Page text wrongly says 40×50 once; title and specs say 50×70.",
+    "size": "50 wide × 70 high (cm); outer size and depth not listed",
+    "qty": 4,
+    "dims": {
+     "w": 50,
+     "h": 70
     }
    }
   ]
@@ -906,6 +1605,62 @@
      "w": 130,
      "l": 170
     }
+   },
+   {
+    "name": "DYTÅG linen cushion cover, rust, 50×50",
+    "shop": "IKEA",
+    "price": 9.99,
+    "url": "https://www.ikea.com/de/de/p/dytag-kissenbezug-rotbraun-10517682/",
+    "exact": "50 wide × 50 long (cm)",
+    "note": "100% washed linen, lightly textured, hidden zip, rust (Rotbraun); 29.97 EUR for 3.",
+    "size": "50 wide × 50 long (cm)",
+    "qty": 3,
+    "dims": {
+     "w": 50,
+     "l": 50
+    }
+   },
+   {
+    "name": "SANELA velvet cushion cover, dark green, 50×50",
+    "shop": "IKEA",
+    "price": 6.99,
+    "url": "https://www.ikea.com/de/de/p/sanela-kissenbezug-dunkelgruen-40636004/",
+    "exact": "50 wide × 50 long (cm)",
+    "note": "Cotton velvet, very deep green; dark green colour of the SANELA cover already listed in other colours. 20.97 EUR for 3.",
+    "size": "50 wide × 50 long (cm)",
+    "qty": 3,
+    "dims": {
+     "w": 50,
+     "l": 50
+    }
+   },
+   {
+    "name": "Westwing Luana fringed linen cover, dark green, 50×50",
+    "shop": "Westwing",
+    "price": 29.99,
+    "url": "https://www.westwing.de/leinen-kissenhuelle-luana-in-dunkelgruen-mit-fransen-132940.html",
+    "exact": "50 wide × 50 long (cm)",
+    "note": "100% linen with fringed edges, olive-leaning dark green; reduced from 34.99. Shipping 5.99 EUR per order.",
+    "size": "50 wide × 50 long (cm)",
+    "qty": 3,
+    "dims": {
+     "w": 50,
+     "l": 50
+    }
+   },
+   {
+    "name": "Westwing Luana fringed linen cover, cream, 50×50",
+    "shop": "Westwing",
+    "price": 29.99,
+    "url": "https://www.westwing.de/leinen-kissenhuelle-luana-mit-fransen-121825.html",
+    "exact": "50 wide × 50 long (cm)",
+    "note": "100% linen with fringed edges, cream white. Long wait: 13-14 weeks. Shipping 5.99 EUR per order.",
+    "size": "50 wide × 50 long (cm)",
+    "qty": 3,
+    "dims": {
+     "w": 50,
+     "l": 50
+    }
    }
   ]
  },
@@ -914,5 +1669,63 @@
   "status": "optional",
   "text": "Two large plants soften the corners. Any plant that likes your light will do, so nothing specific is listed."
  },
- "_checked": "27–28 December 2026"
+ "_checked": "27–28 December 2026",
+ "nooklight": {
+  "title": "Light for the bed corner",
+  "status": "new",
+  "text": "The bed corner is the darkest spot in the evening: the ceiling light is 4 m away behind the shelf and the bedside lamp is small. Two plug-in wall lamps above the headboard (no new wiring, the cable runs down to the socket) or a light strip behind the headboard fix that. Switch the app to Evening under Arrange to compare.",
+  "size": "two lamps, 1.25 m above the floor, 55 cm either side of the bed centre",
+  "options": [
+   {
+    "name": "ÅRSTID wall lamp, brass / white",
+    "shop": "IKEA",
+    "price": 17.99,
+    "qty": 2,
+    "url": "https://www.ikea.com/de/de/p/arstid-wandleuchte-messing-weiss-50321386/",
+    "exact": "38 cm out from the wall, shade 16 cm across, 2.5 m cable",
+    "note": "pull switch; matches the ÅRSTID table lamps; the plug is confirmed only by a customer review on the page; E14 bulb extra",
+    "size": "38 cm out from the wall, shade 16 cm across, 2.5 m cable"
+   },
+   {
+    "name": "Nordlux Grant wall lamp with plug, opal glass / brass",
+    "shop": "Westwing",
+    "price": 42.99,
+    "qty": 2,
+    "url": "https://www.westwing.de/wandleuchte-grant-mit-stecker-96221.html",
+    "exact": "15 wide × 18 high × 21 out from the wall (cm), 1.5 m cable",
+    "note": "opal glass globe, plug and toggle switch; E14 bulb extra; shipping 5.99 €",
+    "size": "15 wide × 18 high × 21 out from the wall (cm), 1.5 m cable"
+   },
+   {
+    "name": "Lindby Florens wall lamp with reading arm, brass / fabric",
+    "shop": "Lampenwelt",
+    "price": 69.9,
+    "qty": 2,
+    "url": "https://www.lampenwelt.de/p/lindby-wandlampe-florens-messing-stecker-e14-led-9620923.html",
+    "exact": "18 wide × 23.5 high × 24 out from the wall (cm), 1.8 m cable",
+    "note": "fabric shade plus separate LED reading arm (340 lm, 3000 K), two switches on the lamp, plug",
+    "size": "18 wide × 23.5 high × 24 out from the wall (cm), 1.8 m cable"
+   },
+   {
+    "name": "Lindby Amrei wall lamp, antique brass, dimmable",
+    "shop": "Lampenwelt",
+    "price": 64.9,
+    "qty": 2,
+    "url": "https://www.lampenwelt.de/p/lindby-wandlampe-amrei-altmessing-42-cm-stecker-dimmbar-9620260.html",
+    "exact": "42 cm high, wall plate 10 cm across, shade 9 × 12 cm, 2 m cable",
+    "note": "flexible reading arm, rotary dimmer on the wall plate, plug; needs a dimmable E14 bulb",
+    "size": "42 cm high, wall plate 10 cm across, shade 9 × 12 cm, 2 m cable"
+   },
+   {
+    "name": "KABBLEKA LED light strip, 3 m, dimmable, behind the headboard",
+    "shop": "IKEA",
+    "price": 9.99,
+    "qty": 1,
+    "url": "https://www.ikea.com/de/de/p/kabbleka-lichtleiste-led-mit-usb-dimmbar-70594601/",
+    "exact": "3 m long, 250 lm, 2700 K",
+    "note": "soft indirect glow, button on the cable; needs a USB adapter (about 6 € extra); not a reading light",
+    "size": "3 m long, 250 lm, 2700 K"
+   }
+  ]
+ }
 }
