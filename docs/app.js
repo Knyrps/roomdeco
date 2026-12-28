@@ -445,6 +445,9 @@ function applyArrangement() {
     const [x, z] = toWorld(place, s.lx, s.ly), [fx, fz] = toWorld(place, s.lx, s.ly - 1);
     return { name: s.name, x, z, eye: s.eye, yaw: Math.atan2(-(fx - x), -(fz - z)) };
   }).filter(Boolean);
+  // the fabric boxes in the big KALLAX are the owner's own: grey-blue
+  const big = scene3d.children.find((c) => c.name === 'g_kallax');
+  big?.traverse((o) => { if (o.isMesh && /^box/.test(o.name) && !o.userData.blue) { o.material = o.material.clone(); o.material.color.set('#7d8da0'); o.userData.blue = true; } });
   applyAllModels();
   updateRack();
   if (!inside(state.pos.x, state.pos.z)) state.pos.set(1.1, EYE, 1.55);     // do not end up inside a piece
@@ -747,7 +750,7 @@ function optionRows(id, it) {
   const wrap = document.createElement('div');
   wrap.className = 'options';
   const chosen = chosenIndex(id);
-  const row = (idx, label, sub, price, url) => {
+  const row = (idx, label, sub, price, url, shop) => {
     const l = document.createElement('label');
     l.className = 'opt';
     const input = document.createElement('input');
@@ -758,16 +761,18 @@ function optionRows(id, it) {
     const text = document.createElement('span');
     text.className = 'opt-text';
     const b = document.createElement('b'); b.textContent = label;
-    const small = document.createElement('small'); small.textContent = sub;
-    text.append(b, small);
-    l.append(input, text);
-    if (price != null) { const p = document.createElement('span'); p.className = 'price'; p.textContent = money(price); l.append(p); }
-    if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open'; l.append(a); }
+    text.append(b);
+    for (const [line, cls] of sub) if (line) { const small = document.createElement('small'); small.textContent = line; if (cls) small.className = cls; text.append(small); }
+    const side = document.createElement('span');
+    side.className = 'side';
+    if (price != null) { const p = document.createElement('span'); p.className = 'price'; p.textContent = money(price); side.append(p); }
+    if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = shop || 'Shop'; a.setAttribute('aria-label', `Open at ${shop || 'the shop'}`); side.append(a); }
+    l.append(input, text, side);
     return l;
   };
   const order = it.options.map((_, i) => i).sort((a, b) => (b === (it.default ?? 0)) - (a === (it.default ?? 0)));     // first choice on top
-  for (const idx of order) { const o = it.options[idx]; wrap.append(row(idx, o.name, [o.shop, o.exact || o.size, o.note].filter(Boolean).join(' · '), o.price * (o.qty || 1), o.url)); }
-  wrap.append(row(-1, 'Leave out for now', 'Not counted in the total', null, null));
+  for (const idx of order) { const o = it.options[idx]; wrap.append(row(idx, (o.qty > 1 ? `${o.qty} × ` : '') + o.name, [[o.exact || o.size, 'dim'], [o.note]], o.price * (o.qty || 1), o.url, o.shop)); }
+  wrap.append(row(-1, 'Leave out for now', [['Not counted in the total']], null, null));
   return wrap;
 }
 
@@ -785,8 +790,8 @@ function renderCard() {
   const tag = document.createElement('p'); tag.className = 'tag ' + it.status; tag.textContent = STATUS[it.status] || '';
   const text = document.createElement('p'); text.textContent = it.text;
   card.append(tag, text);
-  if (it.size) { const sz = document.createElement('p'); sz.className = 'size'; sz.textContent = 'In the model: ' + it.size; card.append(sz); }
-  if (it.options?.length) card.append(optionRows(selectedId, it));
+  if (it.size) { const sz = document.createElement('p'); sz.className = 'size'; sz.textContent = /in the model/i.test(it.size) ? it.size.replace(/^about/, 'About') : 'In the model: ' + it.size; card.append(sz); }
+  if (it.options?.length) { const h3 = document.createElement('h3'); h3.textContent = `${it.options.length} options · hover or tap to see each in the room`; card.append(h3, optionRows(selectedId, it)); }
   if (it.options?.length) {                     // everything the shop page lists, for the chosen option
     const m = measurements[`${selectedId}/${Math.max(0, chosenIndex(selectedId))}`];
     if (m?.dimension_text) {
@@ -839,7 +844,7 @@ function renderList() {
     list.append(line);
   }
   const sum = document.createElement('p'); sum.className = 'total';
-  sum.textContent = `Total: ${money(total)}`;
+  sum.textContent = money(total);
   list.append(sum);
   if (selectedId) renderCard();
 }

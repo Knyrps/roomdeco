@@ -56,7 +56,7 @@ STYLES = {
 }
 
 # The chosen plan: the mid-century look, with the rectangular coffee table from the Japandi set.
-STYLES["plan"] = dict(STYLES["retro"], title="The plan", table="modern_coffee_table_01")
+STYLES["plan"] = dict(STYLES["retro"], title="The plan", table="modern_coffee_table_01", kallax_box="#7d8da0")
 
 VIEWS = {
     #         camera x, y, z        target x, y, z     lens
@@ -557,7 +557,7 @@ def build(style, media="board", layout="c"):
     covers = [paint("lp%d" % i, c, 0.6) for i, c in enumerate(["#e9e2d0", "#22201f", "#b5533c", "#3f5f5a", "#d9a066", "#f4f1ea", "#5b6b73"])]
 
     # kept pieces
-    place(kallax(white, fabric("drona", s["box"], mix=0.85), books, wood), 413.5, 224, 90)
+    place(kallax(white, fabric("drona", s.get("kallax_box", s["box"]), mix=0.85), books, wood), 413.5, 224, 90)
     place(sofa(fabric("sofa", "#2f3d2b", "rough_linen", 0.92), s["cushions"]), *L["sofa"])
     place(bed(fabric("bedframe", "#3a3836", mix=0.92), fabric("sheet", "#f5f3ef", mix=0.85), fabric("duvet", s["duvet"], mix=0.85),
               fabric("bedpillow", s["pillow"], "wool_boucle", 0.8), fabric("throw", s["throw"], "poly_wool_herringbone", 0.75, 0.25)), 572, 241, 0)

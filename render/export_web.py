@@ -59,7 +59,7 @@ def build_parts(style):
         fixed.append(name)
         return add(name, e)
 
-    add("kallax", styles.kallax(white, fabric("drona", s["box"], mix=0.85), books, wood))
+    add("kallax", styles.kallax(white, fabric("drona", s.get("kallax_box", s["box"]), mix=0.85), books, wood))
     add("sofa", styles.sofa(fabric("sofa", "#2f3d2b", "rough_linen", 0.92), s["cushions"]))
     add("bed", styles.bed(fabric("bedframe", "#3a3836", mix=0.92), fabric("sheet", "#f5f3ef", mix=0.85), fabric("duvet", s["duvet"], mix=0.85),
                           fabric("bedpillow", s["pillow"], "wool_boucle", 0.8), fabric("throw", s["throw"], "poly_wool_herringbone", 0.75, 0.25)))
