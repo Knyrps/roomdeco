@@ -9,7 +9,7 @@ product stand-ins in place, to render/beauty/scene.glb. This script puts that in
 Views: lounge, sofa, hifi, practice, desk, nook, media.
 
 Evening: set LIGHTS to what is switched on, e.g. LIGHTS=tv,sign,floor (any of pendant, floor, desk, bedside,
-dresser, tv, sign). The daylight goes, only those lamps light the room.
+dresser, tv, sign, pc). The daylight goes, only those lamps light the room.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,7 +38,12 @@ if __name__ == "__main__":
     rb.build_shell({"white": "#f4f1ea", "yellow": "#f4f1ea"}, floor, frame_override="#f2f0ea")
     NIGHT = "LIGHTS" in os.environ
     ON = set(x.strip() for x in os.environ.get("LIGHTS", "").split(",") if x.strip())
-    rb.setup_world(0.004 if NIGHT else 1.0)           # evening: a last trace of dusk at the windows
+    if NIGHT:                                         # evening: a plain dark-blue sky, no sun
+        w = bpy.data.worlds.new("dusk"); bpy.context.scene.world = w; w.use_nodes = True
+        bg = next(x for x in w.node_tree.nodes if x.type == 'BACKGROUND')
+        bg.inputs["Color"].default_value = (0.012, 0.022, 0.06, 1); bg.inputs["Strength"].default_value = 0.12
+    else:
+        rb.setup_world(1.0)
     bpy.ops.import_scene.gltf(filepath=os.path.join(os.path.dirname(os.path.abspath(__file__)), "beauty", "scene.glb"))
     for m in bpy.data.materials:                      # flat web colours: give them a believable surface
         if not m.use_nodes:
@@ -63,7 +68,10 @@ if __name__ == "__main__":
         l["key"] = key_of(l["kind"], l["x"])
         if NIGHT and l["key"] not in ON:
             continue
-        drop = {"pendant": 16, "desklamp": 32}.get(l["kind"], 12)        # the pendant's light sits just under its shade
+        if l["kind"] == "desklamp":
+            l["lit"] = True                # its light is placed below, under the lamp's head
+            continue
+        drop = {"pendant": 16}.get(l["kind"], 12)        # the pendant's light sits just under its shade
         rb.lamp_light(l["x"], l["y"], l["z"] - drop, WATTS[l["kind"]], color=WARM, radius=0.07)
     centre = lambda o: o.matrix_world @ (sum((Vector(v) for v in o.bound_box), Vector()) / 8)
     for o in bpy.data.objects:
@@ -78,14 +86,25 @@ if __name__ == "__main__":
             lit = not NIGHT or near["key"] in ON
             b.inputs["Emission Color"].default_value = (1.0, 0.80, 0.56, 1)
             b.inputs["Emission Strength"].default_value = 2.5 if lit else 0.0
+            if near["kind"] == "desklamp" and near.pop("lit", False):       # the bulb in the desk lamp's head: a spot down onto the desk
+                L = bpy.data.lights.new("desk", 'SPOT'); L.energy = 16; L.color = WARM; L.spot_size = 2.3; L.spot_blend = 0.6; L.shadow_soft_size = 0.04
+                ob = bpy.data.objects.new("desk", L); bpy.context.scene.collection.objects.link(ob)
+                ob.location = (c.x, c.y, c.z - 0.05); ob.rotation_euler = (0.25, 0, 0)        # tipped a little towards the middle of the desk
     if NIGHT:
         def glow(mat, color, strength):
             b = mat.node_tree.nodes.get("Principled BSDF")
             b.inputs["Emission Color"].default_value = (*color, 1); b.inputs["Emission Strength"].default_value = strength
-        def area(x, y, z, w, h, watts, color):          # a flat light facing into the room (+x)
+        def area(x, y, z, w, h, watts, color, rot=(0, -1.5708, 0)):          # a flat light, by default facing into the room (+x)
             L = bpy.data.lights.new("panel", 'AREA'); L.shape = 'RECTANGLE'; L.size, L.size_y = w, h; L.energy = watts; L.color = color
             ob = bpy.data.objects.new("panel", L); bpy.context.scene.collection.objects.link(ob)
-            ob.location = (x, y, z); ob.rotation_euler = (0, -1.5708, 0)
+            ob.location = (x, y, z); ob.rotation_euler = rot
+        def under(o, name):
+            while o:
+                if o.name.startswith(name): return True
+                o = o.parent
+            return False
+        if "pc" in ON:
+            area(2.95, -4.80, 1.12, 0.9, 0.3, 3.0, (0.55, 0.62, 1.0), rot=(1.5708, 0, 0))      # the monitors' glow towards the chair
         for o in bpy.data.objects:
             if o.type != "MESH" or not o.data.materials or not o.visible_get():
                 continue
@@ -93,6 +112,10 @@ if __name__ == "__main__":
             if "tv" in ON and o.name.startswith("screen") and c.x < 0.6:           # the running TV: bright picture, cool light
                 glow(m, (0.42, 0.56, 1.0), 1.1)
                 area(c.x + 0.03, c.y, c.z, 1.15, 0.64, 7, (0.62, 0.74, 1.0))
+            if "pc" in ON and under(o, "g_desk") and 2.35 < c.x < 3.35 and c.y < -4.85 and 0.95 < c.z < 1.32:       # the monitors' pictures
+                col = m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value
+                if max(col[:3]) > 0.02: glow(m, tuple(col[:3]), 0.6)                  # what is on the screens
+                elif col[2] > 1.5 * col[0]: glow(m, (0.05, 0.07, 0.16), 0.6)          # a dark screen background
             if "sign" in ON and c.x < 0.2 and -3.95 < c.y < -3.05 and 1.45 < c.z < 2.3:      # the Cass sign on the TV wall
                 col = m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value
                 if col[0] > 0.4 and col[2] > 0.7 and col[0] < 0.6: glow(m, (0.30, 0.48, 1.0), 3.0)        # the letters

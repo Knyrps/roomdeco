@@ -883,6 +883,20 @@ function applyModel(id, idx, slot) {
       if (!/^i_cubes/.test(o.name)) return;
       const contents = o.children.some((c) => /^lp/.test(c.name) && c.visible);       // this tower shows the generic records
       for (const c of o.children) if (/^box/.test(c.name)) c.visible = on && contents;
+      // no boxes: their cubes hold records too, unless a door hides them
+      const d = models[`cubes/${slotOf('cubes', o) ? (shown['cubes:2'] ?? shown.cubes) : shown.cubes}`];
+      o.updateWorldMatrix(true, true);
+      for (const c of o.children) {
+        if (!/^box/.test(c.name)) continue;
+        if (!c.userData.fill) {
+          const bb = new THREE.Box3().setFromObject(c), lo = o.worldToLocal(bb.min.clone()), hi = o.worldToLocal(bb.max.clone());
+          const cx = (lo.x + hi.x) / 2 / M, y0 = Math.round(Math.min(lo.y, hi.y) / M);
+          const f = recordsFor({ dims: [76.5, 39, 76.5], bays: [{ x: [cx - 16.6, cx + 16.6], y: y0, h: 33.5 }] }, o.name.length + Math.round(cx));
+          f.userData.extra = true; f.userData.y = y0; o.add(f); c.userData.fill = f;
+        }
+        const f = c.userData.fill;
+        f.visible = !on && contents && !(d?.hideBelow && f.userData.y + 16 < d.hideBelow);
+      }
     });
   }
   if (id === 'cubes' || id === 'tvboard') layoutTvWall();

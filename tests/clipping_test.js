@@ -34,7 +34,7 @@ const STATES = [
           if (!group.visible) continue;
           let depth = 0, at = null, n = 0;
           group.traverse(o => {
-            if (!o.isMesh) return;
+            if (!o.isMesh || o.isInstancedMesh) return;       // record sleeves are placed per instance, inside their cube
             for (let q = o; q && q !== scene; q = q.parent) if (!q.visible) return;
             const e = o.matrixWorld.elements, pos = o.geometry.attributes.position;
             for (let i = 0; i < pos.count; i++) {
