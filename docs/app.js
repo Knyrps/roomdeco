@@ -669,15 +669,18 @@ function layoutTvWall() {
     const board = g.children.find((c) => c.name.startsWith('i_tvboard'));
     const bOn = board?.userData.proxy && bDef?.dims, cOn = cDef?.dims && g.children.some((c) => c.name.startsWith('i_cubes') && c.userData.proxy);
     const boardTop = bOn ? (bDef.top ?? bDef.dims[2]) * M : null, half = bOn ? bDef.dims[0] * M / 2 : 0.70;
-    const shift = g.name === 'g_tvB' ? Math.max(half, 0.63) - 0.70 : 0,        // never closer than the 123 cm TV is wide
-       fits = !cOn || (Math.abs(cDef.dims[0] - 76.5) < 1.5 && cDef.dims[1] > 38),       // IKEA's underframe carries a 77 cm KALLAX only
-       fDef = models['cubeframe/0'], legs = fits && fDef && (shown.cubeframe ?? chosenIndex('cubeframe')) >= 0 ? fDef.dims[2] * M : 0,
-       lift = (cOn ? cDef.dims[2] * M - 0.765 : 0) + legs;
-    const closed = cOn && cDef.closedTop ? (cDef.closedTop[0] + cDef.closedTop[1]) / 2 * M : null, towerW = cOn ? cDef.dims[0] * M : 0.765;
+    const shift = g.name === 'g_tvB' ? Math.max(half, 0.63) - 0.70 : 0;        // never closer than the 123 cm TV is wide
+    const fDef = models['cubeframe/0'], framesOn = (shown.cubeframe ?? chosenIndex('cubeframe')) >= 0;
+    const tower = [0, 1].map((k) => {           // each tower by its own model: 0 = left of the TV, 1 = right
+      const d = k && shown['cubes:2'] != null ? models[`cubes/${shown['cubes:2']}`] : cDef, on = cOn && d?.dims;
+      const fits = !on || (Math.abs(d.dims[0] - 76.5) < 1.5 && d.dims[1] > 38);       // IKEA's underframe carries a 77 cm KALLAX only
+      const legs = fits && fDef && framesOn ? fDef.dims[2] * M : 0;
+      return { legs, lift: (on ? d.dims[2] * M - 0.765 : 0) + legs, closed: on && d.closedTop ? (d.closedTop[0] + d.closedTop[1]) / 2 * M : null, w: on ? d.dims[0] * M : 0.765 };
+    });
     for (const c of g.children) {
       if (c === board) continue;
       c.userData.x0 ??= c.position.x; c.userData.y0 ??= c.position.y;
-      const x0 = c.userData.x0, side = Math.sign(x0);
+      const x0 = c.userData.x0, side = Math.sign(x0), { legs, lift, closed, w: towerW } = tower[+(x0 > 0)];
       c.position.x = x0; c.position.y = c.userData.y0;
       if (c.name.startsWith('i_speaker')) c.visible = true;
       if (c.name.startsWith('i_tv')) { if (boardTop != null) c.position.y = boardTop; continue; }
@@ -773,8 +776,8 @@ function buildProxy(def) {
 
 // Show option `idx` of an item in the room (-1 = left out, undefined model = the generic piece).
 const shown = {};            // the option each item currently shows (hovering shows one without choosing it)
-function applyModel(id, idx) {
-  shown[id] = idx;
+function applyModel(id, idx, slot) {
+  if (slot === 1) shown[id + ':2'] = idx; else { shown[id] = idx; if (slot == null) delete shown[id + ':2']; }
   const def = idx >= 0 ? models[`${id}/${idx}`] : null;
   const it = items[id];
   if (!it?.options?.length) return;
@@ -830,6 +833,7 @@ function applyModel(id, idx) {
     return;
   }
   for (const node of nodesOf(id)) {
+    if (slot != null && slotOf(id, node) !== slot) continue;
     if (node.userData.proxy) { node.remove(node.userData.proxy); node.userData.proxy = null; }
     const proxy = (def?.parts || def?.svg) ? buildProxy(def) : null;
     // a cube shelf keeps its contents (records, boxes); only its boards are swapped
@@ -841,6 +845,7 @@ function applyModel(id, idx) {
     for (const c of node.children) if (!c.userData.extra) c.visible = (!proxy && (idx >= 0 || carries)) || keep(c);
     if (id === 'cubes' && proxy && def.hideBelow) {       // closed doors: nothing shows through them
       const b = new THREE.Box3();
+      node.updateWorldMatrix(true, true);          // the tower may just have been lifted onto its underframe
       for (const c of node.children) if (c.visible && !c.userData.extra && c !== proxy) { b.setFromObject(c); if ((b.min.y + b.max.y) / 2 - (node.position.y - (node.userData.y0 ?? node.position.y)) < def.hideBelow * M) c.visible = false; }
     }
     if (proxy) {
@@ -951,6 +956,10 @@ function exportText() {
   for (const [id, it] of Object.entries(items)) {
     if (!it?.options?.length) continue;
     const idx = chosenIndex(id), o = it.options[idx];
+    if (isMixed(id)) {
+      [0, 1].forEach((k) => { const i2 = chosenAt(id, k), o2 = it.options[i2]; if (o2) total += o2.price; lines.push(`${it.title} – ${MIX[id][k].toLowerCase()}: ${o2 ? `${o2.name} (${o2.shop}) – ${money(o2.price)}` : 'left out'} [${id}${k ? ':2' : ''}/${i2}]`); });
+      continue;
+    }
     if (!o) { lines.push(`${it.title}: left out`); continue; }
     const price = o.price * (o.qty || 1); total += price;
     lines.push(`${it.title}: ${o.qty > 1 ? o.qty + ' × ' : ''}${o.name} (${o.shop}) – ${money(price)} [${id}/${idx}${choices[id] == null ? ', default' : ''}]`);
@@ -960,6 +969,13 @@ function exportText() {
 }
 
 const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : (items[id]?.default ?? 0));
+// Pieces that come as a pair may differ: the second one ("slot 1") has its own choice, kept as "<id>:2".
+const MIX = { cubes: ['Left tower', 'Right tower'], tablelamp: ['By the bed', 'On the dresser'] };
+const chosenAt = (id, slot) => slot ? (choices[id + ':2'] ?? items[id]?.default2 ?? chosenIndex(id)) : chosenIndex(id);
+const isMixed = (id) => !!MIX[id] && chosenAt(id, 1) !== chosenIndex(id);
+const slotOf = (id, node) => id === 'cubes' ? +((node.userData.x0 ?? node.position.x) > 0) : id === 'tablelamp' ? +(node.parent?.name !== 'g_nookside') : 0;
+function applyChosen(id) { applyModel(id, chosenIndex(id)); if (isMixed(id)) applyModel(id, chosenAt(id, 1), 1); }
+const mixTarget = {};          // which of the pair the option list is choosing for: 'both', 0 or 1
 // Things that live outside the furniture file belong to the plan only: in the empty room they are hidden,
 // the plain ceiling globe is back and it is daytime.
 function syncExtras() {
@@ -1004,7 +1020,7 @@ function applyOwn() {
 function applyAllModels() {
   syncExtras();
   applyOwn();
-  for (const id of Object.keys(items)) if (items[id]?.options?.length) applyModel(id, chosenIndex(id));
+  for (const id of Object.keys(items)) if (items[id]?.options?.length) applyChosen(id);
 }
 
 const raycaster = new THREE.Raycaster();
@@ -1049,15 +1065,34 @@ const STATUS = { keep: 'You already own this', new: 'To buy', optional: 'Nice to
 function optionRows(id, it) {
   const wrap = document.createElement('div');
   wrap.className = 'options';
-  const chosen = chosenIndex(id);
+  const names = MIX[id], target = names ? (mixTarget[id] ??= isMixed(id) ? 0 : 'both') : 'both';
+  const chosen = target === 'both' ? (isMixed(id) ? null : chosenIndex(id)) : chosenAt(id, target);
+  const each = names && target !== 'both';           // one of the pair: priced singly
+  if (names) {                // the same for both, or one at a time
+    const seg = document.createElement('div');
+    seg.className = 'group mix'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Which one to choose for');
+    for (const [value, text] of [['both', 'Both the same'], [0, names[0]], [1, names[1]]]) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = text; b.setAttribute('aria-pressed', String(target === value));
+      b.onclick = () => { mixTarget[id] = value; renderCard(); };
+      seg.append(b);
+    }
+    wrap.append(seg);
+  }
+  const choose = (idx) => {
+    if (!names) choices[id] = idx;
+    else if (target === 'both') { choices[id] = idx; choices[id + ':2'] = idx; }
+    else { const other = chosenAt(id, 1 - target); choices[id] = target ? other : idx; choices[id + ':2'] = target ? idx : other; }
+    saveChoices(); applyChosen(id); renderList(); if (names) renderCard();
+  };
   const row = (idx, label, sub, price, url, shop) => {
     const l = document.createElement('label');
     l.className = 'opt';
     const input = document.createElement('input');
     input.type = 'radio'; input.name = 'opt-' + id; input.checked = chosen === idx;
-    input.onchange = () => { choices[id] = idx; saveChoices(); applyModel(id, idx); renderList(); };
-    l.onpointerenter = l.onfocusin = () => applyModel(id, idx);                 // look at it before choosing
-    l.onpointerleave = l.onfocusout = () => applyModel(id, chosenIndex(id));
+    input.onchange = () => choose(idx);
+    l.onpointerenter = l.onfocusin = () => applyModel(id, idx, each ? target : undefined);                 // look at it before choosing
+    l.onpointerleave = l.onfocusout = () => applyChosen(id);
     const text = document.createElement('span');
     text.className = 'opt-text';
     const b = document.createElement('b'); b.textContent = label;
@@ -1071,7 +1106,7 @@ function optionRows(id, it) {
     return l;
   };
   const order = it.options.map((_, i) => i).sort((a, b) => (b === (it.default ?? 0)) - (a === (it.default ?? 0)));     // first choice on top
-  for (const idx of order) { const o = it.options[idx]; wrap.append(row(idx, (o.qty > 1 ? `${o.qty} × ` : '') + o.name, [[o.exact || o.size, 'dim'], [o.note]], o.price * (o.qty || 1), o.url, o.shop)); }
+  for (const idx of order) { const o = it.options[idx]; const q = each ? 1 : (o.qty || 1); wrap.append(row(idx, (q > 1 ? `${q} × ` : '') + o.name, [[o.exact || o.size, 'dim'], [o.note]], o.price * q, o.url, o.shop)); }
   wrap.append(it.status === 'keep' ? row(-1, 'Lose it', [['Not in the room']], null, null) : row(-1, 'Leave out for now', [['Not counted in the total']], null, null));
   return wrap;
 }
@@ -1112,6 +1147,7 @@ function shopping() {
   for (const [id, it] of Object.entries(items)) {
     if (!it?.options?.length || it.status === 'keep') continue;      // things you own are not shopping
     const idx = chosenIndex(id);
+    if (isMixed(id)) { [0, 1].forEach((k) => { const o = it.options[chosenAt(id, k)]; rows.push({ id, it: { ...it, title: `${it.title} – ${MIX[id][k].toLowerCase()}` }, option: o ? { ...o, qty: 1 } : null }); }); continue; }
     rows.push({ id, it, option: idx >= 0 ? it.options[idx] : null });
   }
   return rows;
@@ -1317,7 +1353,7 @@ async function exportScene() {
     return btoa(bin);
   } finally { parts.forEach((o, i) => back[i].add(o)); }
 }
-window.roomView = { exportScene, state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, exportText, rack, updateRack, light, updateLights, itemBox, set inspect(v) { inspect = v; }, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+window.roomView = { exportScene, state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, applyChosen, exportText, rack, updateRack, light, updateLights, itemBox, set inspect(v) { inspect = v; }, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {

@@ -281,7 +281,7 @@
  "cubes": {
   "title": "Record towers",
   "status": "new",
-  "text": "Two 2 × 2 cube shelves either side of the TV board. The cubes are 33.5 cm inside, the size LPs stand upright in: eight cubes hold a few hundred records plus CDs.",
+  "text": "Two 2 × 2 cube shelves either side of the TV board. The cubes are 33.5 cm inside, the size LPs stand upright in: eight cubes hold a few hundred records plus CDs. The two may differ: here an open one for records by the turntable and one with doors under the amplifier.",
   "size": "2 × (77 × 39 × 77 cm)",
   "options": [
    {
@@ -373,7 +373,9 @@
      "h": 76.5
     }
    }
-  ]
+  ],
+  "default": 0,
+  "default2": 5
  },
  "cubeboxes": {
   "title": "Boxes for the cubes",
@@ -473,7 +475,7 @@
  },
  "cubeframe": {
   "title": "Underframes for the record towers",
-  "status": "optional",
+  "status": "new",
   "default": 0,
   "text": "Black legs under the two KALLAX towers, so they match the black legs of the TV board and the top comes up to 94.5 cm. Fits KALLAX units 77 cm wide; with other towers it is left out.",
   "options": [

@@ -13,7 +13,8 @@ const fs = require('fs');
   await p.waitForFunction(() => window.roomView && roomView.ready && Object.keys(roomView.models).length > 5, undefined, { timeout: 120000 });
   const b64 = await p.evaluate(async (ch) => {
     roomView.rack.laundry = 'off'; roomView.rack.pos = 'up'; roomView.updateRack();
-    for (const [k, v] of Object.entries(ch)) { roomView.choices[k] = v; roomView.applyModel(k, v); }
+    for (const [k, v] of Object.entries(ch)) roomView.choices[k] = v;
+    for (const k of Object.keys(ch)) if (!k.includes(':')) roomView.applyChosen(k);
     await new Promise((r) => setTimeout(r, 1500));          // rug drawings load as pictures
     return roomView.exportScene();
   }, choices);
