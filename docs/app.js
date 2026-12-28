@@ -615,7 +615,9 @@ function applyModel(id, idx) {
     const proxy = def?.parts ? buildProxy(def) : null;
     // a cube shelf keeps its contents (records, boxes); only its boards are swapped
     const keep = id === 'cubes' && proxy ? (c) => !/^(top|bottom|side|v|h)(_?\d+)?$/.test(c.name) : () => false;
-    for (const c of node.children) c.visible = (!proxy && idx >= 0) || keep(c);
+    // pieces that carry something (TV, turntable, bedside lamp) never vanish: left out means the plain stand-in stays
+    const carries = id === 'tvboard' || id === 'sidetable' || id === 'cubes';
+    for (const c of node.children) c.visible = (!proxy && (idx >= 0 || carries)) || keep(c);
     if (proxy) {
       // pieces that stand against a wall keep their back where the generic piece had it
       const generic = { wardrobe: 58, tvboard: 45, cubes: 39 }[id];

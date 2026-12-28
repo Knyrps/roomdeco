@@ -427,6 +427,20 @@
      "l": 120,
      "t": 4.5
     }
+   },
+   {
+    "name": "timba concrete coffee table, oak frame",
+    "shop": "Jung & Grau",
+    "price": 909,
+    "url": "https://jungundgrau.de/produkt/timba-beton-couchtisch/",
+    "size": "120 × 60 × 40 cm",
+    "exact": "120 × 60 cm, 40 cm high, 3 cm concrete top",
+    "dims": {
+     "w": 120,
+     "d": 60,
+     "h": 40
+    },
+    "note": "real concrete slab on two closed oak loops: the look of the table in the first drafts, without the wood inlay; listed from 909 €, the price of the 120 × 60 size is not confirmed"
    }
   ]
  },
@@ -751,7 +765,7 @@
  "sidetable": {
   "title": "Bedside table",
   "status": "optional",
-  "text": "A small round table by the bed. You have a small one there today, so this is only for a matching look.",
+  "text": "A small round table by the bed. You have a small one there today, so this is only for a matching look; left out, the model shows a plain stand-in for your own table.",
   "size": "Ø 38 cm in the model",
   "options": [
    {
