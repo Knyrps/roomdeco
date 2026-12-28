@@ -31,7 +31,7 @@ dim((0, 542), (661, 542), '6.61 m'); dim((-24, 0), (-24, 518), '5.18 m')
 def label(x, y, text, light=False):
     tw = d.textlength(text, font=FS); px, py = P(x, y)
     d.text((px - tw / 2, py - 13), text, font=FS, fill=(255, 255, 255) if light else INK, stroke_width=3, stroke_fill=(30, 30, 30) if light else (250, 248, 244))
-for x, y, t, light in [(110, -8, 'Door', 0), (270, 66, 'Dresser', 0), (160, 100, 'TV wall: towers and lowboard', 0), (335, 238, 'Sofa', 1),
+for x, y, t, light in [(110, -8, 'Door', 0), (270, 66, 'Dresser, bike on the wall above', 0), (160, 100, 'TV wall: towers and lowboard', 0), (335, 238, 'Sofa', 1),
                        (214, 238, 'Coffee table', 0), (520, 262, 'Bed', 0), (626, 443, 'Wardrobe', 0), (476, 470, 'Wing chair', 0), (272, 474, 'Desk', 1),
                        (130, 372, 'Practice corner', 0), (392, 352, '5 × 5 shelf', 0), (78, 531, 'Window', 0), (478, 531, 'Window', 0)]:
     label(x, y, t, bool(light))
