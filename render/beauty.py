@@ -25,6 +25,8 @@ VIEWS = {  # camera x, y, height (plan cm), target x, y, height, lens
     "desk": ((306, 268, 152), (282, 512, 92), 17),
     "nook": ((408, 428, 150), (600, 215, 75), 15.5),
     "media": ((397, 418, 150), (55, 170, 90), 15.5),
+    "dresser": ((268, 262, 138), (268, 0, 118), 17),
+    "board": ((228, 242, 108), (10, 242, 84), 20),
 }
 
 if __name__ == "__main__":
@@ -44,7 +46,11 @@ if __name__ == "__main__":
         bg.inputs["Color"].default_value = (0.012, 0.022, 0.06, 1); bg.inputs["Strength"].default_value = 0.12
     else:
         rb.setup_world(1.0)
-    bpy.ops.import_scene.gltf(filepath=os.path.join(os.path.dirname(os.path.abspath(__file__)), "beauty", "scene.glb"))
+    SCENE = os.environ.get("SCENE") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "beauty")      # folder with scene.glb and scene_lamps.json
+    bpy.ops.import_scene.gltf(filepath=os.path.join(SCENE, "scene.glb"))
+    if os.environ.get("EXTRA"):                       # a try-out: a script that moves or adds things before the picture is taken
+        bpy.context.view_layer.update()
+        exec(open(os.environ["EXTRA"]).read())
     for m in bpy.data.materials:                      # flat web colours: give them a believable surface
         if not m.use_nodes:
             continue
@@ -63,7 +69,7 @@ if __name__ == "__main__":
     WARM = (1.0, 0.74, 0.48)
     WATTS = {"pendant": 16, "floorlamp": 10, "tablelamp": 4, "desklamp": 5, "nooklight": 4}
     key_of = lambda kind, x: {"pendant": "pendant", "floorlamp": "floor", "desklamp": "desk", "nooklight": "nook"}.get(kind) or ("bedside" if x > 400 else "dresser")
-    lamps = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beauty", "scene_lamps.json")))
+    lamps = json.load(open(os.path.join(SCENE, "scene_lamps.json")))
     for l in lamps:
         l["key"] = key_of(l["kind"], l["x"])
         if NIGHT and l["key"] not in ON:
