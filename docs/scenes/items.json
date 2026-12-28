@@ -50,64 +50,9 @@
      "l": 107,
      "t": 3.3
     }
-   },
-   {
-    "name": "White steel 6-bar pulley dryer 150",
-    "shop": "shopJK.de",
-    "price": 25.0,
-    "url": "https://www.shopjk.de/deckenwaschetrockner-6-stangen-wei/",
-    "exact": "150 × width not stated cm, 6 bars, 9 m of line",
-    "size": "150 × width not stated cm, 6 bars, 9 m of line",
-    "note": "White coated steel, 13 mm bars, each on its own cord; for ceilings up to 3 m. Each bar has its own cord: no single frame, six cords to pull. How far it lowers is not stated; check before buying for a 279 cm ceiling. Shipping 8.50 €. Not confirmed on the page: width (50 cm assumed in model); max load; cord length; lowering distance; bar count: title, photo and set list say 6, description text says 5; height.",
-    "dims": {
-     "w": 150,
-     "d": 50,
-     "h": 10
-    }
-   },
-   {
-    "name": "Pine and ivory cast-iron airer 140",
-    "shop": "monsterhandel.de",
-    "price": 124.99,
-    "url": "https://www.monsterhandel.de/products/1-4m-elfenbeinfarbener-6-latten-waschestander-mit-deckenrollen",
-    "exact": "140 × 56 cm (14 high), 6 laths, 8.4 m of line (BELOW 9 m)",
-    "size": "140 × 56 cm (14 high), 6 laths, 8.4 m of line (BELOW 9 m)",
-    "note": "Lacquered pine, ivory powder-coated cast iron, 10 m cotton cord, 30 kg. The whole frame lifts as one. How far it lowers is not stated; check before buying for a 279 cm ceiling. Not confirmed on the page: lowering distance; pulley count; cleat included.",
-    "dims": {
-     "w": 140,
-     "d": 56,
-     "h": 14
-    }
-   },
-   {
-    "name": "Pine and black cast-iron airer 150",
-    "shop": "monsterhandel.de / obi.de",
-    "price": 154.99,
-    "url": "https://www.obi.de/p/2191171196550/monstershop-deckentrockner-aus-holz-schwarz-1-5m",
-    "exact": "150 × 56 cm (14 high), 6 laths, 9 m of line",
-    "size": "150 × 56 cm (14 high), 6 laths, 9 m of line",
-    "note": "Lacquered pine, black powder-coated cast iron, cotton cord, fixings included. The whole frame lifts as one. How far it lowers is not stated; check before buying for a 279 cm ceiling. Not confirmed on the page: cord length; lowering distance; max load; cleat included.",
-    "dims": {
-     "w": 150,
-     "d": 56,
-     "h": 14
-    }
-   },
-   {
-    "name": "Foxydry Mini 152 aluminium scissor rack",
-    "shop": "obi.de",
-    "price": 159.7,
-    "url": "https://www.obi.de/p/2191162259585/foxydry-waeschestaender-zur-deckenmontage-mit-seilzug-platzsparend-152-cm-weiss",
-    "exact": "152 × 54 cm, 8 rods, about 12 m of line",
-    "size": "152 × 54 cm, 8 rods, about 12 m of line",
-    "note": "White aluminium and stainless steel, scissor arms, stops at any height, 10 kg. The whole frame lifts as one. Lowers 180 cm. Not confirmed on the page: width 54 cm (from other retailers' search snippets); total line 12 m (computed); folded height (listings say 25 cm; model shows 15); cord length; included fixings.",
-    "dims": {
-     "w": 152,
-     "d": 54,
-     "h": 15
-    }
    }
-  ]
+  ],
+  "default": 1
  },
  "kallax": {
   "title": "White cube shelf, 5 × 5",
