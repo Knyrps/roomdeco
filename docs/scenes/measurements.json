@@ -1967,5 +1967,37 @@
 "desklamp/5": {
 "product_name": "IKEA RANARP work lamp, black with brass details",
 "dimension_text": "H 42 cm, shade Ø19. Height 42 cm, shade Ø19 cm, cable 159 cm, E27 (bulb sold separately)"
+},
+"guitarcase/0": {
+"product_name": "LACK TV-Bank, black-brown",
+"dimension_text": "Breite 120 cm, Tiefe 35 cm, Höhe 36 cm; Höchstbelastung Deckplatte 30 kg"
+},
+"guitarcase/1": {
+"product_name": "Harley Benton CaseStand (ash)",
+"dimension_text": "Maße: 906 x 730 x 400 mm (the description also says '90 cm Breite und 73 cm Tiefe')"
+},
+"guitarcase/2": {
+"product_name": "String Swing CC29 Guitar Case Floor Rack BW (walnut)",
+"dimension_text": "Abmessungen (H x B x T): 762 x 915 x 343 mm"
+},
+"deskstorage/0": {
+"product_name": "ALEX Schubladenelement auf Rollen, dark grey/black",
+"dimension_text": "Breite 36 cm, Tiefe 45 cm, Höhe 50 cm; 10 kg max, 2 kg per drawer"
+},
+"deskstorage/1": {
+"product_name": "HELMER Schubladenelement auf Rollen, black",
+"dimension_text": "Breite 28 cm, Tiefe 44 cm, Höhe 65 cm; 5 kg max, 1 kg per drawer"
+},
+"deskstorage/2": {
+"product_name": "IDÅSEN Schubladenelement auf Rollen, dark grey",
+"dimension_text": "Breite 42 cm, Tiefe 47 cm, Höhe 61 cm"
+},
+"deskstorage/3": {
+"product_name": "KLINTHOLM Schubladenelement 3 Schubladen, black",
+"dimension_text": "Größe montiert: Breite 40 cm, Höhe 55 cm, Tiefe 45 cm; 5 kg per drawer, 20 kg on top"
+},
+"deskstorage/4": {
+"product_name": "Hammerbacher Rollcontainer VAC30, Nussbaum",
+"dimension_text": "Maße (BxTxH): 42,8 x 58,0 x 59,0 cm"
 }
 }

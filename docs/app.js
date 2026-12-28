@@ -446,7 +446,7 @@ function applyArrangement() {
     const [x, z] = toWorld(place, s.lx, s.ly), [fx, fz] = toWorld(place, s.lx, s.ly - 1);
     return { name: s.name, x, z, eye: s.eye, yaw: Math.atan2(-(fx - x), -(fz - z)) };
   }).filter(Boolean);
-  scene3d.traverse((o) => { if (o.name.startsWith('i_floorlamp') && !o.userData.moved) { o.position.z -= 0.13; o.userData.moved = true; } });   // clear of the curtain
+  scene3d.traverse((o) => { if (o.name.startsWith('i_floorlamp') && !o.userData.moved) { o.position.z -= 0.13; o.position.x += 0.38; o.userData.moved = true; }      // and beside the guitar bench });   // clear of the curtain
   // the fabric boxes in the big KALLAX are the owner's own: grey-blue
   const big = scene3d.children.find((c) => c.name === 'g_kallax');
   big?.traverse((o) => { if (o.isMesh && /^box/.test(o.name) && !o.userData.blue) { o.material = o.material.clone(); o.material.color.set('#7d8da0'); o.userData.blue = true; } });
@@ -470,6 +470,7 @@ function setArea(key, value) {
 async function setFurnishing(name) {
   for (const b of $('styles').children) b.setAttribute('aria-pressed', String(b.dataset.style === name));
   current = name;
+  for (const g of [...Object.values(extraGroups), nookLamps]) g.visible = name !== 'empty';
   standUp();
   for (const [k, g] of Object.entries(loaded)) g.visible = k === name;
   $('areas').hidden = name === 'empty';
@@ -577,6 +578,12 @@ function nodesOf(id) {
 // ---- evening: which lamps are on, and how far their light reaches ---------------------------------
 const NOOK_X = [5.04, 6.40], NOOK_Y = 1.25,          // clear of the two pictures above the bed
   NOOK_UNUSED = 0, NOOK_Z = corner.C.y;      // on the wall behind the headboard
+// [x, z, turn]: where they stand in the room (metres); the stand-in's front (+z) is turned to face the room
+const EXTRA = {
+  guitarcase: () => [0.24, 4.42, Math.PI / 2],                                   // along the TV wall, in the practice corner
+  deskstorage: () => (area.desk === 'window' ? [3.5, 4.88, Math.PI] : [3.72, 0.3, 0]),   // under one end of the desk
+};
+const extraGroups = Object.fromEntries(Object.keys(EXTRA).map((id) => { const g = new THREE.Group(); world.add(g); return [id, g]; }));
 const nookLamps = new THREE.Group();
 world.add(nookLamps);
 const light = { time: 'day', on: { ceiling: true, floor: true, bedside: true, dresser: true, desk: true, nook: true } };
@@ -666,6 +673,16 @@ function applyModel(id, idx) {
       nookLamps.add(strip);
     }
     updateLights();
+    return;
+  }
+  if (EXTRA[id]) {                         // pieces that stand in the room outside the furniture file
+    const g = extraGroups[id];
+    g.clear();
+    if (idx >= 0 && def?.parts && current !== 'empty') {
+      const [x, z, ry] = EXTRA[id]();
+      const pr = buildProxy(def);
+      g.position.set(x, 0, z); g.rotation.y = ry; g.add(pr);
+    }
     return;
   }
   if (id === 'pendant') {
@@ -819,7 +836,7 @@ function pick(clientX, clientY) {
   if (!scene3d || current === 'empty') return;
   const r = canvas.getBoundingClientRect();
   const shown = (o) => { for (let q = o; q && q !== world; q = q.parent) if (!q.visible) return false; return true; };
-  const targets = [...scene3d.children, pendantProxy, nookLamps, ...emptyLamp];
+  const targets = [...scene3d.children, pendantProxy, nookLamps, ...Object.values(extraGroups), ...emptyLamp];
   // thin things (lamp cords, the drying rack's rails) are hard to hit: try the exact spot first, then a ring around it
   let hit = null;
   for (const [dx, dy] of [[0, 0], [10, 0], [-10, 0], [0, 10], [0, -10], [8, 8], [-8, 8], [8, -8], [-8, -8], [18, 0], [-18, 0], [0, 18], [0, -18]]) {
@@ -830,6 +847,7 @@ function pick(clientX, clientY) {
   if (!hit) { select(null); return; }
   for (let o = hit.object; o; o = o.parent) {
     if (o === nookLamps) { select('nooklight', nookLamps); return; }
+    for (const [eid, g] of Object.entries(extraGroups)) if (o === g) { select(eid, g); return; }
     if (o === pendantProxy || emptyLamp.includes(o)) { select('pendant', o === pendantProxy ? pendantProxy : emptyLamp[0]); return; }
   }
   const [id, node] = itemOf(hit.object);
@@ -983,6 +1001,7 @@ function itemBox(id) {
   const add = (o) => { o.updateWorldMatrix(true, true); box.union(new THREE.Box3().setFromObject(o)); };
   if (id === 'pendant') { add(pendantProxy); if (box.isEmpty()) emptyLamp.forEach(add); }
   else if (id === 'nooklight') add(nookLamps);
+  else if (EXTRA[id]) add(extraGroups[id]);
   else if (RECOLOUR[id]) loaded[current]?.traverse((o) => { if (o.isMesh && RECOLOUR[id].test(o.name) && o.visible) add(o); });
   else for (const n of nodesOf(id)) add(n.userData.proxy || n);
   return box.isEmpty() ? null : [box.min.toArray(), box.max.toArray()];

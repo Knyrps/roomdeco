@@ -1893,5 +1893,93 @@
     "note": "Black and brass. Jointed arm with no springs, round base. E27 bulb. Not confirmed on the product page: base diameter (estimated in the model), arm lengths, reach, switch (the photo shows a button on the base)"
    }
   ]
+ },
+ "guitarcase": {
+  "title": "Guitar case storage",
+  "status": "new",
+  "text": "A fixed place for the concert guitar in its closed hard case, next to the music stand. First choice: the case lies flat on a low bench, where it cannot tip over. The racks hold it upright and need less floor. Nothing hangs on the wall. Keep it away from the radiator and out of direct sun.",
+  "size": "at the left wall in the practice corner; shown with a 110 × 45 × 15 cm case",
+  "options": [
+   {
+    "name": "LACK TV-Bank, black-brown",
+    "shop": "IKEA",
+    "price": 39,
+    "url": "https://www.ikea.com/de/de/p/lack-tv-bank-schwarzbraun-20498937/",
+    "size": "120 W × 35 D × 36 H cm; top 30 kg, shelf 15 kg",
+    "exact": "120 W × 35 D × 36 H cm; top 30 kg, shelf 15 kg",
+    "note": "Not listed for cases. The 45 cm case overhangs about 5 cm front and back; don't count on it fitting inside the shelf opening."
+   },
+   {
+    "name": "Harley Benton CaseStand (ash)",
+    "shop": "Thomann",
+    "price": 69,
+    "url": "https://www.thomann.de/de/harley_benton_casestand.htm",
+    "size": "90.6 × 40 cm footprint, 73 cm high; up to 5 cases; load not listed",
+    "exact": "90.6 × 40 cm footprint, 73 cm high; up to 5 cases; load not listed",
+    "note": "Page says it fits cases ('Hardshell- oder Softshell ... Koffer', upright), not EX/V shapes. Assembly needed. 73 is read as height from the photos."
+   },
+   {
+    "name": "String Swing CC29 Guitar Case Floor Rack BW (walnut)",
+    "shop": "Thomann",
+    "price": 219,
+    "url": "https://www.thomann.de/de/string_swing_cc29_guitar_case_floor_rack_bw.htm",
+    "size": "91.5 W × 34.3 D × 76.2 H cm; up to 5 cases; load not listed",
+    "exact": "91.5 W × 34.3 D × 76.2 H cm; up to 5 cases; load not listed",
+    "note": "'Bodenständer für bis zu 5 Akustik-, E-Bass- und E-Gitarren-Koffer'. Real walnut, folds, suits the room."
+   }
+  ]
+ },
+ "deskstorage": {
+  "title": "Drawer unit under the desk",
+  "status": "new",
+  "text": "Office supplies in a small drawer unit under the desk top, at the end away from your legs. Measure the clear height under your desk first: these are 50 to 65 cm high.",
+  "size": "under the right end of the desk",
+  "options": [
+   {
+    "name": "ALEX Schubladenelement auf Rollen, dark grey/black",
+    "shop": "IKEA",
+    "price": 59.99,
+    "url": "https://www.ikea.com/de/de/p/alex-schubladenelement-auf-rollen-dunkelgrau-schwarz-s09582664/",
+    "size": "36 W × 45 D × 50 H cm; 2 drawers (1 shallow, 1 deep); dark grey",
+    "exact": "36 W × 45 D × 50 H cm; 2 drawers (1 shallow, 1 deep); dark grey",
+    "note": "Page doesn't say if 50 cm includes castors (photo proportions suggest yes). Drawer count is from the photo. Reviews: castors don't lock."
+   },
+   {
+    "name": "HELMER Schubladenelement auf Rollen, black",
+    "shop": "IKEA",
+    "price": 49.99,
+    "url": "https://www.ikea.com/de/de/p/helmer-schubladenelement-auf-rollen-schwarz-70625023/",
+    "size": "28 W × 44 D × 65 H cm; 5 shallow A4 drawers; black",
+    "exact": "28 W × 44 D × 65 H cm; 5 shallow A4 drawers; black",
+    "note": "Only about 3 cm spare under a 68 cm clearance. Page doesn't state whether height includes castors; drawer count from photo."
+   },
+   {
+    "name": "IDÅSEN Schubladenelement auf Rollen, dark grey",
+    "shop": "IKEA",
+    "price": 199,
+    "url": "https://www.ikea.com/de/de/p/idasen-schubladenelement-auf-rollen-dunkelgrau-30360982/",
+    "size": "42 W × 47 D × 61 H cm; 2 drawers plus open top tray; dark grey",
+    "exact": "42 W × 47 D × 61 H cm; 2 drawers plus open top tray; dark grey",
+    "note": "Sturdier, soft-closing. Also in golden brown (50397913, 199 EUR). Drawer count from photo; page doesn't state whether height includes castors."
+   },
+   {
+    "name": "KLINTHOLM Schubladenelement 3 Schubladen, black",
+    "shop": "JYSK",
+    "price": 70,
+    "url": "https://jysk.de/buro/burozubehor/schubladenelement-klintholm-3-schubladen-schwarz",
+    "size": "40 W × 45 D × 55 H cm (assembled); 3 drawers; black",
+    "exact": "40 W × 45 D × 55 H cm (assembled); 3 drawers; black",
+    "note": "Self-assembly, thin sheet metal according to a review (rating 3.8 of 59). The lock shown is from the photo."
+   },
+   {
+    "name": "Hammerbacher Rollcontainer VAC30, Nussbaum",
+    "shop": "office-partner.de",
+    "price": 300.1,
+    "url": "https://www.office-partner.de/rollcontainer-nussbaum-n2000002670",
+    "size": "42.8 W × 58 D × 59 H cm; utensil tray + 3 drawers; walnut finish, lockable",
+    "exact": "42.8 W × 58 D × 59 H cm; utensil tray + 3 drawers; walnut finish, lockable",
+    "note": "Plus 59.90 EUR shipping; arrives assembled. The photo shows a fairly light, warm walnut. Page doesn't state whether height includes castors."
+   }
+  ]
  }
 }
