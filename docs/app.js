@@ -982,7 +982,6 @@ function applyOwn() {
         t.geometry.computeBoundingBox();      // the amp's own box, in its parent's coordinates
         const b = t.geometry.boundingBox.clone().applyMatrix4(t.matrix), c = b.getCenter(new THREE.Vector3());
         holder.position.set(c.x, b.min.y, c.z);
-        holder.rotation.y = Math.PI / 2;      // fronts face the room, like the generic ones
         holder.add(proxy); t.parent.add(holder);
         for (const s of t.parent.children) if (/^(amp|cdplayer|knob|tray)/.test(s.name)) s.visible = false;
       } else {

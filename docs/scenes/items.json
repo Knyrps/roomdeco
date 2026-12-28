@@ -589,7 +589,8 @@
      "h": 48
     }
    }
-  ]
+  ],
+  "default": 3
  },
  "table": {
   "title": "Coffee table",
