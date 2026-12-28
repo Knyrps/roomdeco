@@ -757,7 +757,7 @@
  "boardtop": {
   "title": "On the lowboard",
   "status": "idea",
-  "text": "What stands on the lowboard once the TV hangs on the wall. Choosing one hangs the TV on the wall, because under a TV on its foot there is no room. These are ideas drawn with stand-ins, not products, so they are not in the shopping list.",
+  "text": "What stands on the lowboard under the wall-mounted TV; the headphones on their stand are the standing choice. Under a TV on its foot there is no room, so choosing one hangs the TV on the wall. These are ideas drawn with stand-ins, not products, so they carry no price.",
   "options": [
    {
     "name": "Headphones on a stand",
@@ -849,7 +849,8 @@
     "size": "on the lowboard",
     "note": "A line-up of soju bottles and Cass cans in front of an amber tube lamp, as a nod to the sign, plus the headphones. An idea drawn with stand-ins: no products or prices yet."
    }
-  ]
+  ],
+  "default": 0
  },
  "table": {
   "title": "Coffee table",

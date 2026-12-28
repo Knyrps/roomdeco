@@ -591,7 +591,7 @@ const EXTRA = {
 const extraGroups = Object.fromEntries(Object.keys(EXTRA).map((id) => { const g = new THREE.Group(); world.add(g); return [id, g]; }));
 const nookLamps = new THREE.Group();
 world.add(nookLamps);
-const light = { time: 'day', on: { tv: false, sign: true, ceiling: true, floor: true, bedside: true, dresser: true, desk: true, nook: true } };
+const light = { time: 'day', on: { tv: false, sign: false, ceiling: true, floor: true, bedside: true, dresser: true, desk: true, nook: true } };
 const LAMPS = { tv: ['TV', 2.6], sign: ['Neon sign', 2.2], ceiling: ['Ceiling', 10], floor: ['Floor lamp', 5], bedside: ['Bedside', 1.6], dresser: ['Dresser', 1.6], desk: ['Desk', 2.5], nook: ['Bed wall', 3] };
 const lampLights = [];
 function updateLights() {
@@ -931,7 +931,7 @@ function applyModel(id, idx, slot) {
 }
 
 // ---- drying rack: up under the ceiling or lowered to hip height, with or without laundry ----------
-const rack = { pos: 'up', laundry: 'on', tv: 'stand', bike: 'off' };
+const rack = { pos: 'up', laundry: 'on', tv: 'wall', bike: 'off' };       // the TV hangs on the wall unless switched to its foot
 const RACK_LOW = 0.95;                         // height of the frame when lowered, metres
 function rackNode() {
   const scene3d = loaded[current];
@@ -1024,7 +1024,7 @@ function exportText() {
   return lines.join('\n');
 }
 
-const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' || items[id]?.status === 'idea' ? -1 : (items[id]?.default ?? 0));
+const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'idea' ? (items[id].default ?? -1) : items[id]?.status === 'optional' ? -1 : (items[id]?.default ?? 0));
 // Pieces that come as a pair may differ: the second one ("slot 1") has its own choice, kept as "<id>:2".
 const MIX = { cubes: ['Left tower', 'Right tower'], tablelamp: ['By the bed', 'On the dresser'] };
 const chosenAt = (id, slot) => slot ? (choices[id + ':2'] ?? items[id]?.default2 ?? chosenIndex(id)) : chosenIndex(id);
