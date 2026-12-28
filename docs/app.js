@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = (id) => document.getElementById(id);
 const fail = (msg) => { $('err').style.display = 'block'; $('err').textContent = msg; };
@@ -406,7 +407,7 @@ function arrangement() {
     P.malm = a.wardrobe === 'door' ? [637, 436, 90] : a.desk === 'door' ? [318, 494, 180] : [268, 25, 0];
   }
   P.plant1 = a.sofa === 'window' ? [396, 480, 0] : a.desk === 'door' ? [190, 490, 0] : [402, 482, 0];
-  P.plant2 = [582, 488, 0];
+  P.plant2 = a.wardrobe === 'nook' ? [562, 478, 0] : [582, 488, 0];      // clear of the wardrobe front
   return P;
 }
 
@@ -621,8 +622,10 @@ function updateLights() {
   for (const b of document.querySelectorAll('#areas button[data-time]')) b.setAttribute('aria-pressed', String(light.time === b.dataset.time));
 }
 
+let mirrorEnv = null;
 function buildProxy(def) {
   const g = new THREE.Group();
+  mirrorEnv ??= new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;   // something for mirror doors to reflect
   if (def.svg) {                              // a rug: its pattern is an own drawing (SVG, 1 unit = 1 cm, x = longer side)
     const [w, d] = def.rug, t = (def.thick || 1) * M;
     const img = new Image();
@@ -651,6 +654,7 @@ function buildProxy(def) {
     mesh.position.set(at[0] * M, at[1] * M, at[2] * M);
     if (p.scale) mesh.scale.set(...p.scale);          // squash a sphere into an ellipsoid, a cylinder into an oval
     if (p.rot) mesh.rotation.set(p.rot[0] * Math.PI / 180, p.rot[1] * Math.PI / 180, p.rot[2] * Math.PI / 180);
+    if ((p.metal ?? 0) >= 0.95 && (p.rough ?? 0.7) <= 0.1) { mesh.material.envMap = mirrorEnv; mesh.material.envMapIntensity = 0.9; }
     mesh.castShadow = mesh.receiveShadow = !see && !p.glow;
     g.add(mesh);
   }
@@ -739,7 +743,7 @@ function applyModel(id, idx) {
     if (id === 'tvboard') {                 // the TV stands on whatever board is shown, and the towers close up to it
       const sibs = node.parent.children.filter((c) => c !== node);
       const tvNode = sibs.find((c) => c.name.startsWith('i_tv') && !c.name.startsWith('i_tvboard'));
-      if (tvNode) { tvNode.userData.y0 ??= tvNode.position.y; tvNode.position.y = proxy && def.dims ? def.dims[2] * M : tvNode.userData.y0; }
+      if (tvNode) { tvNode.userData.y0 ??= tvNode.position.y; tvNode.position.y = proxy && def.dims ? (def.top ?? def.dims[2]) * M : tvNode.userData.y0; }
       if (node.parent.name === 'g_tvB') {
         const shift = proxy && def.dims ? def.dims[0] * M / 2 - 0.70 : 0;       // the generic board is 1.40 m wide
         for (const c of sibs) {
@@ -750,7 +754,7 @@ function applyModel(id, idx) {
     }
     if (id === 'sidetable') {               // the bedside lamp stands on it
       const lampNode = node.parent.children.find((c) => c.name.startsWith('i_tablelamp'));
-      if (lampNode) { lampNode.userData.y0 ??= lampNode.position.y; lampNode.position.y = proxy && def.dims ? def.dims[2] * M : lampNode.userData.y0; }
+      if (lampNode) { lampNode.userData.y0 ??= lampNode.position.y; lampNode.position.y = proxy && def.dims ? (def.top ?? def.dims[2]) * M : lampNode.userData.y0; }
     }
   }
   if (selected && selectedId === id) marker.setFromObject(selected);
