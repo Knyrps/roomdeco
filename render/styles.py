@@ -254,8 +254,18 @@ def malm(mat):
     return e
 
 
-def wardrobe(mat, handle, w=1.50, h=2.36, d=0.58, doors=3):
+def wardrobe(mat, handle, w=1.50, h=2.36, d=0.58, doors=3, sliding=False):
     e = empty("wardrobe")
+    if sliding:                      # PAX with HASVIK sliding doors: two flat overlapping panels, no handles
+        edge = paint("slideedge", "#c9cbcc", 0.4, metal=0.7)
+        lbox("body", (0, 0.04, h / 2), (w, d - 0.08, h), mat, e, 0.002)
+        lbox("rail", (0, -d / 2 + 0.0375, h - 0.015), (w, 0.075, 0.03), edge, e, 0.002)
+        lbox("rail", (0, -d / 2 + 0.0375, 0.01), (w, 0.075, 0.02), edge, e, 0.002)
+        for x, y in ((-w / 4 + 0.008, -d / 2 + 0.054), (w / 4 - 0.008, -d / 2 + 0.021)):
+            lbox("door", (x, y, h / 2 - 0.005), (w / 2 + 0.015, 0.022, h - 0.054), mat, e, 0.002)
+            for sx in (-1, 1):
+                lbox("edge", (x + sx * (w / 4 + 0.0015), y, h / 2 - 0.005), (0.012, 0.026, h - 0.054), edge, e, 0)
+        return e
     lbox("body", (0, 0.01, h / 2), (w, d - 0.02, h), mat, e, 0.002)
     dw = w / doors
     for k in range(doors):
@@ -527,7 +537,7 @@ LAYOUTS = {
     "d": dict(sofa=(349, 232, 90), wing=(481, 448, 150), rug=(198, 232), table=(208, 232, 0),
               desk=(276, 478, 180), chair=(272, 408, -8), desk_lamp=(355, 500, 20),
               malm=(268, 25, 0), malm_decor=False, media_at=(24, 242), tv_on_malm=False,
-              wardrobe=(632, 440, 90, 1.50, 3), plant1=(402, 482), plant2=(582, 488), art_x=(250, 306)),
+              wardrobe=(628, 440, 90, 1.50, 2), sliding=True, plant1=(402, 482), plant2=(582, 488), art_x=(250, 306)),
 }
 
 
@@ -581,7 +591,8 @@ def build(style, media="board", layout="c"):
 
     # new: closed wardrobe instead of the clothes rail
     wx, wy, wrot, ww, wdoors = L["wardrobe"]
-    place(wardrobe(paint("wardrobe", s["wardrobe"], 0.4), metal, w=ww, doors=wdoors), wx, wy, wrot)
+    slide = L.get("sliding", False)                 # PAX / HASVIK: 66 cm deep, 236.4 cm high
+    place(wardrobe(paint("wardrobe", s["wardrobe"], 0.4), metal, w=ww, doors=wdoors, sliding=slide, **(dict(d=0.66, h=2.364) if slide else {})), wx, wy, wrot)
 
     # lounge
     rug_asset, rug_col, rug_mix = s["rug"]
