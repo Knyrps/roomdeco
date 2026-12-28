@@ -622,6 +622,58 @@ function updateLights() {
   for (const b of document.querySelectorAll('#areas button[data-time]')) b.setAttribute('aria-pressed', String(light.time === b.dataset.time));
 }
 
+// Records for a shelf unit, standing in its compartments ("bays", cm): one instanced mesh of thin sleeves.
+function recordsFor(def, seed) {
+  const palette = ['#e9e4d8', '#2f5f5a', '#d98a3d', '#1c1c1e', '#b5533c', '#f4f2ee', '#3d4a66', '#c9b07a'];
+  let n = seed * 7 + 3; const rnd = () => { n = (n * 16807) % 2147483647; return n / 2147483647; };
+  const spots = [];
+  const depth = Math.min(31.5, def.dims[1] - 1.5);
+  for (const b of def.bays) {
+    const tall = Math.min(31.5, b.h - 0.6);
+    if (b.bin) { for (let z = -depth / 2 + 1; z < depth / 2 - 1; z += 0.9 + rnd() * 0.5) spots.push([(b.x[0] + b.x[1]) / 2, b.y + tall / 2, z - 1, 31.5, tall, 0.5, 0]); continue; }   // browsing bin: sleeves face the front
+    const full = rnd() > 0.25 ? 1 : 0.55 + rnd() * 0.3;
+    for (let x = b.x[0] + 0.6; x < b.x[0] + (b.x[1] - b.x[0]) * full - 0.6; x += 0.75 + rnd() * 0.45) spots.push([x, b.y + tall / 2, def.dims[1] / 2 - depth / 2 - 1.2, 0.5, tall, depth, (rnd() - 0.5) * 0.05]);
+  }
+  const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ roughness: 0.85 }), spots.length);
+  const o = new THREE.Object3D(), col = new THREE.Color();
+  spots.forEach(([x, y, z, sx, sy, sz, lean], i) => {
+    o.position.set(x * M, y * M, z * M); o.scale.set(sx * M, sy * M, sz * M); o.rotation.set(0, 0, lean); o.updateMatrix();
+    mesh.setMatrixAt(i, o.matrix); mesh.setColorAt(i, col.set(palette[Math.floor(rnd() * palette.length)]));
+  });
+  mesh.castShadow = true; mesh.name = 'records';
+  return mesh;
+}
+
+// Everything on the TV wall follows the chosen board and towers: towers close up to the board, the TV stands on
+// the board, the hi-fi stands on the towers; on a unit whose top is partly open, the speakers move onto the board.
+function layoutTvWall() {
+  const scene3d = loaded[current];
+  const bDef = models[`tvboard/${chosenIndex('tvboard')}`], cDef = models[`cubes/${chosenIndex('cubes')}`];
+  for (const g of scene3d?.children || []) {
+    if (!/^g_tv[A-D]$/.test(g.name)) continue;
+    const board = g.children.find((c) => c.name.startsWith('i_tvboard'));
+    const bOn = board?.userData.proxy && bDef?.dims, cOn = cDef?.dims && g.children.some((c) => c.name.startsWith('i_cubes') && c.userData.proxy);
+    const boardTop = bOn ? (bDef.top ?? bDef.dims[2]) * M : null, half = bOn ? bDef.dims[0] * M / 2 : 0.70;
+    const shift = g.name === 'g_tvB' ? half - 0.70 : 0, lift = cOn ? cDef.dims[2] * M - 0.765 : 0;
+    const closed = cOn && cDef.closedTop ? (cDef.closedTop[0] + cDef.closedTop[1]) / 2 * M : null, towerW = cOn ? cDef.dims[0] * M : 0.765;
+    for (const c of g.children) {
+      if (c === board) continue;
+      c.userData.x0 ??= c.position.x; c.userData.y0 ??= c.position.y;
+      const x0 = c.userData.x0, side = Math.sign(x0);
+      c.position.x = x0; c.position.y = c.userData.y0;
+      if (c.name.startsWith('i_tv')) { if (boardTop != null) c.position.y = boardTop; continue; }
+      if (Math.abs(x0) <= 0.7) continue;
+      const grow = g.name === 'g_tvB' ? (towerW - 0.765) / 2 : 0;       // wider towers still start at the board's end
+      c.position.x = x0 + side * (shift + grow);
+      if (c.name.startsWith('i_cubes') || c.userData.y0 < 0.5) continue;
+      c.position.y = c.userData.y0 + lift;
+      if (closed == null) continue;
+      if (c.name.startsWith('i_speaker')) { c.position.x = side * (half - 0.13); c.position.y = boardTop ?? 0.45; }   // no closed top left for them
+      else c.position.x += side * (closed - 0.105);                    // turntable and amp centred on the closed part
+    }
+  }
+}
+
 let mirrorEnv = null;
 function buildProxy(def) {
   const g = new THREE.Group();
@@ -722,14 +774,6 @@ function applyModel(id, idx) {
     // ... but only where they fit: records laid out for the 77 cm cube would poke through other units' boards
     const likeKallax = def?.dims && Math.abs(def.dims[0] - 76.5) < 1.5 && Math.abs(def.dims[2] - 76.5) < 1.5 && def.dims[1] > 38;
     const keep = id === 'cubes' && proxy && likeKallax ? (c) => !/^(top|bottom|side|v|h)(_?\d+)?$/.test(c.name) : () => false;
-    if (id === 'cubes' && node.parent) {           // the hi-fi stands on top of whatever tower is shown
-      const lift = proxy && def.dims ? def.dims[2] * M - 0.765 : 0;
-      for (const c of node.parent.children) {
-        if (c === node || c.name.startsWith('i_cubes') || c.name.startsWith('i_tv')) continue;
-        c.userData.y0 ??= c.position.y;
-        if (Math.abs(c.userData.x0 ?? c.position.x) > 0.7 && c.userData.y0 > 0.5) c.position.y = c.userData.y0 + lift;
-      }
-    }
     // pieces that carry something (TV, turntable, bedside lamp) never vanish: left out means the plain stand-in stays
     const carries = id === 'tvboard' || id === 'sidetable' || id === 'cubes';
     for (const c of node.children) if (!c.userData.extra) c.visible = (!proxy && (idx >= 0 || carries)) || keep(c);
@@ -740,18 +784,7 @@ function applyModel(id, idx) {
       if (id === 'rug') proxy.rotation.y = Math.PI / 2;      // long side parallel to the sofa
       node.add(proxy); node.userData.proxy = proxy;
     }
-    if (id === 'tvboard') {                 // the TV stands on whatever board is shown, and the towers close up to it
-      const sibs = node.parent.children.filter((c) => c !== node);
-      const tvNode = sibs.find((c) => c.name.startsWith('i_tv') && !c.name.startsWith('i_tvboard'));
-      if (tvNode) { tvNode.userData.y0 ??= tvNode.position.y; tvNode.position.y = proxy && def.dims ? (def.top ?? def.dims[2]) * M : tvNode.userData.y0; }
-      if (node.parent.name === 'g_tvB') {
-        const shift = proxy && def.dims ? def.dims[0] * M / 2 - 0.70 : 0;       // the generic board is 1.40 m wide
-        for (const c of sibs) {
-          c.userData.x0 ??= c.position.x;
-          if (Math.abs(c.userData.x0) > 0.7) c.position.x = c.userData.x0 + Math.sign(c.userData.x0) * shift;
-        }
-      }
-    }
+    if (id === 'cubes' && proxy && def.bays) { const mirrored = node.position.x < 0 && def.closedTop; if (mirrored) proxy.scale.x = -1; proxy.add(recordsFor(def, node.name.length)); }
     if (id === 'sidetable') {               // the bedside lamp stands on it
       const lampNode = node.parent.children.find((c) => c.name.startsWith('i_tablelamp'));
       if (lampNode) { lampNode.userData.y0 ??= lampNode.position.y; lampNode.position.y = proxy && def.dims ? (def.top ?? def.dims[2]) * M : lampNode.userData.y0; }
@@ -832,6 +865,7 @@ function exportText() {
   }
   lines.push('', `Total: ${money(total)}`);
   return lines.join('\n');
+  if (id === 'cubes' || id === 'tvboard') layoutTvWall();
 }
 
 const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : (items[id]?.default ?? 0));
