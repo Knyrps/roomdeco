@@ -721,6 +721,24 @@ function buildProxy(def) {
       g.add(sub);
       continue;
     }
+    if (p.shape === 'text') {                 // a line of lettering lying on the face: from/to are the ends of its baseline [x, z];
+      // the letters stay upright and step up along the line (a vertical shear), they are not rotated
+      const [x1, z1] = p.from, [x2, z2] = p.to, wcm = x2 - x1, rise = z1 - z2, hcm = p.h || 1.6, pad = hcm * 0.5, PX = 36;
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(wcm * PX); cv.height = Math.round((Math.abs(rise) + hcm + 2 * pad) * PX);
+      const ctx = cv.getContext('2d');
+      ctx.font = `700 ${hcm * PX * 1.38}px Arial, Helvetica, sans-serif`;
+      const fit = cv.width / ctx.measureText(p.text).width;
+      ctx.setTransform(fit, -rise / wcm * fit, 0, 1, 0, cv.height - pad * PX - (rise < 0 ? -rise * PX : 0));
+      ctx.fillStyle = p.color || '#ffffff'; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(p.text, 0, 0);
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(wcm * M, cv.height / PX * M), new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.8, depthWrite: false }));
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.position.set((x1 + x2) / 2 * M, (p.y || 0) * M, ((z1 + z2) / 2 - hcm / 2) * M);
+      g.add(mesh);
+      continue;
+    }
     if (p.shape === 'prism') {                // an outline [[x, z], ...] in cm, extruded upward by h (smooth: true rounds it)
       const pts = p.outline.map(([x, z]) => new THREE.Vector2(x * M, -z * M));
       const shape = new THREE.Shape(p.smooth ? new THREE.SplineCurve([...pts, pts[0]]).getPoints(pts.length * 8) : pts);
