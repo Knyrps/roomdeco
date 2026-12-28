@@ -754,6 +754,103 @@
   ],
   "default": 3
  },
+ "boardtop": {
+  "title": "On the lowboard",
+  "status": "idea",
+  "text": "What stands on the lowboard once the TV hangs on the wall. Choosing one hangs the TV on the wall, because under a TV on its foot there is no room. These are ideas drawn with stand-ins, not products, so they are not in the shopping list.",
+  "options": [
+   {
+    "name": "Headphones on a stand",
+    "shop": "idea",
+    "price": 0,
+    "url": "",
+    "exact": "fits the 26 cm between the board and the wall-mounted TV",
+    "size": "on the lowboard",
+    "note": "Just the headphones, in the middle under the screen. An idea drawn with stand-ins: no products or prices yet."
+   },
+   {
+    "name": "Listening station",
+    "shop": "idea",
+    "price": 0,
+    "url": "",
+    "exact": "fits the 26 cm between the board and the wall-mounted TV",
+    "size": "on the lowboard",
+    "note": "Headphones, a small headphone amplifier and a stand for the cover of the record that is playing. An idea drawn with stand-ins: no products or prices yet."
+   },
+   {
+    "name": "Record care",
+    "shop": "idea",
+    "price": 0,
+    "url": "",
+    "exact": "fits the 26 cm between the board and the wall-mounted TV",
+    "size": "on the lowboard",
+    "note": "Headphones, record brush, cleaning fluid, a record weight, spare inner sleeves and the now-playing stand. An idea drawn with stand-ins: no products or prices yet."
+   },
+   {
+    "name": "CD row",
+    "shop": "idea",
+    "price": 0,
+    "url": "",
+    "exact": "fits the 26 cm between the board and the wall-mounted TV",
+    "size": "on the lowboard",
+    "note": "Your CDs in one long row under the screen, about 120 cm of them, with the headphones at the end. An idea drawn with stand-ins: no products or prices yet."
+   },
+   {
+    "name": "Crates of singles",
+    "shop": "idea",
+    "price": 0,
+    "url": "",
+    "exact": "fits the 26 cm between the board and the wall-mounted TV",
+    "size": "on the lowboard",
+    "note": "Two small crates of 7-inch singles, the now-playing stand and the headphones. An idea drawn with stand-ins: no products or prices yet."
+   },
+   {
+    "name": "Practice shelf",
+    "shop": "idea",
+    "price": 0,
+    "url": "",
+    "exact": "fits the 26 cm between the board and the wall-mounted TV",
+    "size": "on the lowboard",
+    "note": "Metronome, sheet music, capo and tuner within reach of the practice corner, plus the headphones. An idea drawn with stand-ins: no products or prices yet."
+   },
+   {
+    "name": "Blue light tube",
+    "shop": "idea",
+    "price": 0,
+    "url": "",
+    "exact": "fits the 26 cm between the board and the wall-mounted TV",
+    "size": "on the lowboard",
+    "note": "A blue tube lamp lying along the back of the board, echoing the Cass sign, with the headphones in front. An idea drawn with stand-ins: no products or prices yet."
+   },
+   {
+    "name": "Now-playing light box",
+    "shop": "idea",
+    "price": 0,
+    "url": "",
+    "exact": "fits the 26 cm between the board and the wall-mounted TV",
+    "size": "on the lowboard",
+    "note": "A cinema-style light box with changeable letters, a crate of singles and the headphones. An idea drawn with stand-ins: no products or prices yet."
+   },
+   {
+    "name": "Tape deck and cassettes",
+    "shop": "idea",
+    "price": 0,
+    "url": "",
+    "exact": "fits the 26 cm between the board and the wall-mounted TV",
+    "size": "on the lowboard",
+    "note": "A cassette deck with a row of tapes beside it, and the headphones. An idea drawn with stand-ins: no products or prices yet."
+   },
+   {
+    "name": "Soju, Cass and an amber tube",
+    "shop": "idea",
+    "price": 0,
+    "url": "",
+    "exact": "fits the 26 cm between the board and the wall-mounted TV",
+    "size": "on the lowboard",
+    "note": "A line-up of soju bottles and Cass cans in front of an amber tube lamp, as a nod to the sign, plus the headphones. An idea drawn with stand-ins: no products or prices yet."
+   }
+  ]
+ },
  "table": {
   "title": "Coffee table",
   "status": "new",

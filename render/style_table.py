@@ -21,7 +21,7 @@ def line(title, o, qty, is_ordered, more):
     rows.append(f'        <tr{" class=\"done\"" if is_ordered else ""}><td><b>{e(title)}</b></td><td>{link}<small>{e(small)}</small></td><td class="num">{money(price)}</td><td class="num">{state}</td></tr>')
 
 for id, it in items.items():
-    if not isinstance(it, dict) or not it.get('options') or it.get('status') == 'keep': continue
+    if not isinstance(it, dict) or not it.get('options') or it.get('status') in ('keep', 'idea'): continue
     idx = ch.get(id, -1 if it.get('status') == 'optional' else it.get('default', 0))
     idx2 = ch.get(id + ':2', idx)
     done = it.get('ordered', [])

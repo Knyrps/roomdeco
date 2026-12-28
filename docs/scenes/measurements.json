@@ -2103,5 +2103,45 @@
 "tallmirror/1": {
 "product_name": "IKEA HOVET mirror, black, 78 × 196 cm",
 "dimension_text": "78x196 cm, depth 6 cm; article 500.382.13 (aluminium)"
+},
+"boardtop/0": {
+"product_name": "Headphones on a stand",
+"dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
+},
+"boardtop/1": {
+"product_name": "Listening station",
+"dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
+},
+"boardtop/2": {
+"product_name": "Record care",
+"dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
+},
+"boardtop/3": {
+"product_name": "CD row",
+"dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
+},
+"boardtop/4": {
+"product_name": "Crates of singles",
+"dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
+},
+"boardtop/5": {
+"product_name": "Practice shelf",
+"dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
+},
+"boardtop/6": {
+"product_name": "Blue light tube",
+"dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
+},
+"boardtop/7": {
+"product_name": "Now-playing light box",
+"dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
+},
+"boardtop/8": {
+"product_name": "Tape deck and cassettes",
+"dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
+},
+"boardtop/9": {
+"product_name": "Soju, Cass and an amber tube",
+"dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
 }
 }

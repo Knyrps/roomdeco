@@ -583,6 +583,7 @@ const NOOK_X = [4.94, 6.30], NOOK_Y = 1.25,          // clear of the two picture
 const EXTRA = {
   guitarcase: () => [0.30, 4.50, Math.PI / 2],
   neonsign: () => [0.005, 3.5, Math.PI / 2],                                     // on the TV wall, above the window-side record tower                                   // along the TV wall, in the practice corner
+  boardtop: () => [0.25, 2.42, Math.PI / 2],                                       // on the lowboard's top, under the wall-mounted TV
   dresserwall: () => [2.67, 0.004, 0],                                             // on the door wall, centred over the dresser
   tallmirror: () => [3.936, 0.89, -Math.PI / 2],                                   // on the short wall round the corner from the dresser
   deskstorage: () => (area.desk === 'window' ? [3.2, 4.88, Math.PI] : [3.42, 0.3, 0]),      // inside the desk's leg   // under one end of the desk
@@ -834,6 +835,11 @@ function applyModel(id, idx, slot) {
       const [x, z, ry] = EXTRA[id]();
       const pr = buildProxy(def);
       g.position.set(x, 0, z); g.rotation.y = ry; g.add(pr);
+      if (id === 'boardtop') {             // it stands on whichever board is chosen, and needs the TV on the wall
+        const b = models[`tvboard/${shown.tvboard ?? chosenIndex('tvboard')}`];
+        g.position.y = ((b?.top ?? b?.dims?.[2] ?? 52)) * M;
+        if (rack.tv !== 'wall') { rack.tv = 'wall'; updateRack(); layoutTvWall(); }
+      }
     }
     if (id === 'neonsign') updateLights();
     return;
@@ -919,6 +925,7 @@ function applyModel(id, idx, slot) {
     });
   }
   if (id === 'cubes' || id === 'tvboard') layoutTvWall();
+  if (id === 'tvboard' && shown.boardtop >= 0) applyModel('boardtop', shown.boardtop);       // what stands on the board follows its height
   if (selected && selectedId === id) marker.setFromObject(selected);
 }
 
@@ -1016,7 +1023,7 @@ function exportText() {
   return lines.join('\n');
 }
 
-const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : (items[id]?.default ?? 0));
+const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' || items[id]?.status === 'idea' ? -1 : (items[id]?.default ?? 0));
 // Pieces that come as a pair may differ: the second one ("slot 1") has its own choice, kept as "<id>:2".
 const MIX = { cubes: ['Left tower', 'Right tower'], tablelamp: ['By the bed', 'On the dresser'] };
 const chosenAt = (id, slot) => slot ? (choices[id + ':2'] ?? items[id]?.default2 ?? chosenIndex(id)) : chosenIndex(id);
@@ -1121,7 +1128,7 @@ function select(id, node) {
 }
 
 const money = (n) => n.toLocaleString('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: n % 1 ? 2 : 0 });
-const STATUS = { keep: 'You already own this', new: 'To buy', optional: 'Nice to have' };
+const STATUS = { keep: 'You already own this', new: 'To buy', optional: 'Nice to have', idea: 'An idea, not a product yet' };
 
 function optionRows(id, it) {
   const wrap = document.createElement('div');
@@ -1210,7 +1217,7 @@ const isOrdered = (r) => !!r.option && (ticks[tickKey(r)] ?? (items[r.id]?.order
 function shopping() {
   const rows = [];
   for (const [id, it] of Object.entries(items)) {
-    if (!it?.options?.length || it.status === 'keep') continue;      // things you own are not shopping
+    if (!it?.options?.length || it.status === 'keep' || it.status === 'idea') continue;      // things you own, and ideas without products, are not shopping
     const idx = chosenIndex(id);
     if (isMixed(id)) { [0, 1].forEach((k) => { const o = it.options[chosenAt(id, k)]; rows.push({ id, idx: chosenAt(id, k), slot: k, it: { ...it, title: `${it.title} – ${MIX[id][k].toLowerCase()}` }, option: o ? { ...o, qty: 1 } : null }); }); continue; }
     rows.push({ id, idx, slot: 0, it, option: idx >= 0 ? it.options[idx] : null });
@@ -1358,7 +1365,7 @@ for (const [key, label, options] of [['tv', 'TV', { stand: 'On the board', wall:
     const b = document.createElement('button');
     b.textContent = text; b.dataset.rack = key; b.dataset.value = value;
     b.setAttribute('aria-pressed', String(rack[key] === value));
-    b.onclick = () => { rack[key] = value; updateRack(); if (key === 'tv') { layoutTvWall(); updateLights(); } };
+    b.onclick = () => { rack[key] = value; updateRack(); if (key === 'tv') { layoutTvWall(); updateLights(); extraGroups.boardtop.visible = value === 'wall'; } };
     group.append(b);
   }
   pair.append(l, group);
