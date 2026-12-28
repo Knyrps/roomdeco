@@ -446,7 +446,7 @@ function applyArrangement() {
     const [x, z] = toWorld(place, s.lx, s.ly), [fx, fz] = toWorld(place, s.lx, s.ly - 1);
     return { name: s.name, x, z, eye: s.eye, yaw: Math.atan2(-(fx - x), -(fz - z)) };
   }).filter(Boolean);
-  scene3d.traverse((o) => { if (o.name.startsWith('i_floorlamp') && !o.userData.moved) { o.position.z -= 0.13; o.position.x += 0.38; o.userData.moved = true; }      // and beside the guitar bench });   // clear of the curtain
+  scene3d.traverse((o) => { if (o.name.startsWith('i_floorlamp') && !o.userData.moved) { o.position.z -= 0.13; o.position.x += 0.38; o.userData.moved = true; } });   // clear of the curtain
   // the fabric boxes in the big KALLAX are the owner's own: grey-blue
   const big = scene3d.children.find((c) => c.name === 'g_kallax');
   big?.traverse((o) => { if (o.isMesh && /^box/.test(o.name) && !o.userData.blue) { o.material = o.material.clone(); o.material.color.set('#7d8da0'); o.userData.blue = true; } });
@@ -470,7 +470,6 @@ function setArea(key, value) {
 async function setFurnishing(name) {
   for (const b of $('styles').children) b.setAttribute('aria-pressed', String(b.dataset.style === name));
   current = name;
-  for (const g of [...Object.values(extraGroups), nookLamps]) g.visible = name !== 'empty';
   standUp();
   for (const [k, g] of Object.entries(loaded)) g.visible = k === name;
   $('areas').hidden = name === 'empty';
@@ -823,6 +822,7 @@ function exportText() {
 
 const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : (items[id]?.default ?? 0));
 function applyAllModels() {
+  for (const g of [...Object.values(extraGroups), nookLamps]) g.visible = current !== 'empty';
   for (const id of Object.keys(items)) if (items[id]?.options?.length) applyModel(id, chosenIndex(id));
 }
 
