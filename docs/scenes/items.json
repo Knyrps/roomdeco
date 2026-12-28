@@ -588,6 +588,90 @@
      "d": 42,
      "h": 48
     }
+   },
+   {
+    "name": "Laura TV unit with fluted sliding doors, dark walnut tone, 160 cm",
+    "shop": "Beliani",
+    "price": 159.99,
+    "url": "https://www.beliani.de/tv-mobel-laura-dunkelbraun-845284.html",
+    "size": "160 wide × 40 deep × 59 high (cm)",
+    "exact": "160 wide × 40 deep × 59 high (cm)",
+    "note": "MDF with wood-look melamine, pine legs, gold handles; 2 fluted sliding doors, no drawers, wavy rounded front. Closest look; no black. Inside sizes are not on the shop page (estimate from photo: two halves with a shelf, each about 55-70 wide; wavy front reduces depth in places). Out of stock: \"Lieferbar ab 29.06.2027\".",
+    "dims": {
+     "w": 160,
+     "d": 40,
+     "h": 59
+    }
+   },
+   {
+    "name": "Baty TV unit with fluted doors, mango wood, brass legs, 150 cm",
+    "shop": "Sklum",
+    "price": 339.95,
+    "url": "https://www.sklum.com/de/kaufen-tv-mobel/114818-tv-schrank-aus-mangoholz-baty.html",
+    "size": "150 wide × 40 deep × 51 high (cm)",
+    "exact": "150 wide × 40 deep × 51 high (cm)",
+    "note": "Solid mango, gold-finish iron legs and handles; 2 mitred-fluted hinged doors, open middle, no drawers. No black. Inside sizes are not on the shop page (estimate from photo: sides about 45 wide, middle about 47 wide with a shelf (two low openings)). Shipping 59.99 €.",
+    "dims": {
+     "w": 150,
+     "d": 40,
+     "h": 51
+    }
+   },
+   {
+    "name": "HILLESTED TV bench with sliding cane doors, warm oak, 160 cm",
+    "shop": "JYSK",
+    "price": 175,
+    "url": "https://jysk.de/wohnzimmer/tv-mobel/tv-bank-hillested-2-tueren-warm-eichefarben-polyrattan",
+    "size": "160 wide × 40 deep × 50 high (cm)",
+    "exact": "160 wide × 40 deep × 50 high (cm)",
+    "note": "Foil on board with solid hevea parts, polyrattan (plastic cane); 2 sliding doors, open middle, no drawers. No black. Inside sizes are not on the shop page (estimate from photo: middle opening about 49 wide with a shelf, door sections about 50 wide).",
+    "dims": {
+     "w": 160,
+     "d": 40,
+     "h": 50
+    }
+   },
+   {
+    "name": "LYNGVIG TV bench with tambour sliding doors, natural oak, 160 cm",
+    "shop": "JYSK",
+    "price": 185,
+    "url": "https://jysk.de/wohnzimmer/tv-mobel/tv-bank-lyngvig-160cm-2-rolladen-tueren-eiche",
+    "size": "160 wide × 40 deep × 50 high (cm)",
+    "exact": "160 wide × 40 deep × 50 high (cm)",
+    "note": "Oak veneer, solid oak/birch parts, foil; 2 slatted roll sliding doors, no drawers. 160 cm sibling of the listed 120 cm LYNGVIG. No black. Inside sizes are not on the shop page (estimate: behind the doors two wide sections of roughly 70; rounded ends).",
+    "dims": {
+     "w": 160,
+     "d": 40,
+     "h": 50
+    }
+   },
+   {
+    "name": "Costello TV unit with rattan doors and 2 drawers, light wood, 150 cm",
+    "shop": "Beliani",
+    "price": 169.99,
+    "url": "https://www.beliani.de/tv-mobel-costello-hellbraun-673140.html",
+    "size": "150 wide × 40 deep × 50 high (cm)",
+    "exact": "150 wide × 40 deep × 50 high (cm)",
+    "note": "Board with melamine, rubberwood, rattan; 2 hinged push-to-open doors, 2 drawers. Light wood, no black. Inside sizes are not on the shop page (estimate from photo: one double-door compartment about 95 wide with a shelf; two drawers about 45 wide).",
+    "dims": {
+     "w": 150,
+     "d": 40,
+     "h": 50
+    }
+   },
+   {
+    "name": "Rafia TV lowboard with cane-look doors, rough oak, 150 cm",
+    "shop": "Höffner",
+    "price": 119,
+    "url": "https://www.hoeffner.de/artikel/13347199",
+    "size": "150 wide × 40 deep × 52 high (cm)",
+    "exact": "150 wide × 40 deep × 52 high (cm)",
+    "note": "Foiled board, imitation rattan, solid oak legs; 2 hinged doors, open middle, no drawers. No black. Inside sizes are not on the shop page (estimate from photo: three sections each about 47 wide). Shipping 19.00 €.",
+    "dims": {
+     "w": 150,
+     "d": 40,
+     "h": 52
+    }
    }
   ],
   "default": 3
