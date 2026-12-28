@@ -6,7 +6,7 @@ product stand-ins in place, to render/beauty/scene.glb. This script puts that in
 
     python3 render/beauty.py <view> <out.jpg> [samples] [width]
 
-Views: lounge, sofa, hifi, practice, desk, nook, media.
+Views: lounge, sofa, hifi, practice, desk, nook, media, and top (the floor plan, 4:5).
 
 Evening: set LIGHTS to what is switched on, e.g. LIGHTS=tv,sign,floor (any of pendant, floor, desk, bedside,
 dresser, tv, sign, pc). The daylight goes, only those lamps light the room.
@@ -123,6 +123,26 @@ if __name__ == "__main__":
         if "sign" in ON:
             for dy in (-0.22, 0.22):
                 rb.lamp_light(16, 350 + dy * 100, 180, 0.9, color=(0.08, 0.2, 1.0), radius=0.12)
+    if view == "top":                 # the floor plan: straight down, no perspective, ceiling and everything hanging from it taken off
+        from mathutils import Vector as V
+        for o in list(bpy.data.objects):
+            if o.name.split(".")[0] in ("ceiling", "lid"):
+                bpy.data.objects.remove(o, do_unlink=True)
+            elif o.type == "MESH" and min((o.matrix_world @ V(v)).z for v in o.bound_box) > 1.9:
+                c = o.matrix_world @ (sum((V(v) for v in o.bound_box), V()) / 8)
+                if 0.4 < c.x < 3.9 and -4.9 < c.y < -0.3:            # ceiling lamp and drying rack over the open floor; tall furniture keeps its top
+                    bpy.data.objects.remove(o, do_unlink=True)
+        for o in list(bpy.data.objects):
+            if o.type == "LIGHT":
+                bpy.data.objects.remove(o, do_unlink=True)
+        w = bpy.data.worlds.new("even"); bpy.context.scene.world = w; w.use_nodes = True       # even light from above: no sun, soft shadows
+        bg = next(x for x in w.node_tree.nodes if x.type == 'BACKGROUND')
+        bg.inputs["Color"].default_value = (1, 0.98, 0.95, 1); bg.inputs["Strength"].default_value = 1.0
+        cd = bpy.data.cameras.new("top"); cd.type = 'ORTHO'; cd.ortho_scale = 7.5          # metres across the picture
+        cam = bpy.data.objects.new("top", cd); bpy.context.scene.collection.objects.link(cam)
+        cam.location = rb.W(330, 259, 900); bpy.context.scene.camera = cam
+        rb.render(out, (width, width * 4 // 5), samples, exposure=float(os.environ.get("EXPOSURE", "0.2")))
+        sys.exit(0)
     (cx, cy, cz), (tx, ty, tz), lens = VIEWS[view]
     rb.camera(cx, cy, cz, tx, ty, tz, lens)
     rb.render(out, (width, width * 9 // 16), samples, exposure=float(os.environ.get("EXPOSURE", "2.2" if NIGHT else "2.7")))
