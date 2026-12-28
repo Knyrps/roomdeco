@@ -477,6 +477,7 @@ async function setFurnishing(name) {
   $('arrange').hidden = name === 'empty';
   $('listbtn').hidden = name === 'empty';
   select(null);
+  try { syncExtras(); } catch { /* at startup, before those pieces exist */ }
   if (name === 'empty') { blockers = []; seats = []; applyScheme('today'); return; }
   applyScheme('white');
   try {
@@ -895,8 +896,18 @@ function exportText() {
 }
 
 const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : (items[id]?.default ?? 0));
+// Things that live outside the furniture file belong to the plan only: in the empty room they are hidden,
+// the plain ceiling globe is back and it is daytime.
+function syncExtras() {
+  const plan = current !== 'empty';
+  for (const g of [...Object.values(extraGroups), nookLamps, pendantProxy]) g.visible = plan;
+  for (const g of Object.values(loaded)) g.traverse((o) => { if (o.userData.cord) o.userData.cord.visible = plan && shown.rack !== -1; });
+  emptyLamp.forEach((o) => { o.visible = !plan || !(pendantProxy.children.length); });
+  if (!plan) { for (const l of lampLights) scene.remove(l); lampLights.length = 0; hemi.intensity = 1.25; sun.intensity = 3.2; scene.background.set('#dfe7ee'); lamp.intensity = 5; lamp.castShadow = false; }
+  else updateLights();
+}
 function applyAllModels() {
-  for (const g of [...Object.values(extraGroups), nookLamps]) g.visible = current !== 'empty';
+  syncExtras();
   for (const id of Object.keys(items)) if (items[id]?.options?.length) applyModel(id, chosenIndex(id));
 }
 
