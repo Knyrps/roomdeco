@@ -670,7 +670,9 @@ function layoutTvWall() {
     const bOn = board?.userData.proxy && bDef?.dims, cOn = cDef?.dims && g.children.some((c) => c.name.startsWith('i_cubes') && c.userData.proxy);
     const boardTop = bOn ? (bDef.top ?? bDef.dims[2]) * M : null, half = bOn ? bDef.dims[0] * M / 2 : 0.70;
     const shift = g.name === 'g_tvB' ? Math.max(half, 0.63) - 0.70 : 0,        // never closer than the 123 cm TV is wide
-       lift = cOn ? cDef.dims[2] * M - 0.765 : 0;
+       fits = !cOn || (Math.abs(cDef.dims[0] - 76.5) < 1.5 && cDef.dims[1] > 38),       // IKEA's underframe carries a 77 cm KALLAX only
+       fDef = models['cubeframe/0'], legs = fits && fDef && (shown.cubeframe ?? chosenIndex('cubeframe')) >= 0 ? fDef.dims[2] * M : 0,
+       lift = (cOn ? cDef.dims[2] * M - 0.765 : 0) + legs;
     const closed = cOn && cDef.closedTop ? (cDef.closedTop[0] + cDef.closedTop[1]) / 2 * M : null, towerW = cOn ? cDef.dims[0] * M : 0.765;
     for (const c of g.children) {
       if (c === board) continue;
@@ -682,7 +684,13 @@ function layoutTvWall() {
       if (Math.abs(x0) <= 0.7) continue;
       const grow = g.name === 'g_tvB' ? (towerW - 0.765) / 2 : 0;       // wider towers still start at the board's end
       c.position.x = x0 + side * (shift + grow);
-      if (c.name.startsWith('i_cubes') || c.userData.y0 < 0.5) continue;
+      if (c.name.startsWith('i_cubes')) {                 // on its underframe, or on the floor
+        c.position.y = c.userData.y0 + legs;
+        if (legs && !c.userData.frame) { const f = buildProxy(fDef); f.userData.extra = true; f.name = 'underframe'; f.position.y = -fDef.dims[2] * M; c.add(f); c.userData.frame = f; }
+        if (c.userData.frame) c.userData.frame.visible = legs > 0;
+        continue;
+      }
+      if (c.userData.y0 < 0.5) continue;
       c.position.y = c.userData.y0 + lift;
       if (closed == null) continue;
       c.visible = !c.name.startsWith('i_speaker');      // no closed top left for the speakers: they need their own stands, not shown
@@ -833,7 +841,7 @@ function applyModel(id, idx) {
     for (const c of node.children) if (!c.userData.extra) c.visible = (!proxy && (idx >= 0 || carries)) || keep(c);
     if (id === 'cubes' && proxy && def.hideBelow) {       // closed doors: nothing shows through them
       const b = new THREE.Box3();
-      for (const c of node.children) if (c.visible && !c.userData.extra && c !== proxy) { b.setFromObject(c); if ((b.min.y + b.max.y) / 2 < def.hideBelow * M) c.visible = false; }
+      for (const c of node.children) if (c.visible && !c.userData.extra && c !== proxy) { b.setFromObject(c); if ((b.min.y + b.max.y) / 2 - (node.position.y - (node.userData.y0 ?? node.position.y)) < def.hideBelow * M) c.visible = false; }
     }
     if (proxy) {
       // pieces that stand against a wall keep their back where the generic piece had it
@@ -848,6 +856,7 @@ function applyModel(id, idx) {
       if (lampNode) { lampNode.userData.y0 ??= lampNode.position.y; lampNode.position.y = proxy && def.dims ? (def.top ?? def.dims[2]) * M : lampNode.userData.y0; }
     }
   }
+  if (id === 'cubeframe') { layoutTvWall(); return; }
   if (id === 'cubes' || id === 'cubeboxes') {       // boxes in the towers only when boxes are chosen
     const on = (shown.cubeboxes ?? chosenIndex('cubeboxes')) >= 0;
     loaded[current]?.traverse((o) => {

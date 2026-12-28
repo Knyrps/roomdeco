@@ -2060,8 +2060,8 @@
 "product_name": "TV-Lowboard mit Schiebetüren Eos I (Merax)",
 "dimension_text": "40 x 58 x 160 cm (Schwarz - Braun - Stahl), from the owner's screenshot"
 },
-"cubes/6": {
-"product_name": "KALLAX Regal mit 2 Türen + KALLAX Untergestell schwarz",
-"dimension_text": "Regal 76.5 x 39 x 76.5 cm; Untergestell 76x39x18 cm"
+"cubeframe/0": {
+"product_name": "KALLAX Untergestell, schwarz",
+"dimension_text": "76x39x18 cm"
 }
 }
