@@ -294,7 +294,7 @@ function setMode(mode) {
   $('over').setAttribute('aria-pressed', String(mode === 'over'));
   $('stick').classList.toggle('on', mode === 'walk');
   $('hint').textContent = mode === 'walk'
-    ? (matchMedia('(pointer: coarse)').matches ? 'Drag to look · pad to walk · tap furniture for details' : 'Drag to look · W A S D to walk · E to sit · click furniture for details')
+    ? (matchMedia('(pointer: coarse)').matches ? 'Drag to look · pad to walk · tap furniture for details' : 'Drag to look · W A S D to walk · E to sit · hold Shift to sneak · click furniture for details')
     : 'Drag to turn · scroll or pinch to zoom · tap furniture for details';
 }
 
@@ -1031,6 +1031,7 @@ function renderList() {
 $('listbtn').onclick = () => { const open = $('list').hidden; select(null); $('list').hidden = !open; };
 
 $('arrange').onclick = () => { const open = $('areas').classList.toggle('open'); $('arrange').setAttribute('aria-expanded', String(open)); $('arrange').setAttribute('aria-pressed', String(open)); };
+$('sneak').onclick = () => { sneak = !sneak; $('sneak').setAttribute('aria-pressed', String(sneak)); };
 $('sit').onclick = () => { if (seated) standUp(); else { const s = nearestSeat(); if (s) sitDown(s); } };
 addEventListener('keydown', (e) => { if (e.code === 'KeyE' || e.code === 'Space') { e.preventDefault(); $('sit').click(); } });
 
@@ -1042,7 +1043,7 @@ function updateSitButton() {
   if (text && b.textContent !== text) b.textContent = text;
 }
 
-let inspect = null;
+let inspect = null, sneak = false, p0y = EYE;
 // where an item is in the room right now: its box, for tests/view_in_room.js
 function itemBox(id) {
   const box = new THREE.Box3();
@@ -1070,10 +1071,13 @@ function step(dt) {
     let s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + stick.x;
     const l = Math.hypot(f, s);
     if (l > 1) { f /= l; s /= l; }
-    const speed = 1.7 * dt;
+    const low = keys.has('ShiftLeft') || keys.has('ShiftRight') || keys.has('KeyC') || sneak;     // sneak: crouch and walk slowly
+    const speed = (low ? 0.8 : 1.7) * dt;
+    p0y += ((low ? 0.95 : EYE) - p0y) * Math.min(1, dt * 8);
     const dx = (-Math.sin(state.yaw) * f + Math.cos(state.yaw) * s) * speed;
     const dz = (-Math.cos(state.yaw) * f - Math.sin(state.yaw) * s) * speed;
     const p = state.pos;
+    p.y = p0y;
     if (inside(p.x + dx, p.z + dz)) { p.x += dx; p.z += dz; }
     else if (inside(p.x + dx, p.z)) p.x += dx;      // slide along the wall
     else if (inside(p.x, p.z + dz)) p.z += dz;

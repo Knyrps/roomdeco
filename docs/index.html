@@ -78,6 +78,9 @@
   #stick i { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: rgba(29,35,39,.75); }
   @media (pointer: coarse) { #stick.on { display: block; } }
   #sit { position: fixed; left: 50%; bottom: 56px; transform: translateX(-50%); padding: 11px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; box-shadow: var(--shadow); }
+  #sneak { position: fixed; right: 18px; bottom: 60px; padding: 10px 16px; border-radius: 999px; background: rgba(251,250,247,.9); font-size: 13px; font-weight: 600; box-shadow: var(--shadow); display: none; }
+  #sneak[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  @media (pointer: coarse) { #sneak { display: block; } }
   #loading { bottom: 104px; left: 50%; transform: translateX(-50%); padding: 8px 14px; font-size: 12.5px; border-radius: 999px; }
   #err { top: 50%; left: 50%; transform: translate(-50%,-50%); padding: 16px 20px; display: none; max-width: 80vw; }
 
@@ -112,6 +115,7 @@
 <div id="areas" class="panel" hidden></div>
 </div>
 <div id="stick"><i></i></div>
+<button id="sneak" aria-pressed="false" aria-label="Sneak: crouch and walk slowly">Sneak</button>
 <button id="sit" hidden></button>
 <div id="card" class="panel sheet" hidden></div>
 <div id="list" class="panel sheet" hidden></div>
