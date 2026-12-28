@@ -106,17 +106,17 @@ def build_parts(style):
     cluster("music", before)
 
     before = set(bpy.data.objects)
-    styles.place(styles.side_table(wood, metal, 0.19, 0.48), 458, 158)
-    styles.table_lamp(458, 158, 49, s["lamp_shade"], metal, 0.85)
+    styles.place(styles.side_table(wood, metal, 0.19, 0.48), 453, 158)
+    styles.table_lamp(453, 158, 49, s["lamp_shade"], metal, 0.85)
     notch = Frame("C", "D")
-    styles.art(notch, 572 - 394 - 32, 158, 50, 70, wood, s["art"], 3)
-    styles.art(notch, 572 - 394 + 32, 158, 50, 70, wood, s["art"][1:] + s["art"][:1], 4)
+    styles.art(notch, 562 - 394 - 32, 172, 50, 70, wood, s["art"], 3)
+    styles.art(notch, 562 - 394 + 32, 172, 50, 70, wood, s["art"][1:] + s["art"][:1], 4)
     cluster("nookside", before)
 
     before = set(bpy.data.objects)
     long_wall = Frame("E", "F")
-    styles.art(long_wall, 661 - 296, 152, 50, 70, wood, s["art"], 1)
-    styles.art(long_wall, 661 - 352, 158, 40, 50, wood, s["art"][::-1], 2)
+    styles.art(long_wall, 661 - 296, 170, 50, 70, wood, s["art"], 1)
+    styles.art(long_wall, 661 - 352, 170, 50, 70, wood, s["art"][::-1], 2)
     cluster("art_long", before)
     fixed.remove("art_long")                    # this one slides along the wall, but never blocks the floor
 
@@ -178,7 +178,7 @@ for i, style in enumerate(rb.argv() or ["plan"]):
             {"name": "Wing chair", "group": "wing", "lx": 0, "ly": -0.08, "eye": 1.14},
             {"name": "Desk chair", "group": "chair", "lx": 0, "ly": 0, "eye": 1.20},
             {"name": "Music bench", "x": 98, "y": 470, "look": [66 - 98, 420 - 470], "eye": 1.20},
-            {"name": "Edge of the bed", "x": 572, "y": 336, "look": [0, 1], "eye": 1.12},
+            {"name": "Edge of the bed", "x": 562, "y": 336, "look": [0, 1], "eye": 1.12},
         ]
         json.dump({"groups": groups, "seats": seats}, open(os.path.join(out, "layout.json"), "w"), indent=1)
     for img in bpy.data.images:                      # small textures: this is a walkthrough, not a render

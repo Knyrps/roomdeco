@@ -388,7 +388,7 @@ function arrangement() {
   const classic = a.desk === 'door' && a.sofa === 'shelf';
   const dresserCarriesTv = a.desk === 'door' && a.sofa === 'window';    // no free wall left for the dresser
   P.kallax = [413.5, 224, 90];
-  P.bed = [572, 241, 0];
+  P.bed = [562, 241, 0];          // 11 cm off the right wall, so the curtains hang beside it
   P.music = P.nookside = P.curtains = P.rack = [0, 0, 0];
   P.art_long = [classic ? 0 : -46, 0, 0];
   if (a.sofa === 'shelf') {
@@ -576,7 +576,7 @@ function nodesOf(id) {
 }
 
 // ---- evening: which lamps are on, and how far their light reaches ---------------------------------
-const NOOK_X = [5.04, 6.40], NOOK_Y = 1.25,          // clear of the two pictures above the bed
+const NOOK_X = [4.94, 6.30], NOOK_Y = 1.25,          // clear of the two pictures above the bed
   NOOK_UNUSED = 0, NOOK_Z = corner.C.y;      // on the wall behind the headboard
 // [x, z, turn]: where they stand in the room (metres); the stand-in's front (+z) is turned to face the room
 const EXTRA = {
@@ -838,6 +838,14 @@ function updateRack() {
     // an invisible box so the rack is easy to tap
     const grab = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.14, 0.75), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     grab.position.y = -0.07;
+    // the pull cord: from the frame's end along the ceiling to the TV wall and down to a cleat at hand height
+    const cordMat = new THREE.MeshStandardMaterial({ color: '#edede8' });
+    const cord = new THREE.Group(); cord.name = 'cord';
+    const seg = (len, x, y, z, rz) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, len, 6), cordMat); m.position.set(x, y, z); m.rotation.z = rz; cord.add(m); return m; };
+    cord.userData.along = seg(1, 0, 0, 0, Math.PI / 2); cord.userData.down = seg(1, 0, 0, 0, 0);
+    const cleat = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.09, 0.03), new THREE.MeshStandardMaterial({ color: '#d9a877' }));
+    cord.userData.cleat = cleat; cord.add(cleat);
+    world.add(cord); node.userData.cord = cord;
     g.add(laundry, ropes, grab);
     node.add(g);
     node.userData.extras = { laundry, ropes };
@@ -849,6 +857,14 @@ function updateRack() {
   const rd = models[`rack/${Math.max(0, chosenIndex('rack'))}`]?.dims, RL = (rd?.[0] || 157) * M, RW = (rd?.[1] || 71) * M;
   laundry.scale.set(RL / 1.57, 1, RW / 0.71);
   ropes.children.forEach((m, i) => m.position.set((i < 2 ? -1 : 1) * (RL / 2 - 0.06), 0, (i % 2 ? 1 : -1) * (RW - 0.033) / 2 * 0.66));
+  {                                           // the cord stays on the wall whatever the rack's height
+    const c = node.userData.cord, wp = new THREE.Vector3(); node.getWorldPosition(wp);
+    const zEnd = wp.z + RL / 2 - 0.06, top = H - 0.02, wallX = 0.02;
+    c.userData.along.scale.y = wp.x - wallX; c.userData.along.position.set((wp.x + wallX) / 2, top, zEnd);
+    c.userData.down.scale.y = top - 1.25; c.userData.down.position.set(wallX, (top + 1.25) / 2, zEnd);
+    c.userData.cleat.position.set(0.012, 1.25, zEnd);
+    c.visible = current !== 'empty' && shown.rack !== -1 && node.visible !== false;
+  }
   laundry.visible = rack.laundry === 'on';
   ropes.visible = drop > 0;
   for (const m of ropes.children) { m.scale.y = drop + 0.12; m.position.y = (drop + 0.12) / 2 - 0.12; }
@@ -1061,7 +1077,7 @@ function itemBox(id) {
   else if (id === 'nooklight') add(nookLamps);
   else if (EXTRA[id]) add(extraGroups[id]);
   else if (RECOLOUR[id]) loaded[current]?.traverse((o) => { if (o.isMesh && RECOLOUR[id].test(o.name) && o.visible) add(o); });
-  else for (const n of nodesOf(id)) add(n.userData.proxy || n);
+  else for (const n of nodesOf(id)) { let vis = true; for (let q = n; q && q !== world; q = q.parent) if (!q.visible) vis = false; if (vis) add(n.userData.proxy || n); }
   return box.isEmpty() ? null : [box.min.toArray(), box.max.toArray()];
 }
 function step(dt) {

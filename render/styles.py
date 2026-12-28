@@ -340,7 +340,7 @@ def hifi_wall(mat, box_mat, covers, books, wood, board, board_w=1.40, board_h=0.
                         bx = x - 0.15
                         while bx < x + 0.14:
                             w = rnd.uniform(0.009, 0.011)
-                            lbox("cd", (bx + w / 2, -0.09, z + 0.063 + row * 0.15), (w - 0.001, 0.142, 0.125), rnd.choice(covers), u, 0)
+                            lbox("cd", (bx + w / 2, -0.09, z + 0.063 + row * 0.126), (w - 0.001, 0.142, 0.125), rnd.choice(covers), u, 0)
                             bx += w
     top = 0.766
     put = lambda o, x, z=top: (setattr(o, "parent", e), setattr(o, "location", (x, 0, z)))
@@ -560,7 +560,7 @@ def build(style, media="board", layout="c"):
     place(kallax(white, fabric("drona", s.get("kallax_box", s["box"]), mix=0.85), books, wood), 413.5, 224, 90)
     place(sofa(fabric("sofa", "#2f3d2b", "rough_linen", 0.92), s["cushions"]), *L["sofa"])
     place(bed(fabric("bedframe", "#3a3836", mix=0.92), fabric("sheet", "#f5f3ef", mix=0.85), fabric("duvet", s["duvet"], mix=0.85),
-              fabric("bedpillow", s["pillow"], "wool_boucle", 0.8), fabric("throw", s["throw"], "poly_wool_herringbone", 0.75, 0.25)), 572, 241, 0)
+              fabric("bedpillow", s["pillow"], "wool_boucle", 0.8), fabric("throw", s["throw"], "poly_wool_herringbone", 0.75, 0.25)), 562, 241, 0)
     place(desk(), *L["desk"])
     place(office_chair(), *L["chair"])
     if L["malm"]:
@@ -625,14 +625,14 @@ def build(style, media="board", layout="c"):
         table_lamp(L["malm"][0], L["malm"][1] - 45, 78, s["lamp_shade"], paint("lampbase", "#e8e1d4", 0.4) if style != "retro" else metal)
         rb.model("ceramic_vase_01", L["malm"][0], L["malm"][1] + 40, 0, z=78, scale=0.8)
     long_wall, notch_wall = Frame("E", "F"), Frame("C", "D")
-    art(long_wall, 661 - L["art_x"][0], 152, 50, 70, wood, s["art"], 1)
-    art(long_wall, 661 - L["art_x"][1], 158, 40, 50, wood, s["art"][::-1], 2)
+    art(long_wall, 661 - L["art_x"][0], 170, 50, 70, wood, s["art"], 1)
+    art(long_wall, 661 - L["art_x"][1], 170, 50, 70, wood, s["art"][::-1], 2)
 
     # bed nook
-    place(side_table(wood, metal, 0.19, 0.48), 458, 158)
-    table_lamp(458, 158, 49, s["lamp_shade"], metal, 0.85)
-    art(notch_wall, 572 - 394 - 32, 158, 50, 70, wood, s["art"], 3)
-    art(notch_wall, 572 - 394 + 32, 158, 50, 70, wood, s["art"][1:] + s["art"][:1], 4)
+    place(side_table(wood, metal, 0.19, 0.48), 453, 158)
+    table_lamp(453, 158, 49, s["lamp_shade"], metal, 0.85)
+    art(notch_wall, 562 - 394 - 32, 172, 50, 70, wood, s["art"], 3)
+    art(notch_wall, 562 - 394 + 32, 172, 50, 70, wood, s["art"][1:] + s["art"][:1], 4)
 
     rb.model("desk_lamp_arm_01", L["desk_lamp"][0], L["desk_lamp"][1], L["desk_lamp"][2], z=75)
     if layout == "d":       # drying frame under the ceiling, over clear floor in front of the TV wall
