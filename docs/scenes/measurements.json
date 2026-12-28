@@ -2092,10 +2092,6 @@
 "product_name": "Rim Pinnwand 75x75 cm, Oak",
 "dimension_text": "1 × 75 × 75 × 11 cm; 1 (5 cm under the 80 cm target)"
 },
-"dresserwall/6": {
-"product_name": "Canyon Aeroad (owner's), stand-in",
-"dimension_text": "wheelbase 101 cm, wheels 68 cm, estimated"
-},
 "tallmirror/0": {
 "product_name": "IKEA HOVET mirror, aluminium, 78 × 196 cm",
 "dimension_text": "78x196 cm, depth 6 cm; article 500.382.13 (aluminium)"
@@ -2143,5 +2139,9 @@
 "boardtop/9": {
 "product_name": "Soju, Cass and an amber tube",
 "dimension_text": "an arrangement, not one product; fits under the wall-mounted TV (26 cm clear)"
+},
+"bike/0": {
+"product_name": "Canyon Aeroad (the owner's), traced from their picture",
+"dimension_text": "178 cm long in the model at the picture's proportions (tyres 68 cm); a real frame of this kind is nearer 172 cm"
 }
 }

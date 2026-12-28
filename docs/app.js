@@ -584,7 +584,8 @@ const EXTRA = {
   guitarcase: () => [0.30, 4.50, Math.PI / 2],
   neonsign: () => [0.005, 3.5, Math.PI / 2],                                     // on the TV wall, above the window-side record tower                                   // along the TV wall, in the practice corner
   boardtop: () => [0.25, 2.42, Math.PI / 2],                                       // on the lowboard's top, under the wall-mounted TV
-  dresserwall: () => [2.67, 0.004, 0],                                             // on the door wall, centred over the dresser
+  dresserwall: () => [2.67, 0.004, 0],
+  bike: () => [2.67, 0.004, 0],                                                    // the owner's road bike, hung above the dresser                                             // on the door wall, centred over the dresser
   tallmirror: () => [3.936, 0.89, -Math.PI / 2],                                   // on the short wall round the corner from the dresser
   deskstorage: () => (area.desk === 'window' ? [3.2, 4.88, Math.PI] : [3.42, 0.3, 0]),      // inside the desk's leg   // under one end of the desk
 };
@@ -842,6 +843,11 @@ function applyModel(id, idx, slot) {
       }
     }
     if (id === 'neonsign') updateLights();
+    if (id === 'bike' || id === 'dresserwall') {             // the bike takes the pin wall's place
+      const hung = extraGroups.bike.children.length > 0;
+      extraGroups.dresserwall.visible = !hung && current !== 'empty';
+      if (id === 'bike') { rack.bike = hung ? 'hung' : 'off'; updateRack(); }
+    }
     return;
   }
   if (id === 'pendant') {
@@ -930,7 +936,7 @@ function applyModel(id, idx, slot) {
 }
 
 // ---- drying rack: up under the ceiling or lowered to hip height, with or without laundry ----------
-const rack = { pos: 'up', laundry: 'on', tv: 'stand' };
+const rack = { pos: 'up', laundry: 'on', tv: 'stand', bike: 'off' };
 const RACK_LOW = 0.95;                         // height of the frame when lowered, metres
 function rackNode() {
   const scene3d = loaded[current];
@@ -1036,6 +1042,8 @@ const mixTarget = {};          // which of the pair the option list is choosing 
 function syncExtras() {
   const plan = current !== 'empty';
   for (const g of [...Object.values(extraGroups), nookLamps, pendantProxy]) g.visible = plan;
+  extraGroups.dresserwall.visible = plan && !extraGroups.bike.children.length;
+  extraGroups.boardtop.visible = plan && rack.tv === 'wall';
   for (const g of Object.values(loaded)) g.traverse((o) => { if (o.userData.cord) o.userData.cord.visible = plan && shown.rack !== -1; });
   emptyLamp.forEach((o) => { o.visible = !plan || !(pendantProxy.children.length); });
   if (!plan) { for (const l of lampLights) scene.remove(l); lampLights.length = 0; hemi.intensity = 1.25; sun.intensity = 3.2; scene.background.set('#dfe7ee'); lamp.intensity = 5; lamp.castShadow = false; }
@@ -1354,7 +1362,7 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 // The layout itself is decided (desk at the windows, sofa facing the TV, wardrobe in the bed nook, record towers), so the menu no longer offers it.
-for (const [key, label, options] of [['tv', 'TV', { stand: 'On the board', wall: 'Wall-mounted' }], ['pos', 'Drying rack', { up: 'Up', down: 'Lowered' }], ['laundry', 'Laundry', { on: 'Hanging', off: 'None' }]]) {
+for (const [key, label, options] of [['tv', 'TV', { stand: 'On the board', wall: 'Wall-mounted' }], ['bike', 'Bike', { off: 'Not hung', hung: 'Hung' }], ['pos', 'Drying rack', { up: 'Up', down: 'Lowered' }], ['laundry', 'Laundry', { on: 'Hanging', off: 'None' }]]) {
   const pair = document.createElement('span');
   pair.className = 'pair';
   const l = document.createElement('span');
@@ -1365,7 +1373,11 @@ for (const [key, label, options] of [['tv', 'TV', { stand: 'On the board', wall:
     const b = document.createElement('button');
     b.textContent = text; b.dataset.rack = key; b.dataset.value = value;
     b.setAttribute('aria-pressed', String(rack[key] === value));
-    b.onclick = () => { rack[key] = value; updateRack(); if (key === 'tv') { layoutTvWall(); updateLights(); extraGroups.boardtop.visible = value === 'wall'; } };
+    b.onclick = () => {
+      rack[key] = value; updateRack();
+      if (key === 'tv') { layoutTvWall(); updateLights(); extraGroups.boardtop.visible = value === 'wall'; }
+      if (key === 'bike') { choices.bike = value === 'hung' ? Math.max(0, items.bike?.lastChosen ?? 0) : -1; saveChoices(); applyModel('bike', choices.bike); renderList(); }
+    };
     group.append(b);
   }
   pair.append(l, group);

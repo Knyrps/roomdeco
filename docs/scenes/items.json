@@ -2004,7 +2004,7 @@
  "dresserwall": {
   "title": "Wall above the dresser",
   "status": "optional",
-  "text": "The wall between the door and the corner, above the white dresser: a place for a pin wall for tickets and photos, or for your bike. Left empty unless you choose something.",
+  "text": "The wall between the door and the corner, above the white dresser: a place for a pin wall for tickets and photos. Left empty unless you choose something. If the bike hangs there, the pin wall is left out.",
   "options": [
    {
     "name": "Korridor Design MAG Pinboard Large Black + Small Black",
@@ -2089,19 +2089,26 @@
      "d": 11,
      "h": 75
     }
-   },
+   }
+  ]
+ },
+ "bike": {
+  "title": "Bike on the wall",
+  "status": "optional",
+  "text": "Your Canyon Aeroad, hung above the dresser with the tyres 1.25 m off the floor and the saddle at 2.28 m. It takes the place of a pin wall there. Switch it under Arrange: Bike.",
+  "options": [
    {
-    "name": "Your Canyon Aeroad on a wall mount",
-    "shop": "yours",
+    "name": "Wall hanger not chosen yet",
+    "shop": "to be chosen",
     "price": 0,
     "url": "",
-    "exact": "about 169 long × 106 high, 47 cm out from the wall",
-    "size": "about 169 × 106 cm",
-    "note": "Your own bike, hung by the top tube with the tyres 1.20 m above the floor and the saddle at 2.28 m. The wall mount is not chosen yet and not priced. Drawn in matt black for a tall rider; the real colour and frame size are not known.",
+    "exact": "bike about 178 long × 103 high, 46 cm out from the wall",
+    "size": "about 178 × 103 cm",
+    "note": "Shows the bike on a plain black arm under the top tube. Which hanger is safe for a carbon aero frame is being looked up.",
     "dims": {
-     "w": 169,
-     "d": 47,
-     "h": 108
+     "w": 178,
+     "d": 46,
+     "h": 103
     }
    }
   ]
