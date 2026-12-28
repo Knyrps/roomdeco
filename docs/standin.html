@@ -27,7 +27,20 @@ function buildProxy(def) {
   }
   for (const p of def.parts) {
     let geo;
-    if (p.shape === 'box') geo = new THREE.BoxGeometry(p.size[0] * M, p.size[1] * M, p.size[2] * M);
+    if (p.shape === 'group') {                // parts that move and turn together
+      const sub = buildProxy({ parts: p.parts });
+      const at = p.pos || [0, 0, 0];
+      sub.position.set(at[0] * M, at[1] * M, at[2] * M);
+      if (p.rot) sub.rotation.set(p.rot[0] * Math.PI / 180, p.rot[1] * Math.PI / 180, p.rot[2] * Math.PI / 180);
+      g.add(sub);
+      continue;
+    }
+    if (p.shape === 'prism') {                // an outline [[x, z], ...] in cm, extruded upward by h (smooth: true rounds it)
+      const pts = p.outline.map(([x, z]) => new THREE.Vector2(x * M, -z * M));
+      const shape = new THREE.Shape(p.smooth ? new THREE.SplineCurve([...pts, pts[0]]).getPoints(pts.length * 8) : pts);
+      geo = new THREE.ExtrudeGeometry(shape, { depth: p.h * M, bevelEnabled: !!p.bevel, bevelThickness: (p.bevel || 0) * M, bevelSize: (p.bevel || 0) * M, bevelSegments: 3, curveSegments: 24 });
+      geo.rotateX(-Math.PI / 2);              // outline lies on the floor plane, extrusion goes up from y = 0
+    } else if (p.shape === 'box') geo = new THREE.BoxGeometry(p.size[0] * M, p.size[1] * M, p.size[2] * M);
     else if (p.shape === 'cyl') geo = new THREE.CylinderGeometry((p.r2 ?? p.r) * M, p.r * M, p.h * M, 40, 1, !!p.open);
     else if (p.shape === 'tube') geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.points.map((q) => new THREE.Vector3(q[0] * M, q[1] * M, q[2] * M))), Math.max(8, p.points.length * 10), p.r * M, 12, false);   // a bent rod through the points
     else geo = new THREE.SphereGeometry(p.r * M, 28, 18);

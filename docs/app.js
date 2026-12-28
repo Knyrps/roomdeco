@@ -581,14 +581,15 @@ const NOOK_X = [4.94, 6.30], NOOK_Y = 1.25,          // clear of the two picture
   NOOK_UNUSED = 0, NOOK_Z = corner.C.y;      // on the wall behind the headboard
 // [x, z, turn]: where they stand in the room (metres); the stand-in's front (+z) is turned to face the room
 const EXTRA = {
-  guitarcase: () => [0.24, 4.50, Math.PI / 2],                                   // along the TV wall, in the practice corner
+  guitarcase: () => [0.24, 4.50, Math.PI / 2],
+  neonsign: () => [0.005, 3.5, Math.PI / 2],                                     // on the TV wall, above the window-side record tower                                   // along the TV wall, in the practice corner
   deskstorage: () => (area.desk === 'window' ? [3.5, 4.88, Math.PI] : [3.72, 0.3, 0]),   // under one end of the desk
 };
 const extraGroups = Object.fromEntries(Object.keys(EXTRA).map((id) => { const g = new THREE.Group(); world.add(g); return [id, g]; }));
 const nookLamps = new THREE.Group();
 world.add(nookLamps);
-const light = { time: 'day', on: { ceiling: true, floor: true, bedside: true, dresser: true, desk: true, nook: true } };
-const LAMPS = { ceiling: ['Ceiling', 10], floor: ['Floor lamp', 5], bedside: ['Bedside', 1.6], dresser: ['Dresser', 1.6], desk: ['Desk', 2.5], nook: ['Bed wall', 3] };
+const light = { time: 'day', on: { sign: true, ceiling: true, floor: true, bedside: true, dresser: true, desk: true, nook: true } };
+const LAMPS = { sign: ['Neon sign', 1.4], ceiling: ['Ceiling', 10], floor: ['Floor lamp', 5], bedside: ['Bedside', 1.6], dresser: ['Dresser', 1.6], desk: ['Desk', 2.5], nook: ['Bed wall', 3] };
 const lampLights = [];
 function updateLights() {
   const night = light.time === 'evening';
@@ -613,8 +614,9 @@ function updateLights() {
     });
     if (light.on.nook && nookLamps.userData.kind === 'strip') spots.push(['nook', [(NOOK_X[0] + NOOK_X[1]) / 2, 1.05, NOOK_Z + 0.06]]);
     else if (light.on.nook && nookLamps.userData.kind) for (const x of NOOK_X) spots.push(['nook', [x, NOOK_Y, NOOK_Z + 0.16]]);
+    if (light.on.sign && extraGroups.neonsign.children.length) spots.push(['sign', [0.22, 1.78, EXTRA.neonsign()[1]]]);
     for (const [key, t] of spots) {
-      const l = new THREE.PointLight('#ffd9a6', LAMPS[key][1], 8, 1.9);
+      const l = new THREE.PointLight(key === 'sign' ? '#5f8dff' : '#ffd9a6', LAMPS[key][1], key === 'sign' ? 4 : 8, 1.9);
       l.position.set(...t);
       scene.add(l); lampLights.push(l);
     }
@@ -698,7 +700,20 @@ function buildProxy(def) {
   }
   for (const p of def.parts) {
     let geo;
-    if (p.shape === 'box') geo = new THREE.BoxGeometry(p.size[0] * M, p.size[1] * M, p.size[2] * M);
+    if (p.shape === 'group') {                // parts that move and turn together
+      const sub = buildProxy({ parts: p.parts });
+      const at = p.pos || [0, 0, 0];
+      sub.position.set(at[0] * M, at[1] * M, at[2] * M);
+      if (p.rot) sub.rotation.set(p.rot[0] * Math.PI / 180, p.rot[1] * Math.PI / 180, p.rot[2] * Math.PI / 180);
+      g.add(sub);
+      continue;
+    }
+    if (p.shape === 'prism') {                // an outline [[x, z], ...] in cm, extruded upward by h (smooth: true rounds it)
+      const pts = p.outline.map(([x, z]) => new THREE.Vector2(x * M, -z * M));
+      const shape = new THREE.Shape(p.smooth ? new THREE.SplineCurve([...pts, pts[0]]).getPoints(pts.length * 8) : pts);
+      geo = new THREE.ExtrudeGeometry(shape, { depth: p.h * M, bevelEnabled: !!p.bevel, bevelThickness: (p.bevel || 0) * M, bevelSize: (p.bevel || 0) * M, bevelSegments: 3, curveSegments: 24 });
+      geo.rotateX(-Math.PI / 2);              // outline lies on the floor plane, extrusion goes up from y = 0
+    } else if (p.shape === 'box') geo = new THREE.BoxGeometry(p.size[0] * M, p.size[1] * M, p.size[2] * M);
     else if (p.shape === 'cyl') geo = new THREE.CylinderGeometry((p.r2 ?? p.r) * M, p.r * M, p.h * M, 40, 1, !!p.open);
     else if (p.shape === 'tube') geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.points.map((q) => new THREE.Vector3(q[0] * M, q[1] * M, q[2] * M))), Math.max(8, p.points.length * 10), p.r * M, 12, false);   // a bent rod through the points
     else geo = new THREE.SphereGeometry(p.r * M, 28, 18);
@@ -976,7 +991,7 @@ function optionRows(id, it) {
   };
   const order = it.options.map((_, i) => i).sort((a, b) => (b === (it.default ?? 0)) - (a === (it.default ?? 0)));     // first choice on top
   for (const idx of order) { const o = it.options[idx]; wrap.append(row(idx, (o.qty > 1 ? `${o.qty} × ` : '') + o.name, [[o.exact || o.size, 'dim'], [o.note]], o.price * (o.qty || 1), o.url, o.shop)); }
-  wrap.append(row(-1, 'Leave out for now', [['Not counted in the total']], null, null));
+  wrap.append(it.status === 'keep' ? row(-1, 'Lose it', [['Not in the room']], null, null) : row(-1, 'Leave out for now', [['Not counted in the total']], null, null));
   return wrap;
 }
 
@@ -1014,7 +1029,7 @@ function renderCard() {
 function shopping() {
   const rows = [];
   for (const [id, it] of Object.entries(items)) {
-    if (!it?.options?.length) continue;
+    if (!it?.options?.length || it.status === 'keep') continue;      // things you own are not shopping
     const idx = chosenIndex(id);
     rows.push({ id, it, option: idx >= 0 ? it.options[idx] : null });
   }
