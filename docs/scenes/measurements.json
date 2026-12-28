@@ -1642,5 +1642,14 @@
 "url_used": "https://jysk.de/wohnaccessoires/decken/weitere-decken/kuscheldecke-humle-130x170-petrol",
 "notes": "Measurements were read directly from the product page, which loaded with HTTP 200. The noted size of 130 × 170 cm matches. I found no 3D view: the page HTML has no glb, usdz or model-viewer reference.\n\nOther pictures on the same page:\n- https://cdn3.jysk.com/getimage/wd3.medium/267707: petrol throw draped over a sofa arm (the best reference for draping)\n- https://cdn3.jysk.com/getimage/wd3.medium/274515: styled on a curved sofa\n- https://cdn3.jysk.com/getimage/wd3.medium/281285: stack of all four colours\n- https://cdn3.jysk.com/getimage/wd3.medium/267706: listed on the page but not viewed\n\nLocal copies are in /tmp/claude-0/s/648878472922/scratchpad/humle/img/ (JPEG files named by image ID, without extension). Any thickness or folded size used in the 3D model would be an assumption, not shop data.",
 "price_eur": 15
+},
+"wardrobe/4": {
+"product_name": "PAX / HASVIK Schrankkombination, weiß/weiß (695.031.69)",
+"dimension_text": "Breite: 150 cm, Tiefe: 66 cm, Höhe: 236.4 cm (overall, with doors). Frame alone: 74.8 × 58 × 236.4 cm, two frames. HASVIK door pair: 150 × 236.0 cm, installation depth 7.5 cm, panel thickness 2.2 cm.",
+"pack_contents": "2 PAX frames 75 × 58, HASVIK sliding door pair with rails, 4 shelves, 2 clothes rails"
+},
+"wardrobe/5": {
+"product_name": "PAX / HASVIK Kleiderschrank mit Schiebetüren, graubeige (795.622.38)",
+"dimension_text": "Breite: 150 cm, Tiefe: 66 cm, Höhe: 236.4 cm (overall, with doors). Frame alone: 74.8 × 58 × 236.4 cm, two frames. HASVIK door pair: 150 × 236.0 cm, installation depth 7.5 cm, panel thickness 2.2 cm."
 }
 }

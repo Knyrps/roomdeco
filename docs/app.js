@@ -616,7 +616,7 @@ function applyModel(id, idx) {
   if (selected && selectedId === id) marker.setFromObject(selected);
 }
 
-const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : 0);
+const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : (items[id]?.default ?? 0));
 function applyAllModels() {
   for (const id of Object.keys(items)) if (items[id]?.options?.length) applyModel(id, chosenIndex(id));
 }
@@ -671,7 +671,8 @@ function optionRows(id, it) {
     if (url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open'; l.append(a); }
     return l;
   };
-  it.options.forEach((o, idx) => wrap.append(row(idx, o.name, [o.shop, o.exact || o.size, o.note].filter(Boolean).join(' · '), o.price * (o.qty || 1), o.url)));
+  const order = it.options.map((_, i) => i).sort((a, b) => (b === (it.default ?? 0)) - (a === (it.default ?? 0)));     // first choice on top
+  for (const idx of order) { const o = it.options[idx]; wrap.append(row(idx, o.name, [o.shop, o.exact || o.size, o.note].filter(Boolean).join(' · '), o.price * (o.qty || 1), o.url)); }
   wrap.append(row(-1, 'Leave out for now', 'Not counted in the total', null, null));
   return wrap;
 }

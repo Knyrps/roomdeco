@@ -132,7 +132,7 @@
  "wardrobe": {
   "title": "Wardrobe",
   "status": "new",
-  "text": "Closed doors instead of the clothes rail, on the right wall past the foot of the bed. Clothes disappear, which calms the sleeping nook the most.",
+  "text": "Closed doors instead of the clothes rail, on the right wall past the foot of the bed. Sliding doors are the first choice here: the wing chair stands in front, and hinged doors would swing into it. The trade-off is that only half of the inside is open at a time.",
   "size": "150 × 58 × 236 cm",
   "options": [
    {
@@ -190,8 +190,37 @@
      "d": 64,
      "h": 200
     }
+   },
+   {
+    "name": "PAX / HASVIK with sliding doors, white",
+    "shop": "IKEA",
+    "price": 399,
+    "url": "https://www.ikea.com/de/de/p/pax-hasvik-schrankkombination-weiss-weiss-s69503169/",
+    "size": "150 × 66 × 236 cm",
+    "note": "two sliding doors, nothing swings into the room; 2 frames, 4 shelves, 2 rails; no handles",
+    "exact": "150 wide × 66 deep × 236.4 high (cm)",
+    "dims": {
+     "w": 150,
+     "d": 66,
+     "h": 236.4
+    }
+   },
+   {
+    "name": "PAX / HASVIK with sliding doors, grey-beige",
+    "shop": "IKEA",
+    "price": 402,
+    "url": "https://www.ikea.com/de/de/p/pax-hasvik-kleiderschrank-mit-schiebetueren-graubeige-graubeige-s79562238/",
+    "size": "150 × 66 × 236 cm",
+    "note": "two sliding doors in a warm grey-beige; 236.4 cm high",
+    "exact": "150 wide × 66 deep × 236.4 high (cm)",
+    "dims": {
+     "w": 150,
+     "d": 66,
+     "h": 236.4
+    }
    }
-  ]
+  ],
+  "default": 4
  },
  "cubes": {
   "title": "Record towers",
