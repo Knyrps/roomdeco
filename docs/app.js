@@ -775,6 +775,20 @@ function updateRack() {
   for (const b of document.querySelectorAll('#areas button[data-rack]')) b.setAttribute('aria-pressed', String(rack[b.dataset.rack] === b.dataset.value));
 }
 
+function exportText() {
+  const lines = ['Room plan – my choices', `Layout: desk ${area.desk}, sofa ${area.sofa}, wardrobe ${area.wardrobe}, TV wall ${area.tv}`, ''];
+  let total = 0;
+  for (const [id, it] of Object.entries(items)) {
+    if (!it?.options?.length) continue;
+    const idx = chosenIndex(id), o = it.options[idx];
+    if (!o) { lines.push(`${it.title}: left out`); continue; }
+    const price = o.price * (o.qty || 1); total += price;
+    lines.push(`${it.title}: ${o.qty > 1 ? o.qty + ' × ' : ''}${o.name} (${o.shop}) – ${money(price)} [${id}/${idx}${choices[id] == null ? ', default' : ''}]`);
+  }
+  lines.push('', `Total: ${money(total)}`);
+  return lines.join('\n');
+}
+
 const chosenIndex = (id) => choices[id] ?? (items[id]?.status === 'optional' ? -1 : (items[id]?.default ?? 0));
 function applyAllModels() {
   for (const id of Object.keys(items)) if (items[id]?.options?.length) applyModel(id, chosenIndex(id));
@@ -919,6 +933,18 @@ function renderList() {
   sum.textContent = money(total);
   list.append(sum);
   if (selectedId) renderCard();
+  // hand the choices over: plain text that can be pasted into the chat
+  const ex = document.createElement('button');
+  ex.className = 'export'; ex.textContent = 'Copy my choices';
+  const box = document.createElement('textarea');
+  box.className = 'exportbox'; box.readOnly = true; box.hidden = true; box.setAttribute('aria-label', 'Your choices as text');
+  ex.onclick = async () => {
+    const text = exportText();
+    box.value = text; box.hidden = false; box.select();
+    try { await navigator.clipboard.writeText(text); ex.textContent = 'Copied – paste it into the chat'; }
+    catch { ex.textContent = 'Select the text below and copy it'; }
+  };
+  list.append(ex, box);
 }
 
 $('listbtn').onclick = () => { const open = $('list').hidden; select(null); $('list').hidden = !open; };
@@ -1056,7 +1082,7 @@ setMode('walk');
 setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'plan');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, rack, updateRack, light, updateLights, itemBox, set inspect(v) { inspect = v; }, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, exportText, rack, updateRack, light, updateLights, itemBox, set inspect(v) { inspect = v; }, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
