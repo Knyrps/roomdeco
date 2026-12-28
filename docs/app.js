@@ -446,6 +446,7 @@ function applyArrangement() {
     const [x, z] = toWorld(place, s.lx, s.ly), [fx, fz] = toWorld(place, s.lx, s.ly - 1);
     return { name: s.name, x, z, eye: s.eye, yaw: Math.atan2(-(fx - x), -(fz - z)) };
   }).filter(Boolean);
+  scene3d.traverse((o) => { if (o.name.startsWith('i_floorlamp') && !o.userData.moved) { o.position.z -= 0.13; o.userData.moved = true; } });   // clear of the curtain
   // the fabric boxes in the big KALLAX are the owner's own: grey-blue
   const big = scene3d.children.find((c) => c.name === 'g_kallax');
   big?.traverse((o) => { if (o.isMesh && /^box/.test(o.name) && !o.userData.blue) { o.material = o.material.clone(); o.material.color.set('#7d8da0'); o.userData.blue = true; } });
@@ -574,7 +575,8 @@ function nodesOf(id) {
 }
 
 // ---- evening: which lamps are on, and how far their light reaches ---------------------------------
-const NOOK_X = [5.17, 6.27], NOOK_Y = 1.25, NOOK_Z = corner.C.y;      // on the wall behind the headboard
+const NOOK_X = [5.04, 6.40], NOOK_Y = 1.25,          // clear of the two pictures above the bed
+  NOOK_UNUSED = 0, NOOK_Z = corner.C.y;      // on the wall behind the headboard
 const nookLamps = new THREE.Group();
 world.add(nookLamps);
 const light = { time: 'day', on: { ceiling: true, floor: true, bedside: true, dresser: true, desk: true, nook: true } };
@@ -657,7 +659,7 @@ function applyModel(id, idx) {
   if (id === 'nooklight') {                // two plug-in wall lamps above the headboard, or a light strip behind it
     nookLamps.clear();
     nookLamps.userData.kind = idx >= 0 ? (def?.kind || 'wall') : null;
-    if (idx >= 0 && def?.parts) for (const x of NOOK_X) { const g = buildProxy(def); g.position.set(x, NOOK_Y, NOOK_Z); nookLamps.add(g); }
+    if (idx >= 0 && def?.parts) NOOK_X.forEach((x, i) => { const g = buildProxy(def); g.position.set(x, NOOK_Y, NOOK_Z); if (i === 0) g.scale.x = -1; nookLamps.add(g); });    // a mirrored pair
     if (idx >= 0 && def?.kind === 'strip') {
       const strip = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.012, 0.012), new THREE.MeshStandardMaterial({ color: '#fff1d0', emissive: '#ffd9a0', emissiveIntensity: 1.2 }));
       strip.position.set((NOOK_X[0] + NOOK_X[1]) / 2, 1.02, NOOK_Z + 0.006);
@@ -680,7 +682,15 @@ function applyModel(id, idx) {
       if (!o.isMesh || !RECOLOUR[id].test(o.name)) return;
       if (!o.userData.own) { o.userData.own = true; o.userData.base = o.material.color.clone(); o.material = o.material.clone(); }
       // curtains are sheer: daylight washes the fabric colour out, so show it lighter than the swatch
-      o.material.color.copy(def?.color ? new THREE.Color(def.color).lerp(new THREE.Color('#ffffff'), id === 'curtains' ? 0.45 : 0) : o.userData.base);
+      o.material.color.copy(def?.color ? new THREE.Color(def.color).lerp(new THREE.Color('#ffffff'), id === 'curtains' ? 0.12 : 0) : o.userData.base);
+      if (id === 'curtainrods') {            // satin metal that still shows its colour without reflections to pick up
+        o.material.metalness = 0.2; o.material.roughness = 0.45;
+        const thick = (it.options[idx]?.dims?.dia || 2.8) / 2;      // the generic rod is 2 cm
+        if (!o.userData.s0) o.userData.s0 = o.scale.clone();
+        const b = new THREE.Box3().setFromObject(o), sz = b.getSize(new THREE.Vector3());
+        o.scale.copy(o.userData.s0);
+        if (sz.x > sz.z) o.scale.multiply(new THREE.Vector3(1, thick, thick)); else o.scale.multiply(new THREE.Vector3(thick, thick, 1));
+      }
       o.visible = idx >= 0;
     });
     return;
@@ -697,6 +707,7 @@ function applyModel(id, idx) {
       // pieces that stand against a wall keep their back where the generic piece had it
       const generic = { wardrobe: 58, tvboard: 45, cubes: 39 }[id];
       if (generic && def.dims) proxy.position.z = (def.dims[1] - generic) / 2 * M;
+      if (id === 'rug') proxy.rotation.y = Math.PI / 2;      // long side parallel to the sofa
       node.add(proxy); node.userData.proxy = proxy;
     }
     if (id === 'tvboard') {                 // the TV stands on whatever board is shown, and the towers close up to it
@@ -761,6 +772,10 @@ function updateRack() {
   const drop = rack.pos === 'down' ? node.userData.y0 - 0.12 - RACK_LOW : 0;
   node.position.y = node.userData.y0 - drop;
   const { laundry, ropes } = node.userData.extras;
+  // washing and ropes follow the chosen frame's size
+  const rd = models[`rack/${Math.max(0, chosenIndex('rack'))}`]?.dims, RL = (rd?.[0] || 157) * M, RW = (rd?.[1] || 71) * M;
+  laundry.scale.set(RL / 1.57, 1, RW / 0.71);
+  ropes.children.forEach((m, i) => m.position.set((i < 2 ? -1 : 1) * (RL / 2 - 0.06), 0, (i % 2 ? 1 : -1) * (RW - 0.033) / 2 * 0.66));
   laundry.visible = rack.laundry === 'on';
   ropes.visible = drop > 0;
   for (const m of ropes.children) { m.scale.y = drop + 0.12; m.position.y = (drop + 0.12) / 2 - 0.12; }
