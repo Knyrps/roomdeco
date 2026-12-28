@@ -19,7 +19,7 @@ try {
 const M = 0.01;
 const H = room.ceiling * M;
 const corner = Object.fromEntries(Object.entries(room.corners).map(([k, [x, y]]) => [k, new THREE.Vector2(x * M, y * M)]));
-const EYE = 1.65;
+const EYE = 1.83;                              // eye height standing, metres: a person of about 1.95 m (seat eye heights in layout.json match)
 
 // ---- wall colour schemes ----------------------------------------------------
 // Each scheme gives a colour for the two wall groups in room.json ("white" and
@@ -1314,7 +1314,7 @@ function step(dt) {
     if (l > 1) { f /= l; s /= l; }
     const low = keys.has('ShiftLeft') || keys.has('ShiftRight') || keys.has('KeyC') || sneak;     // sneak: crouch and walk slowly
     const speed = (low ? 0.8 : 1.7) * dt;
-    p0y += ((low ? 0.95 : EYE) - p0y) * Math.min(1, dt * 8);
+    p0y += ((low ? 1.05 : EYE) - p0y) * Math.min(1, dt * 8);
     const dx = (-Math.sin(state.yaw) * f + Math.cos(state.yaw) * s) * speed;
     const dz = (-Math.cos(state.yaw) * f - Math.sin(state.yaw) * s) * speed;
     const p = state.pos;

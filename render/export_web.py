@@ -173,12 +173,12 @@ for i, style in enumerate(rb.argv() or ["plan"]):
                 rects = [r for r in [footprint(e, meshes_under(e))] if r]
             groups[name] = rects
         seats = [
-            {"name": "Sofa, left seat", "group": "sofa", "lx": -0.39, "ly": -0.12, "eye": 1.10},
-            {"name": "Sofa, right seat", "group": "sofa", "lx": 0.39, "ly": -0.12, "eye": 1.10},
-            {"name": "Wing chair", "group": "wing", "lx": 0, "ly": -0.08, "eye": 1.14},
-            {"name": "Desk chair", "group": "chair", "lx": 0, "ly": 0, "eye": 1.20},
-            {"name": "Music bench", "x": 98, "y": 470, "look": [66 - 98, 420 - 470], "eye": 1.20},
-            {"name": "Edge of the bed", "x": 562, "y": 336, "look": [0, 1], "eye": 1.12},
+            {"name": "Sofa, left seat", "group": "sofa", "lx": -0.39, "ly": -0.12, "eye": 1.18},
+            {"name": "Sofa, right seat", "group": "sofa", "lx": 0.39, "ly": -0.12, "eye": 1.18},
+            {"name": "Wing chair", "group": "wing", "lx": 0, "ly": -0.08, "eye": 1.22},
+            {"name": "Desk chair", "group": "chair", "lx": 0, "ly": 0, "eye": 1.31},
+            {"name": "Music bench", "x": 98, "y": 470, "look": [66 - 98, 420 - 470], "eye": 1.31},
+            {"name": "Edge of the bed", "x": 562, "y": 336, "look": [0, 1], "eye": 1.20},
         ]
         json.dump({"groups": groups, "seats": seats}, open(os.path.join(out, "layout.json"), "w"), indent=1)
     for img in bpy.data.images:                      # small textures: this is a walkthrough, not a render

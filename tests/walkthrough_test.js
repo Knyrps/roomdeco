@@ -64,7 +64,7 @@ const BODY = 0.15;
           roomView.sitDown(s);
           if (Math.abs(roomView.state.pos.y - s.eye) > 1e-6) out.problems.push(`sitting on "${s.name}" failed`);
           roomView.standUp();
-          if (Math.abs(roomView.state.pos.y - 1.65) > 1e-6) out.problems.push(`standing up from "${s.name}" failed`);
+          if (Math.abs(roomView.state.pos.y - 1.83) > 1e-6) out.problems.push(`standing up from "${s.name}" failed`);
         }
         // 5. key spots reachable
         for (const [name,x,z] of [['bed nook',4.6,3.9],['door',1.1,0.6]]) if (!reach(x,z,0.6)) out.problems.push(`${name} cannot be reached`);
@@ -82,10 +82,10 @@ const BODY = 0.15;
   // keyboard walking and sit button
   await p.evaluate(() => { roomView.setFurnishing('plan'); });
   await p.waitForFunction(() => roomView.current === "plan" && roomView.ready, undefined, {timeout: 180000});
-  const before = await p.evaluate(() => { roomView.setArea('wardrobe','door'); roomView.state.pos.set(1.1,1.65,1.55); roomView.state.yaw = Math.PI; return [roomView.state.pos.x, roomView.state.pos.z]; });
+  const before = await p.evaluate(() => { roomView.setArea('wardrobe','door'); roomView.state.pos.set(1.1,1.83,1.55); roomView.state.yaw = Math.PI; return [roomView.state.pos.x, roomView.state.pos.z]; });
   await p.keyboard.down('KeyW'); await p.waitForTimeout(900); await p.keyboard.up('KeyW');
   const after = await p.evaluate(() => [roomView.state.pos.x, roomView.state.pos.z]);
-  const sitFlow = await p.evaluate(async () => { const s = roomView.seats.find(q => q.name.startsWith('Sofa')); roomView.state.pos.set(s.x - 0.7, 1.65, s.z); await new Promise(r => setTimeout(r, 300)); const btn = document.getElementById('sit'); const shown = !btn.hidden && btn.textContent; btn.click(); const sat = roomView.state.pos.y < 1.3; await new Promise(r => setTimeout(r, 200)); const txt = btn.textContent; btn.click(); return {shown, sat, txt, up: roomView.state.pos.y === 1.65}; });
+  const sitFlow = await p.evaluate(async () => { const s = roomView.seats.find(q => q.name.startsWith('Sofa')); roomView.state.pos.set(s.x - 0.7, 1.83, s.z); await new Promise(r => setTimeout(r, 300)); const btn = document.getElementById('sit'); const shown = !btn.hidden && btn.textContent; btn.click(); const sat = roomView.state.pos.y < 1.3; await new Promise(r => setTimeout(r, 200)); const txt = btn.textContent; btn.click(); return {shown, sat, txt, up: roomView.state.pos.y === 1.65}; });
   // phone, in a fresh browser: software 3D does not reliably start a second time in the same one
   await b.close();
   const b2 = await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
