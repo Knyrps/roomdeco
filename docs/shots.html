@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pictures of the room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink: #23201c; --muted: #6b645b; --line: #e4ddd2; --bg: #faf7f2; --card: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  header, main, footer { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header { padding-top: 44px; }
+  h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 0 0 10px; font-weight: 500; letter-spacing: -0.01em; }
+  h2 { font-size: 28px; font-weight: 500; margin: 0 0 4px; }
+  h3 { font: 600 12px/1.2 system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 22px 0 8px; }
+  p { margin: 0 0 12px; max-width: 68ch; }
+  .lede { font-size: 19px; color: #3f3a33; }
+  nav { font: 14px system-ui, sans-serif; margin: 18px 0 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+  nav a { color: var(--ink); text-decoration: none; border: 1px solid var(--line); background: var(--card); padding: 7px 12px; border-radius: 999px; }
+  nav a:hover { border-color: #b9ae9d; }
+  section { margin: 46px 0; padding-top: 30px; border-top: 1px solid var(--line); }
+  .tag { font: 13px system-ui, sans-serif; color: var(--muted); margin-bottom: 14px; }
+  .shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0 6px; }
+  .shots figure:first-child { grid-column: 1 / -1; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 6px; background: #e9e3d8; aspect-ratio: 16 / 9; }
+  figcaption { font: 12.5px system-ui, sans-serif; color: var(--muted); padding: 5px 2px 0; }
+  .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sw { font: 12px/1.3 system-ui, sans-serif; color: var(--muted); width: 104px; }
+  .sw i { display: block; height: 58px; border-radius: 6px; border: 1px solid rgba(0,0,0,.08); margin-bottom: 5px; }
+  .sw b { display: block; color: var(--ink); font-weight: 600; }
+  ul { margin: 0; padding-left: 18px; max-width: 62ch; }
+  li { margin-bottom: 6px; }
+  .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .note { font: 13.5px/1.5 system-ui, sans-serif; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; max-width: 72ch; }
+  .tablewrap { overflow-x: auto; }
+  .buy { border-collapse: collapse; width: 100%; font: 14px/1.4 system-ui, sans-serif; }
+  .buy th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 6px 10px 6px 0; }
+  .buy td { border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0; vertical-align: top; }
+  .buy td small { display: block; color: var(--muted); }
+  .buy td span { font-size: 12px; color: var(--muted); }
+  .buy .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .buy tr.opt td { color: var(--muted); }
+  .buy tr.done td b, .buy .done { color: #1e5b33; } .buy span.done { font-size: inherit; font-weight: 600; }
+  .buy tfoot tr.sub td { font-weight: 400; border-top: 0; } .buy tfoot tr.sub:first-child td { border-top: 2px solid var(--ink); } .buy tfoot tr:last-child td { border-top: 1px solid var(--line); }
+  .buy tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--ink); }
+  .buy a { color: var(--ink); }
+  footer { padding-bottom: 60px; }
+  @media (max-width: 760px) { .cols, .plan { grid-template-columns: 1fr; } .shots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pictures of the room</h1>
+  <p class="lede">The room as chosen, by day and in the evening. These pictures show the chosen products, your own furniture and hi-fi modelled from your photos. Shapes are simplified; treat colours and proportions as a guide.</p>
+  <nav>
+    <a href="./index.html">Walk through the room in 3D</a>
+    <a href="./plan.html">The plan and the list</a>
+    <a href="#day">By day</a>
+    <a href="#evening">In the evening</a>
+  </nav>
+</header>
+<main>
+
+<section id="day">
+  <h2>By day</h2>
+  <p>Daylight from the three windows, with every lamp switched on.</p>
+  <div class="shots">
+    <figure><img src="renders/beauty_lounge.jpg" alt="The chosen room, from the door" loading="lazy"><figcaption>From the door: your sofa, wing chair and desk, the wardrobe in the bed nook behind the shelf</figcaption></figure>
+    <figure><img src="renders/beauty_sofa.jpg" alt="The TV wall seen from the sofa" loading="lazy"><figcaption>From the sofa: lowboard between the two towers on their black underframes</figcaption></figure>
+    <figure><img src="renders/beauty_hifi.jpg" alt="The TV wall with record towers" loading="lazy"><figcaption>TV wall: open tower for records on the left, tower with doors on the right</figcaption></figure>
+    <figure><img src="renders/beauty_practice.jpg" alt="The practice corner" loading="lazy"><figcaption>Practice corner with the guitar case stand</figcaption></figure>
+    <figure><img src="renders/beauty_desk.jpg" alt="The desk between the windows" loading="lazy"><figcaption>Desk between the windows, drawer unit underneath</figcaption></figure>
+    <figure><img src="renders/beauty_nook.jpg" alt="The bed nook" loading="lazy"><figcaption>Bed nook with the sliding-door wardrobe</figcaption></figure>
+    <figure><img src="renders/beauty_media.jpg" alt="From the desk towards the door" loading="lazy"><figcaption>From the desk towards the door, drying rack under the ceiling</figcaption></figure>
+  </div>
+</section>
+
+<section id="evening">
+  <h2>In the evening</h2>
+  <p>No daylight, and only the lamps named under each picture are on. How bright the TV and the sign are against the lamps is an estimate.</p>
+  <div class="shots">
+    <figure><img src="renders/night_cosy.jpg" alt="Evening. From the door: floor lamp, bedside, dresser and desk lamps; ceiling light off" loading="lazy"><figcaption>From the door: floor lamp, bedside, dresser and desk lamps; ceiling light off</figcaption></figure>
+    <figure><img src="renders/night_ceiling.jpg" alt="Evening. From the door: the ceiling light alone" loading="lazy"><figcaption>From the door: the ceiling light alone</figcaption></figure>
+    <figure><img src="renders/night_film.jpg" alt="Evening. From the sofa: only the TV" loading="lazy"><figcaption>From the sofa: only the TV</figcaption></figure>
+    <figure><img src="renders/night_film_sign.jpg" alt="Evening. From the sofa: TV, Cass sign and floor lamp" loading="lazy"><figcaption>From the sofa: TV, Cass sign and floor lamp</figcaption></figure>
+    <figure><img src="renders/night_tv_room.jpg" alt="Evening. Towards the door: TV, dresser lamp and Cass sign" loading="lazy"><figcaption>Towards the door: TV, dresser lamp and Cass sign</figcaption></figure>
+    <figure><img src="renders/night_sign.jpg" alt="Evening. TV wall: only the Cass sign" loading="lazy"><figcaption>TV wall: only the Cass sign</figcaption></figure>
+    <figure><img src="renders/night_practice.jpg" alt="Evening. Practice corner: floor lamp" loading="lazy"><figcaption>Practice corner: floor lamp</figcaption></figure>
+    <figure><img src="renders/night_desk.jpg" alt="Evening. Desk: desk lamp and monitors" loading="lazy"><figcaption>Desk: desk lamp and monitors</figcaption></figure>
+    <figure><img src="renders/night_reading.jpg" alt="Evening. Bed nook: bedside lamp" loading="lazy"><figcaption>Bed nook: bedside lamp</figcaption></figure>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

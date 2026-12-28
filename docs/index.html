@@ -31,7 +31,7 @@
   #arrange { background: var(--soft); }
   #arrange[aria-pressed="true"] { background: var(--ink); color: #fff; }
   #listbtn { background: var(--ink); color: #fff; font-variant-numeric: tabular-nums; }
-  #more { font-size: 13px; color: var(--muted); padding: 0 8px; text-underline-offset: 3px; }
+  #more, #more2 { font-size: 13px; color: var(--muted); padding: 0 8px; text-underline-offset: 3px; }
 
   /* arrange panel */
   #areas { padding: 12px 14px; display: none; grid-template-columns: auto auto; gap: 8px 14px; align-items: center; max-width: 100%; }
@@ -93,7 +93,7 @@
 
   @media (max-width: 760px) {
     #ui { top: 8px; left: 8px; right: 8px; }
-    #more { display: none; }
+    #more, #more2 { display: none; }
     .group button { padding: 7px 10px; }
     #areas { grid-template-columns: 1fr; gap: 4px; width: 100%; }
     #areas .label { margin-top: 6px; }
@@ -117,7 +117,8 @@
   <span class="pair"><span class="label">Room</span><div class="group" id="styles" role="group" aria-label="Furnishing"></div></span>
   <button id="arrange" hidden aria-expanded="false" aria-pressed="false">Arrange</button>
   <button id="listbtn" hidden>Shopping list</button>
-  <a id="more" href="./styles.html">Pictures and list</a>
+  <a id="more" href="./shots.html">Pictures</a>
+  <a id="more2" href="./plan.html">Plan and list</a>
 </div>
 <div id="areas" class="panel" hidden></div>
 </div>

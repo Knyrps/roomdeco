@@ -1,4 +1,4 @@
-"""Rewrites the product table on docs/styles.html from docs/scenes/items.json and render/beauty_choices.json.
+"""Rewrites the product table on docs/plan.html from docs/scenes/items.json and render/beauty_choices.json.
 Run: python3 render/style_table.py"""
 import json, html, re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -39,7 +39,7 @@ table = '\n'.join(['    <table class="buy">',
   f'<tr class="sub"><td colspan="2">Still to buy</td><td class="num">{money(total - ordered)}</td><td></td></tr>'
   f'<tr><td colspan="2">Total</td><td class="num">{money(total)}</td><td></td></tr></tfoot>',
   '    </table>'])
-p = root / 'docs/styles.html'; s = p.read_text()
+p = root / 'docs/plan.html'; s = p.read_text()
 s, n = re.subn(r'    <table class="buy">.*?</table>', lambda m: table, s, flags=re.S)
 assert n == 1
 p.write_text(s)
