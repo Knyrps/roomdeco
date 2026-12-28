@@ -770,6 +770,7 @@ function applyModel(id, idx) {
       }
       o.visible = idx >= 0;
     });
+    if (id === 'art') scene3d.traverse((o) => { if (o.isMesh && /^(mount|print|shape)/.test(o.name)) o.visible = idx >= 0; });      // no frames, no pictures
     return;
   }
   for (const node of nodesOf(id)) {
@@ -1193,7 +1194,23 @@ setMode('walk');
 setFurnishing(location.hash.slice(1) in FURNISHINGS ? location.hash.slice(1) : 'plan');
 
 // For checks and screenshots: ?view=over or setting window.roomView.
-window.roomView = { state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, exportText, rack, updateRack, light, updateLights, itemBox, set inspect(v) { inspect = v; }, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
+// The furnished room as it is shown now, as one glTF file (binary), for rendering it elsewhere (tests/export_choices.js).
+async function exportScene() {
+  const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+  const root = new THREE.Group();
+  const cords = []; loaded[current].traverse((o) => { if (o.userData.cord) cords.push(o.userData.cord); });
+  const parts = [loaded[current], pendantProxy, nookLamps, ...Object.values(extraGroups), ...cords];
+  const back = parts.map((o) => o.parent);
+  parts.forEach((o) => root.add(o));
+  root.updateMatrixWorld(true);
+  try {
+    const buf = await new GLTFExporter().parseAsync(root, { binary: true, onlyVisible: true });
+    let bin = ''; const u8 = new Uint8Array(buf);
+    for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return btoa(bin);
+  } finally { parts.forEach((o, i) => back[i].add(o)); }
+}
+window.roomView = { exportScene, state, setMode, applyScheme, setFurnishing, setArea, sitDown, standUp, get seats() { return seats; }, pick, select, applyModel, exportText, rack, updateRack, light, updateLights, itemBox, set inspect(v) { inspect = v; }, get models() { return models; }, get selectedId() { return selectedId; }, get items() { return items; }, shopping, choices, get furniture() { return loaded[current]; }, area, inside: (x, z) => inside(x, z), get blockers() { return blockers; }, get current() { return current; }, get ready() { return !!loaded[current] || current === 'empty'; } };
 
 let last = performance.now();
 renderer.setAnimationLoop((now) => {
