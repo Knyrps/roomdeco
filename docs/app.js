@@ -1219,7 +1219,8 @@ const isOrdered = (r) => !!r.option && (ticks[tickKey(r)] ?? (items[r.id]?.order
 function shopping() {
   const rows = [];
   for (const [id, it] of Object.entries(items)) {
-    if (!it?.options?.length || it.status === 'keep' || it.status === 'idea') continue;      // things you own, and ideas without products, are not shopping
+    if (!it?.options?.length || it.status === 'keep') continue;      // things you own are not shopping
+    if (it.status === 'idea') { const i = chosenIndex(id); rows.push({ id, idx: i, slot: 0, it, option: null, idea: i >= 0 ? it.options[i].name : 'left out' }); continue; }       // ideas show in the list so they can be opened, but cost nothing
     const idx = chosenIndex(id);
     if (isMixed(id)) { [0, 1].forEach((k) => { const o = it.options[chosenAt(id, k)]; rows.push({ id, idx: chosenAt(id, k), slot: k, it: { ...it, title: `${it.title} – ${MIX[id][k].toLowerCase()}` }, option: o ? { ...o, qty: 1 } : null }); }); continue; }
     rows.push({ id, idx, slot: 0, it, option: idx >= 0 ? it.options[idx] : null });
@@ -1247,11 +1248,11 @@ function renderList() {
     tick.setAttribute('aria-label', `${r.it.title}: ordered`);
     tick.onchange = () => { ticks[tickKey(r)] = tick.checked; try { localStorage.setItem('roomplan.ordered', JSON.stringify(ticks)); } catch { /* private mode */ } renderList(); };
     const line = document.createElement('button');
-    line.className = 'line' + (r.option ? '' : ' off');
+    line.className = 'line' + (r.option || (r.idea && r.idea !== 'left out') ? '' : ' off');
     const name = document.createElement('span');
     const b = document.createElement('b'); b.textContent = r.it.title;
     const small = document.createElement('small');
-    small.textContent = r.option ? `${ordered ? 'Ordered · ' : ''}${r.option.qty > 1 ? r.option.qty + ' × ' : ''}${r.option.name} · ${r.option.shop}` : 'left out';
+    small.textContent = r.option ? `${ordered ? 'Ordered · ' : ''}${r.option.qty > 1 ? r.option.qty + ' × ' : ''}${r.option.name} · ${r.option.shop}` : r.idea ? (r.idea === 'left out' ? 'left out · ideas, not priced' : `${r.idea} · an idea, not priced`) : 'left out';
     name.append(b, small);
     const price = document.createElement('span'); price.className = 'price';
     price.textContent = r.option ? money(r.option.price * (r.option.qty || 1)) : '–';
