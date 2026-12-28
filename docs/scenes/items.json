@@ -1831,5 +1831,67 @@
     "size": "3 m long, 250 lm, 2700 K"
    }
   ]
+ },
+ "desklamp": {
+  "title": "Desk lamp",
+  "status": "new",
+  "text": "The orange-red architect lamp on the desk. No shop sells exactly this one: the lamp in the app is a generic model. The first option has its form, the second its colour.",
+  "size": "clamped to the back corner of the desk",
+  "options": [
+   {
+    "name": "Brilliant Hobby clamp desk lamp, red (10802/01)",
+    "shop": "Brilliant",
+    "price": 39.99,
+    "url": "https://brilliant-ag.com/hobby-schreibtischklemmleuchte-rot/10802-01",
+    "size": "Height 70 cm, depth 65 cm, shade Ø17 cm, cable 155 cm, E27 max 40 W (no bulb), push switch on lamp head, table clamp, 0.758 kg",
+    "exact": "Height 70 cm, depth 65 cm, shade Ø17 cm, cable 155 cm, E27 max 40 W (no bulb), push switch on lamp head, table clamp, 0.758 kg",
+    "note": "Shown as the lamp you see in the app now, which has the same form: clamp, chrome springs, wide cone shade. The real one is a deeper, darker red than the orange-red in the app. Clamp, not a base. E27 bulb not included. Not confirmed on the product page: arm lengths, lumens. Clamp version, so there is no base diameter"
+   },
+   {
+    "name": "Anglepoise Original 1227 desk lamp, Coral Red (premium, over budget)",
+    "shop": "Anglepoise EU",
+    "price": 279.0,
+    "url": "https://www.anglepoise.com/eu/product/original-1227-desk-lamp-coral-red/",
+    "size": "Max reach 90 cm (base to shade), shade Ø14 cm × 16 cm high, base 15 cm, fabric cable 200 cm, bulb included, desk clamp included; total height and arm lengths not listed",
+    "exact": "Max reach 90 cm (base to shade), shade Ø14 cm × 16 cm high, base 15 cm, fabric cable 200 cm, bulb included, desk clamp included; total height and arm lengths not listed",
+    "note": "Closest colour (photo about #c53f1a, glossy orange-red). Chrome springs, cast-iron stepped square base plus clamp; shade is bell-shaped, not the wide cone in the app. Bulb included, E27 according to the retailer Lampemesteren. Not confirmed on the product page: total height, arm lengths, bulb fitting, lumens, switch type (the photo shows an inline cable switch)"
+   },
+   {
+    "name": "MAUL MAULstudy desk lamp with base, red (8230425)",
+    "shop": "MAUL",
+    "price": 77.15,
+    "url": "https://www.maul.de/en/desk-lamp-maulstudy-without-bulb-8230425",
+    "size": "69.5 × 23 × 49 cm, lower and upper arm 35 cm each, shade Ø17 cm, base Ø23 cm, cable 1.8 m, E27 (no bulb), switch on cable",
+    "exact": "69.5 × 23 × 49 cm, lower and upper arm 35 cm each, shade Ø17 cm, base Ø23 cm, cable 1.8 m, E27 (no bulb), switch on cable",
+    "note": "Red rather than orange-red (matte-looking, about #bb3e41 in the photo). Weighted round base, L-1 style parallel arms with springs, dome shade. E27 bulb not included."
+   },
+   {
+    "name": "IKEA FORSÅ work lamp, black",
+    "shop": "IKEA.de",
+    "price": 19.99,
+    "url": "https://www.ikea.com/de/de/p/forsa-arbeitsleuchte-schwarz-00146776/",
+    "size": "Height 35 cm, base Ø15 cm, shade Ø12 cm, cable 1.8 m, E14 (bulb sold separately; IKEA's suggested bulb is 250 lm)",
+    "exact": "Height 35 cm, base Ø15 cm, shade Ø12 cm, cable 1.8 m, E14 (bulb sold separately; IKEA's suggested bulb is 250 lm)",
+    "note": "Alternative in black: true spring-arm form on a base, but much smaller than the app lamp. E14 bulb. Not confirmed on the product page: arm lengths, reach, switch position"
+   },
+   {
+    "name": "IKEA RANARP work lamp, ivory white with brass details",
+    "shop": "IKEA.de",
+    "price": 34.99,
+    "url": "https://www.ikea.com/de/de/p/ranarp-arbeitsleuchte-elfenbeinweiss-30231315/",
+    "size": "Height 42 cm, shade Ø19 cm, cable 1.5 m, E27 (bulb sold separately)",
+    "exact": "Height 42 cm, shade Ø19 cm, cable 1.5 m, E27 (bulb sold separately)",
+    "note": "Cream and brass for the walnut/green room. Jointed counterweight-style arm with no springs, round base. E27 bulb. Not confirmed on the product page: base diameter (estimated in the model), arm lengths, reach, switch (the photo shows a button on the base)"
+   },
+   {
+    "name": "IKEA RANARP work lamp, black with brass details",
+    "shop": "IKEA.de",
+    "price": 34.99,
+    "url": "https://www.ikea.com/de/de/p/ranarp-arbeitsleuchte-schwarz-50331385/",
+    "size": "Height 42 cm, shade Ø19 cm, cable 159 cm, E27 (bulb sold separately)",
+    "exact": "Height 42 cm, shade Ø19 cm, cable 159 cm, E27 (bulb sold separately)",
+    "note": "Black and brass. Jointed arm with no springs, round base. E27 bulb. Not confirmed on the product page: base diameter (estimated in the model), arm lengths, reach, switch (the photo shows a button on the base)"
+   }
+  ]
  }
 }
